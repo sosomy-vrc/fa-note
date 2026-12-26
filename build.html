@@ -136,8 +136,74 @@ a.t:active{background:#ece7ff}
 .pop-more{display:inline-block;padding:8px 0;color:#4b3aa6}
 @media print{.pop,.pop-bg{display:none!important}}
 .pop-note{font-size:13px;color:#5d5876;margin:0 44px 10px 0}
-</style><meta content="noindex,nofollow,noarchive" name="robots"/><meta content="no-referrer" name="referrer"/><meta content="FA攻略" name="apple-mobile-web-app-title"/><meta content="#241b4f" name="theme-color"/><link href="apple-touch-icon.png" rel="apple-touch-icon"/><link href="apple-touch-icon.png" rel="icon" type="image/png"/></head><body><nav aria-label="ページ"><a href="index.html">トップ</a><a href="basics.html">遊び方</a><a href="boss.html">文明・ボス</a><a href="jobs.html">職業</a><a href="jobref.html">職業早見表</a><a href="reward.html">報酬</a><a href="gear.html">装備・クォーツ</a><a class="on" href="build.html">ビルド・更新</a><a href="faq.html">TIPS・FAQ</a></nav><nav aria-label="このページの目次" class="pnav"><a href="#build">ビルド相談</a><a href="#impress">使ってみた感想</a><a href="#runcards">ランの記録</a><a href="#teams">人数別編成</a><a href="#xinfo">更新・X情報</a></nav><section class="band"><span class="anchor" id="build"></span><div class="wrap">
-<h2>ビルド相談</h2>
+
+/* ---- PCなど広い画面（1000px以上）だけの見た目。スマホには影響しない（make-site.py が付ける） ---- */
+.toc{display:none}
+@supports (display:grid){@media (min-width:1000px){
+ body{padding-left:248px}
+ .anchor{top:-16px}
+ /* 左に固定した目次：上がページ、下がこのページの見出し */
+ nav[aria-label="ページ"]{position:fixed;left:0;top:0;width:248px;height:356px;padding:16px 12px 10px;white-space:normal;overflow:hidden}
+ nav[aria-label="ページ"] a{display:block;padding:6px 14px;font-size:15px;line-height:1.6;border-radius:8px;margin-bottom:2px}
+ nav a:hover{background:rgba(255,255,255,.12)}
+ nav[aria-label="ページ"] a.on:hover{background:#f3f0ff}
+ .pnav{display:none}
+ .toc{display:block;position:fixed;left:0;top:356px;bottom:0;width:248px;padding:12px;white-space:normal;overflow-x:hidden;overflow-y:auto;background:#2f2566;scrollbar-width:thin;scrollbar-color:#6a5cae transparent}
+ .toc a{display:block;padding:4px 10px;font-size:13px;line-height:1.5;border-radius:6px;color:#d9d3f5;border-left:3px solid transparent}
+ .toc a.l2{font-weight:bold;color:#fff;font-size:14px;margin-top:6px}
+ .toc a.l3{padding-left:20px}
+ .toc a.now{background:rgba(255,255,255,.16);border-left-color:#b9a8ff;color:#fff}
+ /* 本文 */
+ .band,.hero{padding:36px 40px}
+ .wrap{max-width:1500px;margin:0}
+ .wrap>p,.wrap>ul.tips,.wrap>div>p.note{max-width:62em}
+ .hero h1 br{display:none}
+ .hero h1{font-size:40px}
+ .hero .wrap>div{max-width:760px}
+ .hero .dial{max-width:320px;margin:0 auto}
+ .menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));grid-gap:12px}
+ .menu li{margin:0}.menu a{height:100%}
+ .menu a:hover,.links a:hover,.jump a:hover{border-color:#7a63d8}
+ .civs,.jobs,.links,.glo{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));grid-gap:12px;margin-left:0;margin-right:0}
+ .civs{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+ .jobs{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));grid-gap:10px}
+ .civ,.job,.links li,.glo>div{width:auto;margin:0}
+ .links a{height:100%}
+ .faq{-webkit-columns:2;columns:2;-webkit-column-gap:40px;column-gap:40px}
+ .faq details{-webkit-column-break-inside:avoid;break-inside:avoid;margin-top:0}
+ .cols{-webkit-columns:3 320px;columns:3 320px;-webkit-column-gap:32px;column-gap:32px}
+ .cols>div{-webkit-column-break-inside:avoid;break-inside:avoid;padding-bottom:6px}
+ .cols .grp{margin-top:10px}
+ .jump{line-height:2.2}
+ /* 表 */
+ tbody tr:hover{background:rgba(122,99,216,.07)}
+ th,td{padding:9px 14px 9px 10px;line-height:1.6}
+ th:last-child,td:last-child{padding-right:10px}
+ /* 名前と効果の表は、カードにして横に並べる */
+ table.pcards,.pcards tbody{display:block}
+ .pcards thead{display:none}
+ .pcards tbody{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));grid-gap:10px;padding:10px 0}
+ .pcards tr{display:block;border:1px solid #e3e1ee;border-radius:10px;padding:10px 14px;background:#fff}
+ .pcards td{display:block;border:0;padding:3px 0;font-size:14px;white-space:normal!important}
+ .pcards td:first-child{font-size:16px;padding-bottom:4px}
+ .pcards td:empty{display:none}
+ .pcards td+td:before{content:attr(data-l) "：";color:#5b5870;font-size:12px}
+ .pcards td[data-l^="効果"]:before{content:none}
+ .pager{padding:16px 40px}
+ footer{padding:24px 40px}
+ /* 説明は画面の中央に出す */
+ .pop{left:50%;right:auto;bottom:auto;top:50%;width:560px;-webkit-transform:translate(-50%,-50%);transform:translate(-50%,-50%);border-radius:16px;box-shadow:0 18px 60px rgba(20,14,48,.4)}
+ .pop-x{cursor:pointer}.pop-x:hover{background:#ddd5fb}
+ a.t:hover{background:#ece7ff;color:#241b4f}
+}
+@media (min-width:1000px) and (prefers-color-scheme:dark){
+ .pcards tr{background:#121020;border-color:#2c2845}
+ .band:nth-of-type(odd) .pcards tr{background:#1b1830}
+ .pcards td+td:before{color:#a9a6bf}
+}}
+@media print{body{padding-left:0}nav,.toc{display:none!important}}
+</style><meta content="noindex,nofollow,noarchive" name="robots"/><meta content="no-referrer" name="referrer"/><meta content="FA攻略" name="apple-mobile-web-app-title"/><meta content="#241b4f" name="theme-color"/><link href="apple-touch-icon.png" rel="apple-touch-icon"/><link href="apple-touch-icon.png" rel="icon" type="image/png"/></head><body><nav aria-label="ページ"><a href="index.html">トップ</a><a href="basics.html">遊び方</a><a href="boss.html">文明・ボス</a><a href="jobs.html">職業</a><a href="jobref.html">職業早見表</a><a href="reward.html">報酬</a><a href="gear.html">装備・クォーツ</a><a class="on" href="build.html">ビルド・更新</a><a href="faq.html">TIPS・FAQ</a></nav><nav aria-label="このページの目次" class="pnav"><a href="#build">ビルド相談</a><a href="#impress">使ってみた感想</a><a href="#runcards">ランの記録</a><a href="#teams">人数別編成</a><a href="#xinfo">更新・X情報</a></nav><nav aria-label="このページの見出し" class="toc"><a class="l2" href="#h1">ビルド相談</a><a class="l3" href="#h2">おすすめビルド（レンジ・ヒーラー）</a><a class="l3" href="#autobuild">自動機使い：ソロのハザード討伐向けビルド案</a><a class="l3" href="#impress">使ってみた感想</a><a class="l3" href="#impsuisei">使ってみた感想：彗星弓（星界・レンジ）</a><a class="l3" href="#impjinrai">使ってみた感想：迅雷（魔導・アサシン）</a><a class="l3" href="#imprinbu">使ってみた感想：輪舞（天界・アサシン）</a><a class="l3" href="#impnagakizu">使ってみた感想：永傷の姫（深淵・アサシン）</a><a class="l3" href="#runcards">ランの記録：50ラウンドを突破した構成</a><a class="l3" href="#teams">人数別のおすすめ編成と選ぶ技</a><a class="l2" href="#h3">X（旧Twitter）の情報</a><a class="l3" href="#dcupdate">公式Discordの更新記録（12月）</a><a class="l3" href="#h4">公式アップデート（制作者 りわ さん）</a><a class="l3" href="#h5">攻略のヒント（プレイヤーの投稿）</a><a class="l3" href="#h6">ソロでの報告</a><a class="l3" href="#h7">職業の感想・そのほか</a></nav><section class="band"><span class="anchor" id="build"></span><div class="wrap">
+<span class="anchor" id="h1"></span><h2>ビルド相談</h2>
 <div class="grid2">
 <div>
 <p>職業・装備・クォーツ・アーツの名前を挙げて、攻略プロジェクトのClaudeに聞くと、このページと同じデータをもとにおすすめを答えます。</p>
@@ -149,7 +215,7 @@ a.t:active{background:#ece7ff}
 <li>クォーツは「火力・CP・生存」の3系統から1つずつ選ぶと、効果の重複を避けやすくなります。</li>
 </ul>
 </div>
-<h3 style="margin-top:26px">おすすめビルド（レンジ・ヒーラー）</h3>
+<span class="anchor" id="h2"></span><h3 style="margin-top:26px">おすすめビルド（レンジ・ヒーラー）</h3>
 <p class="note">装着枠はクォーツ3（アーツもここを使う）・マスタークォーツ1・装備1。同じ効果は重ならないので、マスターとクォーツで効果がかぶらないように組んでいます。マスターは2026-12-14時点で手持ちの段階です。回復量を上げるクォーツや装備は見つかっていないため、ヒーラーは手数・生存・CPで伸ばしています。CPは戦闘をまたいで持ち越されません。</p>
 <div class="scroll"><table class="stack"><thead><tr><th>ビルド</th><th>マスター</th><th>クォーツ・アーツ（3枠）</th><th>装備</th><th>ねらい</th></tr></thead><tbody>
 <tr><td data-l="ビルド"><b>① レンジ・雑魚一掃</b></td><td data-l="マスター"><a class="t" data-t="98" href="gear.html#mr26">星編み</a>（段階5）</td><td data-l="クォーツ・アーツ（3枠）"><a class="t" data-t="99" href="gear.html#qr27">開幕</a>Lv3・<a class="t" data-f="クォーツ" data-t="100" href="gear.html#qr0">鍛錬</a>・<a class="t" data-f="クォーツ" data-t="101" href="gear.html#qr18">会心の極意</a></td><td data-l="装備"><a class="t" data-t="102" href="gear.html#t41">黄金の賽</a>（なければ<a class="t" data-t="103" href="gear.html#t12">熟練の証</a>）</td><td data-l="ねらい">開始CP120ですぐ全体奥義。<a class="t" data-t="98" href="gear.html#mr26">星編み</a>の「味方全員の火力+39%（3手番）」が開幕に乗る。号令は<a class="t" data-t="98" href="gear.html#mr26">星編み</a>と効果がかぶるので外した</td></tr>
@@ -307,12 +373,12 @@ a.t:active{background:#ece7ff}
 <li>入れ替え候補：火力役は<a class="t" data-t="73" href="jobref.html#ref279">刻影</a>・<a class="t" data-t="172" href="jobref.html#ref293">居合士</a>・<a class="t" data-t="173" href="jobref.html#ref288">飛刃士</a>、回復役は<a class="t" data-t="95" href="jobref.html#ref332">清泉師</a>・<a class="t" data-t="96" href="jobref.html#ref331">海月の精</a>・<a class="t" data-t="174" href="jobref.html#ref349">赦免官</a>・方士、CPを配るなら<a class="t" data-t="93" href="jobref.html#ref267">闘技指南役</a>（この人がいると仲間はCP系クォーツを外して火力に回せます）。</li>
 </ul>
 </div></section><section class="band"><span class="anchor" id="xinfo"></span><div class="wrap">
-<h2>X（旧Twitter）の情報</h2>
+<span class="anchor" id="h3"></span><h2>X（旧Twitter）の情報</h2>
 <p>Xに投稿された Frontier Archive の情報をまとめました。制作者の告知は<b>公式</b>、プレイヤーの投稿は<b>未検証</b>として扱います。ゲーム内の説明とちがうときは、ゲーム内の説明を優先してください。日付は日本時間です。</p>
 <span class="anchor" id="dcupdate"></span><h3 style="margin-top:16px">公式Discordの更新記録（12月）</h3>
 <p class="note">Xに出ていない12月の更新を、公式Discordの「世界の果て更新記録」から追加しました（新しい順）。11月以前の更新は下のXの一覧を見てください。</p>
 <ul class="tips"><li><b>12/15 ランに「深度」（浅層・深層）、はじめての人向けの見直し</b><span class="tag">公式</span><br/>浅層（何も選ばないとき）は原典の仕掛けがやさしく、文明の決まりは利点だけ。倒れてもクォーツが割れず、魔石が多めでハザードが出にくくなります。深層は本来の仕掛けと文明の欠点があり、倒れるとクォーツが割れます（失うのはナイトメアから）が、通貨・素材・熟練度が多めです。<b>噂・週刊依頼・無限回廊は深層だけ</b>。試練の台は開拓者協会へ移動。ナイトメア前（30Rまで）は原典の仕掛けのミスや全滅技が軽くなり、1戦闘1回HP1で耐えます。「先達の手引き」（慣れた人と組むと初心者の与ダメ増・被ダメ減、パーティの報酬も増える）、熟練度の低い職業は速く伸びる、敵の情報に「記録のヒント」が出る、など。<br/><small class="note">出典：公式Discord「世界の果て更新記録」</small></li><li><b>12/08 武器の銘の作り直し、景品交換所や表示の調整</b><span class="tag">公式</span><br/>銘は工房の数字がそのまま効くように。加工に失敗しても★だけ下がります。これより前から遊んでいる人に限定の火種「遡火」。新しい版が出ると古い版のインスタンスでは記録や報酬が止まるので、更新のたびに新しいインスタンスへ。<br/><small class="note">出典：公式Discord「世界の果て更新記録」</small></li><li><b>12/07 <a class="t" data-t="175" href="jobref.html#ref383">ジョーカー</a>の不具合修正、くすねの見直し</b><span class="tag">公式</span><br/>くすねは同じ敵から何度でも（成功しにくくなっていく）、待ち時間なし、もらえる通貨が増えディレイが軽くなりました。<br/><small class="note">出典：公式Discord「世界の果て更新記録」</small></li><li><b>12/06 「移動」と「防御」が1つに</b><span class="tag">公式</span><br/>防御は動いた先で構えます。手番の最初から動かずに防御すると「構え」、動いた場合は軽減が半分。空いた枠にロール別のアクション（踏み込み・間合い取り・くすね・応急手当）。クォーツ台にプリセット・一括強化・ロック。障壁が一度に吸収できる量が増え、かわりに敵の攻撃が障壁を一部貫くように。<br/><small class="note">出典：公式Discord「世界の果て更新記録」</small></li><li><b>12/05 機工・精霊・天界・深淵・星界の原典20体を作り直し</b><span class="tag">公式</span><br/>原典ごとに専用の仕掛けがあり、仕掛けを落とすと（同じ人が続けて落とすとさらに）重いダメージ。原典を封技（物理の原典）か封魔（魔法の原典）にしている間は、階層や激昂による上乗せダメージがなくなります。ATボーナスの★の表示ずれも修正。戦闘中にランから抜けたり切断したまま戻らないと、倒れたのと同じくクォーツが割れます。<br/><small class="note">出典：公式Discord「世界の果て更新記録」</small></li></ul>
-<h3 style="margin-top:16px">公式アップデート（制作者 りわ さん）</h3>
+<span class="anchor" id="h4"></span><h3 style="margin-top:16px">公式アップデート（制作者 りわ さん）</h3>
 <p class="note">新しい順です。Wikiやこのページの情報が、どのアップデートより前のものかを見分ける目安にしてください。</p>
 <ul class="tips">
 <li><b>11/28 週刊依頼の追加、試練のランと無限回廊の見直し</b><span class="tag">公式</span><br/>刻印は無料、祝福は有料になりました。パチンコ（遊技台）に「預け回し」が追加。詳しい内容はDiscordに書かれているそうです。このページの<a href="basics.html#trial">試練の台</a>はこの変更後のゲーム内説明にもとづいています。祝福の値段はまだ確かめていません。<br/><small class="note">出典：<a href="https://x.com/Liwa__o/status/2126385310137512226">@Liwa__o 11/28</a></small></li>
@@ -324,7 +390,7 @@ a.t:active{background:#ece7ff}
 <li><b>10/23 正式公開</b><span class="tag">公式・ページと一致</span><br/>30ラウンドの先に悪夢、50の先に「記録の果て」。βの記録は引き継ぎで、β参加者には称号とお試しガチャが配られました。<br/><small class="note">出典：<a href="https://x.com/Liwa__o/status/2113596090104860987">@Liwa__o 10/23</a></small></li>
 <li><b>10/20 9つ目の文明？</b><span class="tag">公式・中身は未確認</span><br/>文明トレーラーで「王国、魔導、東方、機工、精霊、天界、深淵、星界 ―― そして、もうひとつ。」と予告されています。<br/><small class="note">出典：<a href="https://x.com/Liwa__o/status/2112209458256637960">@Liwa__o 10/20</a></small></li>
 </ul>
-<h3 style="margin-top:16px">攻略のヒント（プレイヤーの投稿）</h3>
+<span class="anchor" id="h5"></span><h3 style="margin-top:16px">攻略のヒント（プレイヤーの投稿）</h3>
 <ul class="tips">
 <li><b>「噂」は継続ダメージでとどめを刺す？</b><span class="tag">未検証</span><br/>ある噂のクリア条件は、自分の攻撃ではなく「蝕む痛み」で仕留めることらしい、という投稿です。ゲーム内にその名前の技はないので、毒や火傷などの継続ダメージで倒すことを指しているようです。噂は毎週変わるので、その週だけの条件かもしれません。<br/><small class="note">出典：<a href="https://x.com/roburosu1022/status/2130312483042972075">@roburosu1022 12/08</a></small></li>
 <li><b>毒と火傷を両方かけられる職業が強い</b><span class="tag">未検証</span><br/>英語名「Blight Mage」（疫病メイジ）は毒と火傷の両方をかけられて強い、という感想です。上の噂の条件とも相性がよさそうです。日本語の職業名はまだ確かめていません。<br/><small class="note">出典：<a href="https://x.com/KrakkaCafe/status/2130447933568880824">@KrakkaCafe 12/09</a></small></li>
@@ -332,13 +398,13 @@ a.t:active{background:#ece7ff}
 <li><b>単体回復が近くの味方にも効く？</b><span class="tag">未検証</span><br/>味方が固まっているところに単体回復を使うと、まわりの人も回復したという報告です。仕様かバグかははっきりしていません。<br/><small class="note">出典：<a href="https://x.com/yami_kuroneko/status/2115946928685105604">@yami_kuroneko 10/30</a></small></li>
 <li><b>全職業の検証画像</b><span class="tag">未検証</span><br/>全ジョブを個人で調べた結果が画像にまとめられています。本人も「確実な情報ではない」と書いています。<br/><small class="note">出典：<a href="https://x.com/karing_777/status/2128629878627115252">@karing_777 12/04</a></small></li>
 </ul>
-<h3 style="margin-top:16px">ソロでの報告</h3>
+<span class="anchor" id="h6"></span><h3 style="margin-top:16px">ソロでの報告</h3>
 <ul class="tips">
 <li><b>ソロでも30ラウンドは突破できる</b><span class="tag">未検証</span><br/>最初はボスのギミックがわからなくても、慣れると攻略法がつかめるそうです。ソロでは少人数補正があります（<a href="basics.html#party">8人プレイ</a>）。<br/><small class="note">出典：<a href="https://x.com/N_zero_game/status/2121799235704336583">@N_zero_game 11/15</a></small></li>
 <li><b>深いラウンドではソロ補正がほとんど効かなくなる？</b><span class="tag">未検証</span><br/>ソロでV-89Rまで進んだが、途中から補正がほとんどかからなくなったという報告です。<br/><small class="note">出典：<a href="https://x.com/VRsunfish/status/2119578063520563271">@VRsunfish 11/09</a></small></li>
 <li><b>ソロ撃破の報告</b><span class="tag">未検証</span><br/>「永傷の女王 イヴェリス」のソロ撃破、無限回廊150層と「輪の外住人」のソロ突破の報告があります。<br/><small class="note">出典：<a href="https://x.com/Tsuyu_vrc/status/2117964357313413191">@Tsuyu_vrc 11/04</a>、<a href="https://x.com/Nyayuyu_VRC/status/2118274219066917255">@Nyayuyu_VRC 11/05</a></small></li>
 </ul>
-<h3 style="margin-top:16px">職業の感想・そのほか</h3>
+<span class="anchor" id="h7"></span><h3 style="margin-top:16px">職業の感想・そのほか</h3>
 <ul class="tips">
 <li><b><a class="t" data-t="75" href="jobref.html#ref291">箱の巫女</a>は初日に解放できる</b><span class="tag">未検証</span><br/><small class="note">出典：<a href="https://x.com/Tai0209VRC/status/2126160896544428311">@Tai0209VRC 11/27</a></small></li>
 <li><b>職業の使用感</b><span class="tag">未検証</span><br/>重力と銃を特化スキルにした感想、タイダル・ランサーの感想があります。<br/><small class="note">出典：<a href="https://x.com/KrakkaCafe/status/2127546534619226118">@KrakkaCafe 12/01</a>、<a href="https://x.com/KrakkaCafe/status/2123919481055707236">@KrakkaCafe 11/21</a></small></li>
@@ -348,4 +414,4 @@ a.t:active{background:#ece7ff}
 <li><b>有志Wikiの更新</b><br/>11/27に開設が告知され、11/29にはクォーツのページが完成、URクォーツ・ロストアーツのページもでき、装備も一部書き足されたそうです。<br/><small class="note">出典：<a href="https://x.com/roburosu1022/status/2126243595447673332">@roburosu1022 11/27</a>、<a href="https://x.com/roburosu1022/status/2127009895673381368">11/29</a></small></li>
 </ul>
 <details><summary>調べた範囲（2026年12月13日確認）</summary><p class="note">#frarc と #FrontierArchive のここ1か月半ほどの投稿（約100件）から、攻略に関係するものだけを選びました。数値や手順を詳しく書いた攻略ポストはほとんどなく、詳しい情報は有志WikiとDiscordに集まっているようです。</p></details>
-</div></section><p class="pager"><a href="gear.html">← 装備・クォーツ</a><a class="nx" href="faq.html">TIPS・FAQ →</a></p><footer>情報は有志Wiki「Frontier Archive - Codex」とゲーム内の「遊び方」画面（2026年12月8日確認）をもとにまとめたものです。X（旧Twitter）の投稿は2026年12月13日に確認し、未検証のものはそう書いています。数値はアップデートで変わることがあります。</footer><script src="terms.js?v=050347bd"></script><script src="popup.js?v=32d4a6ed"></script></body></html>
+</div></section><p class="pager"><a href="gear.html">← 装備・クォーツ</a><a class="nx" href="faq.html">TIPS・FAQ →</a></p><footer>情報は有志Wiki「Frontier Archive - Codex」とゲーム内の「遊び方」画面（2026年12月8日確認）をもとにまとめたものです。X（旧Twitter）の投稿は2026年12月13日に確認し、未検証のものはそう書いています。数値はアップデートで変わることがあります。</footer><script src="terms.js?v=050347bd"></script><script src="popup.js?v=32d4a6ed"></script><script src="pc.js?v=a0b7f96e"></script></body></html>

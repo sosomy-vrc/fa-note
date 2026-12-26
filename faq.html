@@ -136,12 +136,78 @@ a.t:active{background:#ece7ff}
 .pop-more{display:inline-block;padding:8px 0;color:#4b3aa6}
 @media print{.pop,.pop-bg{display:none!important}}
 .pop-note{font-size:13px;color:#5d5876;margin:0 44px 10px 0}
-</style><meta content="noindex,nofollow,noarchive" name="robots"/><meta content="no-referrer" name="referrer"/><meta content="FA攻略" name="apple-mobile-web-app-title"/><meta content="#241b4f" name="theme-color"/><link href="apple-touch-icon.png" rel="apple-touch-icon"/><link href="apple-touch-icon.png" rel="icon" type="image/png"/></head><body><nav aria-label="ページ"><a href="index.html">トップ</a><a href="basics.html">遊び方</a><a href="boss.html">文明・ボス</a><a href="jobs.html">職業</a><a href="jobref.html">職業早見表</a><a href="reward.html">報酬</a><a href="gear.html">装備・クォーツ</a><a href="build.html">ビルド・更新</a><a class="on" href="faq.html">TIPS・FAQ</a></nav><nav aria-label="このページの目次" class="pnav"><a href="#tips">TIPS</a><a href="#faq">FAQ</a><a href="#words">用語集</a><a href="#links">リンク</a></nav><section class="band"><span class="anchor" id="tips"></span><div class="wrap">
-<h2>ゲーム内TIPS</h2>
+
+/* ---- PCなど広い画面（1000px以上）だけの見た目。スマホには影響しない（make-site.py が付ける） ---- */
+.toc{display:none}
+@supports (display:grid){@media (min-width:1000px){
+ body{padding-left:248px}
+ .anchor{top:-16px}
+ /* 左に固定した目次：上がページ、下がこのページの見出し */
+ nav[aria-label="ページ"]{position:fixed;left:0;top:0;width:248px;height:356px;padding:16px 12px 10px;white-space:normal;overflow:hidden}
+ nav[aria-label="ページ"] a{display:block;padding:6px 14px;font-size:15px;line-height:1.6;border-radius:8px;margin-bottom:2px}
+ nav a:hover{background:rgba(255,255,255,.12)}
+ nav[aria-label="ページ"] a.on:hover{background:#f3f0ff}
+ .pnav{display:none}
+ .toc{display:block;position:fixed;left:0;top:356px;bottom:0;width:248px;padding:12px;white-space:normal;overflow-x:hidden;overflow-y:auto;background:#2f2566;scrollbar-width:thin;scrollbar-color:#6a5cae transparent}
+ .toc a{display:block;padding:4px 10px;font-size:13px;line-height:1.5;border-radius:6px;color:#d9d3f5;border-left:3px solid transparent}
+ .toc a.l2{font-weight:bold;color:#fff;font-size:14px;margin-top:6px}
+ .toc a.l3{padding-left:20px}
+ .toc a.now{background:rgba(255,255,255,.16);border-left-color:#b9a8ff;color:#fff}
+ /* 本文 */
+ .band,.hero{padding:36px 40px}
+ .wrap{max-width:1500px;margin:0}
+ .wrap>p,.wrap>ul.tips,.wrap>div>p.note{max-width:62em}
+ .hero h1 br{display:none}
+ .hero h1{font-size:40px}
+ .hero .wrap>div{max-width:760px}
+ .hero .dial{max-width:320px;margin:0 auto}
+ .menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));grid-gap:12px}
+ .menu li{margin:0}.menu a{height:100%}
+ .menu a:hover,.links a:hover,.jump a:hover{border-color:#7a63d8}
+ .civs,.jobs,.links,.glo{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));grid-gap:12px;margin-left:0;margin-right:0}
+ .civs{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+ .jobs{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));grid-gap:10px}
+ .civ,.job,.links li,.glo>div{width:auto;margin:0}
+ .links a{height:100%}
+ .faq{-webkit-columns:2;columns:2;-webkit-column-gap:40px;column-gap:40px}
+ .faq details{-webkit-column-break-inside:avoid;break-inside:avoid;margin-top:0}
+ .cols{-webkit-columns:3 320px;columns:3 320px;-webkit-column-gap:32px;column-gap:32px}
+ .cols>div{-webkit-column-break-inside:avoid;break-inside:avoid;padding-bottom:6px}
+ .cols .grp{margin-top:10px}
+ .jump{line-height:2.2}
+ /* 表 */
+ tbody tr:hover{background:rgba(122,99,216,.07)}
+ th,td{padding:9px 14px 9px 10px;line-height:1.6}
+ th:last-child,td:last-child{padding-right:10px}
+ /* 名前と効果の表は、カードにして横に並べる */
+ table.pcards,.pcards tbody{display:block}
+ .pcards thead{display:none}
+ .pcards tbody{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));grid-gap:10px;padding:10px 0}
+ .pcards tr{display:block;border:1px solid #e3e1ee;border-radius:10px;padding:10px 14px;background:#fff}
+ .pcards td{display:block;border:0;padding:3px 0;font-size:14px;white-space:normal!important}
+ .pcards td:first-child{font-size:16px;padding-bottom:4px}
+ .pcards td:empty{display:none}
+ .pcards td+td:before{content:attr(data-l) "：";color:#5b5870;font-size:12px}
+ .pcards td[data-l^="効果"]:before{content:none}
+ .pager{padding:16px 40px}
+ footer{padding:24px 40px}
+ /* 説明は画面の中央に出す */
+ .pop{left:50%;right:auto;bottom:auto;top:50%;width:560px;-webkit-transform:translate(-50%,-50%);transform:translate(-50%,-50%);border-radius:16px;box-shadow:0 18px 60px rgba(20,14,48,.4)}
+ .pop-x{cursor:pointer}.pop-x:hover{background:#ddd5fb}
+ a.t:hover{background:#ece7ff;color:#241b4f}
+}
+@media (min-width:1000px) and (prefers-color-scheme:dark){
+ .pcards tr{background:#121020;border-color:#2c2845}
+ .band:nth-of-type(odd) .pcards tr{background:#1b1830}
+ .pcards td+td:before{color:#a9a6bf}
+}}
+@media print{body{padding-left:0}nav,.toc{display:none!important}}
+</style><meta content="noindex,nofollow,noarchive" name="robots"/><meta content="no-referrer" name="referrer"/><meta content="FA攻略" name="apple-mobile-web-app-title"/><meta content="#241b4f" name="theme-color"/><link href="apple-touch-icon.png" rel="apple-touch-icon"/><link href="apple-touch-icon.png" rel="icon" type="image/png"/></head><body><nav aria-label="ページ"><a href="index.html">トップ</a><a href="basics.html">遊び方</a><a href="boss.html">文明・ボス</a><a href="jobs.html">職業</a><a href="jobref.html">職業早見表</a><a href="reward.html">報酬</a><a href="gear.html">装備・クォーツ</a><a href="build.html">ビルド・更新</a><a class="on" href="faq.html">TIPS・FAQ</a></nav><nav aria-label="このページの目次" class="pnav"><a href="#tips">TIPS</a><a href="#faq">FAQ</a><a href="#words">用語集</a><a href="#links">リンク</a></nav><nav aria-label="このページの見出し" class="toc"><a class="l2" href="#h1">ゲーム内TIPS</a><a class="l3" href="#h2">基本・知っておきたいこと</a><a class="l3" href="#h3">攻略のコツ・マル秘</a><a class="l2" href="#h4">よくある質問</a><a class="l3" href="#h5">Discordで分かった仕様</a><a class="l2" href="#h6">用語集</a><a class="l2" href="#h7">リンク集</a></nav><section class="band"><span class="anchor" id="tips"></span><div class="wrap">
+<span class="anchor" id="h1"></span><h2>ゲーム内TIPS</h2>
 <p>ロビーや報酬台にいるとき画面の左下に出る「TIPS」の文です。2026-12-20の動画で読めたものをまとめました（一部読み取れなかった部分は「…」）。</p>
 <div class="grid2">
 <div>
-<h3>基本・知っておきたいこと</h3>
+<span class="anchor" id="h2"></span><h3>基本・知っておきたいこと</h3>
 <ul class="tips">
 <li>「防御」はいる場所で構え、次の手番まで受けるダメージを減らす（動か…以降は読み取れず）。</li>
 <li>会心は、自分の「会心」と相手の「観の目」の比べ合い。会心を上げる効果を重ねるほど出やすい（案内板のステータスで確かめられる）。</li>
@@ -156,7 +222,7 @@ a.t:active{background:#ece7ff}
 </ul>
 </div>
 <div>
-<h3>攻略のコツ・マル秘</h3>
+<span class="anchor" id="h3"></span><h3>攻略のコツ・マル秘</h3>
 <ul class="tips">
 <li>ふつうの予告は妨害（詠唱を止める技・封魔・見張りの眼）で止められる。ブレイクでは止まらない。決め技は何をしても止まらない（くわしくは案内板の遊び方「予告と妨害」）。</li>
 <li>番人の大技の前には予告が出る。示された範囲から離れよう。</li>
@@ -180,7 +246,7 @@ a.t:active{background:#ece7ff}
 </div>
 </div>
 </div></section><section class="band faq"><span class="anchor" id="faq"></span><div class="wrap">
-<h2>よくある質問</h2>
+<span class="anchor" id="h4"></span><h2>よくある質問</h2>
 <details><summary>どの職業を使えばいい？</summary><p>好きな職業で大丈夫です。複数人ならアタック・レンジ・アサシン・スペシャルをバランスよく組むと攻略しやすくなります。</p></details>
 <details><summary>装備は何を使えばいい？</summary><p>迷ったら<a class="t" data-t="4" href="gear.html#t6">疾風の靴</a>です。移動距離が重要なゲームなので、移動を伸ばす装備を優先しましょう。</p></details>
 <details><summary>クォーツは何がいい？</summary><p>全職業向けは<a class="t" data-t="28" href="gear.html#qr6">闘気の結晶</a>と<a class="t" data-t="30" href="gear.html#qr7">気迫の結晶</a>です。職業によっては<a class="t" data-t="176" href="gear.html#qr0">鍛錬の結晶</a>や<a class="t" data-t="177" href="gear.html#qr1">頑丈の結晶</a>も有効です。</p></details>
@@ -193,13 +259,13 @@ a.t:active{background:#ece7ff}
 <details><summary>今週の噂って何？</summary><p>第二等開拓士になると受付で聞けます。クリアで協力点+1000と称号がもらえます。毎週月曜0時に更新されます。</p></details>
 <details><summary>ハザードを倒すと何がもらえる？</summary><p>第2形態まで倒す（討伐する）と、報酬選択が2回増え、そのハザード専用の装備が解放されます。8手番耐えて撃退した場合は先に進めますが、この報酬はありません（<a href="boss.html#hzsolo">ソロで挑むとき</a>）。</p></details>
 <details><summary>URクォーツとロストアーツは同じもの？</summary><p>別のものです。URクォーツは付けている間ずっと働き、ロストアーツはCP200の奥義を1戦闘に1回だけ変えます（<a href="gear.html#urla">違いの表</a>）。</p></details>
-<h3 style="margin-top:18px">Discordで分かった仕様</h3>
+<span class="anchor" id="h5"></span><h3 style="margin-top:18px">Discordで分かった仕様</h3>
 <details><summary>ハザードで負けたらどうなる？</summary><p>倒れたのと同じ扱いで、ソロならそのままランが終わります（越境者は負けても続きます）。破損したURを凱旋で直す前に終わることもあるので注意。<small class="note">（Discord 12/07）</small></p></details><details><summary>追撃はマスター・クォーツ・パッシブで重なる？</summary><p>追撃が2回以上出ることはないという報告が多いです。ただ、重ねると発生確率は上がるようです。ハザードでは1回の与ダメに上限があり、追撃は上限に引っかかると1ダメージになります。<small class="note">（Discord 11/10〜12/11）</small></p></details><details><summary>再生や会心に上限はある？</summary><p>再生は合計12%まで（祝福で上限を上げられる。昔は上限がなかったので、マスターなどに大きい数字が残っている）。会心率は80%が上限です。<small class="note">（Discord 11/26・11/30）</small></p></details><details><summary>「防御貫通」の技は防御しても無駄？</summary><p>貫通されるのは防御コマンドの軽減の方で、割合ダメージは防御で減らせたという検証があります。<small class="note">（Discord 11/13）</small></p></details><details><summary>速度アップと「手番を早める」の違いは？</summary><p>速度は次の手番までの間隔が短くなり、行動回数が増えます。手番を早めるは行動順を前に詰めるもので、敵が取りそうな★ATボーナス（ボスのHP回復など）を奪うのにも使えます。速度が高すぎるとボスが「時が軋む」で割り込んでくることもあります。<small class="note">（Discord 11/04）</small></p></details><details><summary>URやロストアーツを効率よく集めるには？</summary><p>原典が落とすので、いろいろな職業で30ラウンド凱旋を繰り返すのが効率的という声が多いです（10層だけの周回より出やすかった報告）。12/18に浅層でもURのドロップが確認されています。強化に食わせるクォーツは、先に強化してから食わせると必要数が減ります。<small class="note">（Discord 11/27・12/14・12/18）</small></p></details><details><summary>ショップのクォーツや通貨が消えた</summary><p>ショップで買ったクォーツと通貨はインスタンスをまたげません。同じインスタンスに戻れば戻ります（12/05以降は30分以内なら閉じていても通貨と持ち玉が戻る）。VRChat側の保存の不具合で消えることもあるそうです。<small class="note">（Discord 11/23、公式12/05）</small></p></details><details><summary>無限回廊で壊れたクォーツは直せる？</summary><p>直せません。開始時の警告のとおり、無限回廊では破損したクォーツは戻りません（制作者の回答）。<small class="note">（Discord 12/08）</small></p></details><details><summary>51階のボスには勝てる？</summary><p>51階は記録の管理者との「通行止め」の戦いで、勝てない仕様です。70層・100層の実績は無限回廊で狙います。<small class="note">（Discord 11/05）</small></p></details>
 </div></section><section class="band"><span class="anchor" id="words"></span><div class="wrap">
-<h2>用語集</h2>
+<span class="anchor" id="h6"></span><h2>用語集</h2>
 <dl class="glo" id="glo"><div><dt>ラン</dt><dd>1回の挑戦。準備から凱旋か全滅まで</dd></div><div><dt>パーク</dt><dd>職業の元になる要素。各文明の原典到達で解放</dd></div><div><dt>原典</dt><dd>各文明の10ラウンド目。文明のボス</dd></div><div><dt>番人</dt><dd>4・7ラウンドの中ボス</dd></div><div><dt>少人数補正</dt><dd>1〜3人で遊ぶときに敵の強さを調整する仕組み。ソロでは1戦闘1回HP1で耐える</dd></div><div><dt>記録の管理者</dt><dd>出撃させてくれるNPC</dd></div><div><dt>ATボーナス</dt><dd>行動順で★が付いた手番でもらえる特典。8行動ごと。31Rから悪夢の恵み・災い、41Rから上位が混ざる</dd></div><div><dt>ブレイク</dt><dd>敵のブレイク値を削り切った状態。被ダメ+40%、当てるとCP+10、長詠唱が止まる</dd></div><div><dt>CP</dt><dd>奥義を使うためのポイント</dd></div><div><dt>奥義</dt><dd>CP100で使える強力な技。CP200で強化版。ほかの人や敵の手番に割り込み予約できる</dd></div><div><dt>妨害</dt><dd>詠唱中の敵の技を止めること。「詠唱を止める」技か状態異常「封魔」で</dd></div><div><dt>決め技</dt><dd>大きな赤い予告の敵の技。何をしても止まらない</dd></div><div><dt>障壁</dt><dd>ダメージを吸収する膜。ふつうの攻撃なら最大HP50%、決め技なら30%まで。敵の攻撃は30%貫く</dd></div><div><dt>BP</dt><dd>パーティ共有のポイント。オーダー+1や入場の加護に使う</dd></div><div><dt>疲れ</dt><dd>前衛で戦い続けるとたまり、速度が下がる。控えで戻る</dd></div><div><dt>刻印（呪い）</dt><dd>試練の台でランを難しくする設定。付けると試練のラン</dd></div><div><dt>祝福（試練の台）</dt><dd>ランを楽にする設定。付けすぎると記録なしのラン</dd></div><div><dt>無限回廊</dt><dd>50Rの先へ進めるランのモード</dd></div><div><dt>掃討</dt><dd>ふつうの戦闘ラウンド</dd></div><div><dt>戦術リンク</dt><dd>同じ色でつながった2人組の連携</dd></div><div><dt>オーダー（号令）</dt><dd>5人以上のとき、控えが出す指示</dd></div><div><dt>クォーツ</dt><dd>装備して効果を得る結晶</dd></div><div><dt>魔石</dt><dd>報酬の引き直しやレア度上げに使う。ラン終了で消える</dd></div><div><dt>インスタンス</dt><dd>VRChatの部屋単位。通貨とショップ品はここに紐づく</dd></div><div><dt>歪み</dt><dd>ときどき起こるルールの変わるラウンド。番人と重なることも</dd></div><div><dt>開拓者協会</dt><dd>今日の依頼・常駐の依頼や今週の噂を受けられる施設</dd></div><div><dt>凱旋</dt><dd>ランを勝利扱いで終えること</dd></div></dl>
 </div></section><section class="band"><span class="anchor" id="links"></span><div class="wrap">
-<h2>リンク集</h2>
+<span class="anchor" id="h7"></span><h2>リンク集</h2>
 <ul class="links">
 <li><a href="https://fa-codex.jp/wiki/%E3%83%A1%E3%82%A4%E3%83%B3%E3%83%9A%E3%83%BC%E3%82%B8">Frontier Archive - Codex<span>有志Wiki（ネタバレあり）</span></a></li>
 <li><a href="https://fa-codex.jp/wiki/%E5%88%9D%E5%BF%83%E8%80%85%E3%81%AF%E3%81%93%E3%81%A1%E3%82%89">初心者はこちら<span>Codex</span></a></li>
@@ -212,4 +278,4 @@ a.t:active{background:#ece7ff}
 <li><a href="https://www.youtube.com/watch?v=548NZtb8Tx8">公式トレーラー<span>YouTube</span></a></li>
 <li><a href="https://x.com/Liwa__o">りわ（制作者）<span>X ・ #frarc</span></a></li>
 </ul>
-</div></section><p class="pager"><a href="build.html">← ビルド・更新</a></p><footer>情報は有志Wiki「Frontier Archive - Codex」とゲーム内の「遊び方」画面（2026年12月8日確認）をもとにまとめたものです。X（旧Twitter）の投稿は2026年12月13日に確認し、未検証のものはそう書いています。数値はアップデートで変わることがあります。</footer><script src="terms.js?v=050347bd"></script><script src="popup.js?v=32d4a6ed"></script></body></html>
+</div></section><p class="pager"><a href="build.html">← ビルド・更新</a></p><footer>情報は有志Wiki「Frontier Archive - Codex」とゲーム内の「遊び方」画面（2026年12月8日確認）をもとにまとめたものです。X（旧Twitter）の投稿は2026年12月13日に確認し、未検証のものはそう書いています。数値はアップデートで変わることがあります。</footer><script src="terms.js?v=050347bd"></script><script src="popup.js?v=32d4a6ed"></script><script src="pc.js?v=a0b7f96e"></script></body></html>

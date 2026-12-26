@@ -137,18 +137,34 @@ a.t:active{background:#ece7ff}
 @media print{.pop,.pop-bg{display:none!important}}
 .pop-note{font-size:13px;color:#5d5876;margin:0 44px 10px 0}
 
+/* ボス名のリンクと、ボス別攻略・職業からのリンク */
+a.b{color:#4b3aa6}
+.boss{border:1px solid #e3e1ee;border-radius:12px;padding:14px;background:#fff;margin-bottom:12px}
+.boss h3{display:inline}
+.boss dl{margin:8px 0 0}.boss dt{font-size:13px;color:#5b5870}.boss dd{margin:0 0 8px;font-size:15px}
+.cbs{margin-top:8px;font-size:15px}.cbs p{margin:0}
+.rel{margin:7px 0 0}
+.rel a{display:inline-block;font-size:13px;line-height:1.5;padding:4px 10px;margin:0 6px 6px 0;border:1px solid #cfc7ee;border-radius:14px;text-decoration:none;color:#4b3aa6}
+.rel a.main{background:#5a3fd1;border-color:#5a3fd1;color:#fff}
+.pop dd .pop-more{margin-right:16px;padding:4px 0}
+.pop dd .main{font-weight:bold}
+@media (prefers-color-scheme:dark){
+ a.b{color:#a996ff}.boss{background:#121020;border-color:#2c2845}.band:nth-of-type(odd) .boss{background:#1b1830}.boss dt{color:#a9a6bf}
+ .rel a{color:#c3b6ff;border-color:#4a4275}.rel a.main{color:#fff}
+}
+
 /* ---- PCなど広い画面（1000px以上）だけの見た目。スマホには影響しない（make-site.py が付ける） ---- */
 .toc{display:none}
 @supports (display:grid){@media (min-width:1000px){
  body{padding-left:248px}
  .anchor{top:-16px}
  /* 左に固定した目次：上がページ、下がこのページの見出し */
- nav[aria-label="ページ"]{position:fixed;left:0;top:0;width:248px;height:356px;padding:16px 12px 10px;white-space:normal;overflow:hidden}
+ nav[aria-label="ページ"]{position:fixed;left:0;top:0;width:248px;height:393px;padding:16px 12px 10px;white-space:normal;overflow:hidden}
  nav[aria-label="ページ"] a{display:block;padding:6px 14px;font-size:15px;line-height:1.6;border-radius:8px;margin-bottom:2px}
  nav a:hover{background:rgba(255,255,255,.12)}
  nav[aria-label="ページ"] a.on:hover{background:#f3f0ff}
  .pnav{display:none}
- .toc{display:block;position:fixed;left:0;top:356px;bottom:0;width:248px;padding:12px;white-space:normal;overflow-x:hidden;overflow-y:auto;background:#2f2566;scrollbar-width:thin;scrollbar-color:#6a5cae transparent}
+ .toc{display:block;position:fixed;left:0;top:393px;bottom:0;width:248px;padding:12px;white-space:normal;overflow-x:hidden;overflow-y:auto;background:#2f2566;scrollbar-width:thin;scrollbar-color:#6a5cae transparent}
  .toc a{display:block;padding:4px 10px;font-size:13px;line-height:1.5;border-radius:6px;color:#d9d3f5;border-left:3px solid transparent}
  .toc a.l2{font-weight:bold;color:#fff;font-size:14px;margin-top:6px}
  .toc a.l3{padding-left:20px}
@@ -169,6 +185,9 @@ a.t:active{background:#ece7ff}
  .jobs{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));grid-gap:10px}
  .civ,.job,.links li,.glo>div{width:auto;margin:0}
  .links a{height:100%}
+ .bosses{-webkit-columns:2 380px;columns:2 380px;-webkit-column-gap:14px;column-gap:14px}
+ .boss{-webkit-column-break-inside:avoid;break-inside:avoid}
+ .rel a:hover{border-color:#5a3fd1}
  .faq{-webkit-columns:2;columns:2;-webkit-column-gap:40px;column-gap:40px}
  .faq details{-webkit-column-break-inside:avoid;break-inside:avoid;margin-top:0}
  .cols{-webkit-columns:3 320px;columns:3 320px;-webkit-column-gap:32px;column-gap:32px}
@@ -202,7 +221,7 @@ a.t:active{background:#ece7ff}
  .pcards td+td:before{color:#a9a6bf}
 }}
 @media print{body{padding-left:0}nav,.toc{display:none!important}}
-</style><meta content="noindex,nofollow,noarchive" name="robots"/><meta content="no-referrer" name="referrer"/><meta content="FA攻略" name="apple-mobile-web-app-title"/><meta content="#241b4f" name="theme-color"/><link href="apple-touch-icon.png" rel="apple-touch-icon"/><link href="apple-touch-icon.png" rel="icon" type="image/png"/></head><body><nav aria-label="ページ"><a href="index.html">トップ</a><a class="on" href="basics.html">遊び方</a><a href="boss.html">文明・ボス</a><a href="jobs.html">職業</a><a href="jobref.html">職業早見表</a><a href="reward.html">報酬</a><a href="gear.html">装備・クォーツ</a><a href="build.html">ビルド・更新</a><a href="faq.html">TIPS・FAQ</a></nav><nav aria-label="このページの目次" class="pnav"><a href="#start">はじめに</a><a href="#flow">ゲームの流れ</a><a href="#battle">戦闘</a><a href="#party">8人プレイ</a><a href="#lobby">ロビー</a><a href="#trial">試練の台</a></nav><nav aria-label="このページの見出し" class="toc"><a class="l2" href="#h1">はじめての1ラン</a><a class="l3" href="#h2">操作早見表</a><a class="l3" href="#h3">序盤のコツ</a><a class="l3" href="#h4">報酬のカードとレアリティ</a><a class="l2" href="#h5">ゲームの流れ</a><a class="l3" href="#h6">ナイトメア（31ラウンドから）</a><a class="l2" href="#h7">戦闘の基本</a><a class="l3" href="#h8">予告と妨害</a><a class="l3" href="#atb">ATボーナス</a><a class="l2" href="#h9">8人で遊ぶ（前衛と控え）</a><a class="l2" href="#h10">ロビー「記録の間」の施設</a><a class="l3" href="#h11">依頼・実績・称号・図鑑</a><a class="l2" href="#h12">試練の台（呪い・祝福）</a><a class="l3" href="#h13">呪い（刻印）と試練のラン</a><a class="l3" href="#h14">祝福と記録なしのラン</a></nav><section class="band"><span class="anchor" id="start"></span><div class="wrap">
+</style><meta content="noindex,nofollow,noarchive" name="robots"/><meta content="no-referrer" name="referrer"/><meta content="FA攻略" name="apple-mobile-web-app-title"/><meta content="#241b4f" name="theme-color"/><link href="apple-touch-icon.png" rel="apple-touch-icon"/><link href="apple-touch-icon.png" rel="icon" type="image/png"/></head><body><nav aria-label="ページ"><a href="index.html">トップ</a><a class="on" href="basics.html">遊び方</a><a href="boss.html">文明・ボス</a><a href="bosses.html">ボス別攻略</a><a href="jobs.html">職業</a><a href="jobref.html">職業早見表</a><a href="reward.html">報酬</a><a href="gear.html">装備・クォーツ</a><a href="build.html">ビルド・更新</a><a href="faq.html">TIPS・FAQ</a></nav><nav aria-label="このページの目次" class="pnav"><a href="#start">はじめに</a><a href="#flow">ゲームの流れ</a><a href="#battle">戦闘</a><a href="#party">8人プレイ</a><a href="#lobby">ロビー</a><a href="#trial">試練の台</a></nav><nav aria-label="このページの見出し" class="toc"><a class="l2" href="#h1">はじめての1ラン</a><a class="l3" href="#h2">操作早見表</a><a class="l3" href="#h3">序盤のコツ</a><a class="l3" href="#h4">報酬のカードとレアリティ</a><a class="l2" href="#h5">ゲームの流れ</a><a class="l3" href="#h6">ナイトメア（31ラウンドから）</a><a class="l2" href="#h7">戦闘の基本</a><a class="l3" href="#h8">予告と妨害</a><a class="l3" href="#atb">ATボーナス</a><a class="l2" href="#h9">8人で遊ぶ（前衛と控え）</a><a class="l2" href="#h10">ロビー「記録の間」の施設</a><a class="l3" href="#h11">依頼・実績・称号・図鑑</a><a class="l2" href="#h12">試練の台（呪い・祝福）</a><a class="l3" href="#h13">呪い（刻印）と試練のラン</a><a class="l3" href="#h14">祝福と記録なしのラン</a></nav><section class="band"><span class="anchor" id="start"></span><div class="wrap">
 <span class="anchor" id="h1"></span><h2>はじめての1ラン</h2>
 <p>ロビー「記録の間」で準備して、4ステップで出撃できます。</p>
 <ol class="steps">
@@ -385,4 +404,4 @@ a.t:active{background:#ece7ff}
 </div>
 </div>
 <p class="note">ここでの「祝福」はランを楽にする試練の台の設定です。<a class="t" data-t="7" href="jobref.html#ref258">聖弓兵</a>などの職業が使う資源としての「祝福」とは別物です。個々の祝福・刻印の中身は、遊び方の画面には書かれていませんでした。</p>
-</div></section><p class="pager"><a href="index.html">← トップ</a><a class="nx" href="boss.html">文明・ボス →</a></p><footer>情報は有志Wiki「Frontier Archive - Codex」とゲーム内の「遊び方」画面（2026年12月8日確認）をもとにまとめたものです。X（旧Twitter）の投稿は2026年12月13日に確認し、未検証のものはそう書いています。数値はアップデートで変わることがあります。</footer><script src="terms.js?v=050347bd"></script><script src="popup.js?v=32d4a6ed"></script><script src="pc.js?v=a0b7f96e"></script></body></html>
+</div></section><p class="pager"><a href="index.html">← トップ</a><a class="nx" href="boss.html">文明・ボス →</a></p><footer>情報は有志Wiki「Frontier Archive - Codex」とゲーム内の「遊び方」画面（2026年12月8日確認）をもとにまとめたものです。X（旧Twitter）の投稿は2026年12月13日に確認し、未検証のものはそう書いています。数値はアップデートで変わることがあります。</footer><script src="terms.js?v=b35d1890"></script><script src="popup.js?v=65b34692"></script><script src="pc.js?v=a0b7f96e"></script></body></html>

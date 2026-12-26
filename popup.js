@@ -49,11 +49,19 @@
     var t = e.target;
     while (t && t !== document && t.nodeName !== 'A') t = t.parentNode;
     if (!t || t === document) return;
-    if (t.className === 'pop-more') { from = null; close(); return; }
+    if (/^pop-more/.test(t.className)) { from = null; close(); return; }
     if (t.className !== 't' || e.ctrlKey || e.metaKey || e.shiftKey) return;
     var term = data[t.getAttribute('data-t')];
     if (!term) return;
     e.preventDefault(); open(t, term);
   }, false);
+  /* 折りたたみの中へ飛ぶときは、先に開く */
+  function reveal() {
+    var id = decodeURIComponent(location.hash.slice(1)), t = id && document.getElementById(id), n = t, shut = false;
+    while (n) { if (n.nodeName === 'DETAILS' && !n.hasAttribute('open')) { n.setAttribute('open', ''); shut = true; } n = n.parentNode; }
+    if (shut) t.scrollIntoView();
+  }
+  window.addEventListener('hashchange', reveal, false);
+  reveal();
   document.addEventListener('keydown', function (e) { if (e.keyCode === 27) close(); }, false);
 })();

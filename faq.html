@@ -137,18 +137,34 @@ a.t:active{background:#ece7ff}
 @media print{.pop,.pop-bg{display:none!important}}
 .pop-note{font-size:13px;color:#5d5876;margin:0 44px 10px 0}
 
+/* ボス名のリンクと、ボス別攻略・職業からのリンク */
+a.b{color:#4b3aa6}
+.boss{border:1px solid #e3e1ee;border-radius:12px;padding:14px;background:#fff;margin-bottom:12px}
+.boss h3{display:inline}
+.boss dl{margin:8px 0 0}.boss dt{font-size:13px;color:#5b5870}.boss dd{margin:0 0 8px;font-size:15px}
+.cbs{margin-top:8px;font-size:15px}.cbs p{margin:0}
+.rel{margin:7px 0 0}
+.rel a{display:inline-block;font-size:13px;line-height:1.5;padding:4px 10px;margin:0 6px 6px 0;border:1px solid #cfc7ee;border-radius:14px;text-decoration:none;color:#4b3aa6}
+.rel a.main{background:#5a3fd1;border-color:#5a3fd1;color:#fff}
+.pop dd .pop-more{margin-right:16px;padding:4px 0}
+.pop dd .main{font-weight:bold}
+@media (prefers-color-scheme:dark){
+ a.b{color:#a996ff}.boss{background:#121020;border-color:#2c2845}.band:nth-of-type(odd) .boss{background:#1b1830}.boss dt{color:#a9a6bf}
+ .rel a{color:#c3b6ff;border-color:#4a4275}.rel a.main{color:#fff}
+}
+
 /* ---- PCなど広い画面（1000px以上）だけの見た目。スマホには影響しない（make-site.py が付ける） ---- */
 .toc{display:none}
 @supports (display:grid){@media (min-width:1000px){
  body{padding-left:248px}
  .anchor{top:-16px}
  /* 左に固定した目次：上がページ、下がこのページの見出し */
- nav[aria-label="ページ"]{position:fixed;left:0;top:0;width:248px;height:356px;padding:16px 12px 10px;white-space:normal;overflow:hidden}
+ nav[aria-label="ページ"]{position:fixed;left:0;top:0;width:248px;height:393px;padding:16px 12px 10px;white-space:normal;overflow:hidden}
  nav[aria-label="ページ"] a{display:block;padding:6px 14px;font-size:15px;line-height:1.6;border-radius:8px;margin-bottom:2px}
  nav a:hover{background:rgba(255,255,255,.12)}
  nav[aria-label="ページ"] a.on:hover{background:#f3f0ff}
  .pnav{display:none}
- .toc{display:block;position:fixed;left:0;top:356px;bottom:0;width:248px;padding:12px;white-space:normal;overflow-x:hidden;overflow-y:auto;background:#2f2566;scrollbar-width:thin;scrollbar-color:#6a5cae transparent}
+ .toc{display:block;position:fixed;left:0;top:393px;bottom:0;width:248px;padding:12px;white-space:normal;overflow-x:hidden;overflow-y:auto;background:#2f2566;scrollbar-width:thin;scrollbar-color:#6a5cae transparent}
  .toc a{display:block;padding:4px 10px;font-size:13px;line-height:1.5;border-radius:6px;color:#d9d3f5;border-left:3px solid transparent}
  .toc a.l2{font-weight:bold;color:#fff;font-size:14px;margin-top:6px}
  .toc a.l3{padding-left:20px}
@@ -169,6 +185,9 @@ a.t:active{background:#ece7ff}
  .jobs{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));grid-gap:10px}
  .civ,.job,.links li,.glo>div{width:auto;margin:0}
  .links a{height:100%}
+ .bosses{-webkit-columns:2 380px;columns:2 380px;-webkit-column-gap:14px;column-gap:14px}
+ .boss{-webkit-column-break-inside:avoid;break-inside:avoid}
+ .rel a:hover{border-color:#5a3fd1}
  .faq{-webkit-columns:2;columns:2;-webkit-column-gap:40px;column-gap:40px}
  .faq details{-webkit-column-break-inside:avoid;break-inside:avoid;margin-top:0}
  .cols{-webkit-columns:3 320px;columns:3 320px;-webkit-column-gap:32px;column-gap:32px}
@@ -202,7 +221,7 @@ a.t:active{background:#ece7ff}
  .pcards td+td:before{color:#a9a6bf}
 }}
 @media print{body{padding-left:0}nav,.toc{display:none!important}}
-</style><meta content="noindex,nofollow,noarchive" name="robots"/><meta content="no-referrer" name="referrer"/><meta content="FA攻略" name="apple-mobile-web-app-title"/><meta content="#241b4f" name="theme-color"/><link href="apple-touch-icon.png" rel="apple-touch-icon"/><link href="apple-touch-icon.png" rel="icon" type="image/png"/></head><body><nav aria-label="ページ"><a href="index.html">トップ</a><a href="basics.html">遊び方</a><a href="boss.html">文明・ボス</a><a href="jobs.html">職業</a><a href="jobref.html">職業早見表</a><a href="reward.html">報酬</a><a href="gear.html">装備・クォーツ</a><a href="build.html">ビルド・更新</a><a class="on" href="faq.html">TIPS・FAQ</a></nav><nav aria-label="このページの目次" class="pnav"><a href="#tips">TIPS</a><a href="#faq">FAQ</a><a href="#words">用語集</a><a href="#links">リンク</a></nav><nav aria-label="このページの見出し" class="toc"><a class="l2" href="#h1">ゲーム内TIPS</a><a class="l3" href="#h2">基本・知っておきたいこと</a><a class="l3" href="#h3">攻略のコツ・マル秘</a><a class="l2" href="#h4">よくある質問</a><a class="l3" href="#h5">Discordで分かった仕様</a><a class="l2" href="#h6">用語集</a><a class="l2" href="#h7">リンク集</a></nav><section class="band"><span class="anchor" id="tips"></span><div class="wrap">
+</style><meta content="noindex,nofollow,noarchive" name="robots"/><meta content="no-referrer" name="referrer"/><meta content="FA攻略" name="apple-mobile-web-app-title"/><meta content="#241b4f" name="theme-color"/><link href="apple-touch-icon.png" rel="apple-touch-icon"/><link href="apple-touch-icon.png" rel="icon" type="image/png"/></head><body><nav aria-label="ページ"><a href="index.html">トップ</a><a href="basics.html">遊び方</a><a href="boss.html">文明・ボス</a><a href="bosses.html">ボス別攻略</a><a href="jobs.html">職業</a><a href="jobref.html">職業早見表</a><a href="reward.html">報酬</a><a href="gear.html">装備・クォーツ</a><a href="build.html">ビルド・更新</a><a class="on" href="faq.html">TIPS・FAQ</a></nav><nav aria-label="このページの目次" class="pnav"><a href="#tips">TIPS</a><a href="#faq">FAQ</a><a href="#words">用語集</a><a href="#links">リンク</a></nav><nav aria-label="このページの見出し" class="toc"><a class="l2" href="#h1">ゲーム内TIPS</a><a class="l3" href="#h2">基本・知っておきたいこと</a><a class="l3" href="#h3">攻略のコツ・マル秘</a><a class="l2" href="#h4">よくある質問</a><a class="l3" href="#h5">Discordで分かった仕様</a><a class="l2" href="#h6">用語集</a><a class="l2" href="#h7">リンク集</a></nav><section class="band"><span class="anchor" id="tips"></span><div class="wrap">
 <span class="anchor" id="h1"></span><h2>ゲーム内TIPS</h2>
 <p>ロビーや報酬台にいるとき画面の左下に出る「TIPS」の文です。2026-12-20の動画で読めたものをまとめました（一部読み取れなかった部分は「…」）。</p>
 <div class="grid2">
@@ -231,16 +250,16 @@ a.t:active{background:#ece7ff}
 <li>（マル秘）ハザードは、原典を倒したランの11ラウンド以降にだけ現れる。</li>
 <li>（マル秘）原典を倒したあとは、ラウンドを越えるたびにハザードの出現率が上がる。ロビーに予兆が出たら要注意（勝ち方で出やすいハザードが変わる）。</li>
 <li>（マル秘）ハザードの第1形態を倒すと第2形態へ。それも倒せば討伐で、装備が解放される。</li>
-<li>アクエリアの大いなる洪水／サングリアの紅血の大祭は、立っている全員で分けて受ける。倒れた仲間は先に起こしておこう。</li>
-<li>グラヴィスの王の引力は、いちばん近いひとりを貫き、その背へ抜ける。近くの人のうしろに並ばない。</li>
-<li>（マル秘）ゲフィオンの千鎖の処断は、目の前のひとりに大きく当たり、そのうしろにも届く。前に立つ人のうしろに並ばない。</li>
+<li><a class="b" href="bosses.html#b17">アクエリア</a>の大いなる洪水／<a class="b" href="bosses.html#b27">サングリア</a>の紅血の大祭は、立っている全員で分けて受ける。倒れた仲間は先に起こしておこう。</li>
+<li><a class="b" href="bosses.html#b30">グラヴィス</a>の王の引力は、いちばん近いひとりを貫き、その背へ抜ける。近くの人のうしろに並ばない。</li>
+<li>（マル秘）<a class="b" href="bosses.html#b26">ゲフィオン</a>の千鎖の処断は、目の前のひとりに大きく当たり、そのうしろにも届く。前に立つ人のうしろに並ばない。</li>
 <li>剣仙セイランは型を順に出す。最後の「終ノ型」は距離2.5m以内だけが安全。</li>
-<li>アイアンフォートの主砲旋回は要塞のまわりをなぎ払う。距離2m以内に入れば当たらない。</li>
-<li>アーセナルの千発斉射は5連射。防御していれば1発も当たらない。</li>
+<li><a class="b" href="bosses.html#b15">アイアンフォート</a>の主砲旋回は要塞のまわりをなぎ払う。距離2m以内に入れば当たらない。</li>
+<li><a class="b" href="bosses.html#b14">アーセナル</a>の千発斉射は5連射。防御していれば1発も当たらない。</li>
 <li>（マル秘）ボンバルダの全弾発射は、砲身の足もとに集まれば当たらない。</li>
-<li>（マル秘）グラビティウェルの井戸の底は近くの者を引き寄せる（当たると気絶）。6mより離れれば届かない。</li>
-<li>（マル秘）フェイトの予定された終わりは、HPが35%を切った人から終わらせる。</li>
-<li>（マル秘）ヤヌスは炎の相に魔法、氷の相に物理で攻めると良い。</li>
+<li>（マル秘）<a class="b" href="bosses.html#b35">グラビティウェル</a>の井戸の底は近くの者を引き寄せる（当たると気絶）。6mより離れれば届かない。</li>
+<li>（マル秘）<a class="b" href="bosses.html#b32">フェイト</a>の予定された終わりは、HPが35%を切った人から終わらせる。</li>
+<li>（マル秘）<a class="b" href="bosses.html#b33">ヤヌス</a>は炎の相に魔法、氷の相に物理で攻めると良い。</li>
 <li>（マル秘）ファンタズマは、ちらついていない個体が本物。</li>
 </ul>
 </div>
@@ -249,7 +268,7 @@ a.t:active{background:#ece7ff}
 <span class="anchor" id="h4"></span><h2>よくある質問</h2>
 <details><summary>どの職業を使えばいい？</summary><p>好きな職業で大丈夫です。複数人ならアタック・レンジ・アサシン・スペシャルをバランスよく組むと攻略しやすくなります。</p></details>
 <details><summary>装備は何を使えばいい？</summary><p>迷ったら<a class="t" data-t="4" href="gear.html#t6">疾風の靴</a>です。移動距離が重要なゲームなので、移動を伸ばす装備を優先しましょう。</p></details>
-<details><summary>クォーツは何がいい？</summary><p>全職業向けは<a class="t" data-t="28" href="gear.html#qr6">闘気の結晶</a>と<a class="t" data-t="30" href="gear.html#qr7">気迫の結晶</a>です。職業によっては<a class="t" data-t="176" href="gear.html#qr0">鍛錬の結晶</a>や<a class="t" data-t="177" href="gear.html#qr1">頑丈の結晶</a>も有効です。</p></details>
+<details><summary>クォーツは何がいい？</summary><p>全職業向けは<a class="t" data-t="28" href="gear.html#qr6">闘気の結晶</a>と<a class="t" data-t="30" href="gear.html#qr7">気迫の結晶</a>です。職業によっては<a class="t" data-t="157" href="gear.html#qr0">鍛錬の結晶</a>や<a class="t" data-t="158" href="gear.html#qr1">頑丈の結晶</a>も有効です。</p></details>
 <details><summary>プレイ時間はどのくらい？</summary><p>慣れるまでは1文明約40分、30ラウンドの凱旋まで約2時間です。慣れれば50ラウンドを1時間前後で終えられます。</p></details>
 <details><summary>悪夢の扉に進んでいい？</summary><p>敵が強化された高難度コンテンツで、入ると50ラウンドまで凱旋できません。慣れてから挑戦しましょう。</p></details>
 <details><summary>魔石はラン以外で使える？</summary><p>使えません。次のランにも持ち越せないので、ラン中に使い切りましょう（引き直し1個、今の3枚のレアリティを1段階ずつ上げるのに3個）。</p></details>
@@ -278,4 +297,4 @@ a.t:active{background:#ece7ff}
 <li><a href="https://www.youtube.com/watch?v=548NZtb8Tx8">公式トレーラー<span>YouTube</span></a></li>
 <li><a href="https://x.com/Liwa__o">りわ（制作者）<span>X ・ #frarc</span></a></li>
 </ul>
-</div></section><p class="pager"><a href="build.html">← ビルド・更新</a></p><footer>情報は有志Wiki「Frontier Archive - Codex」とゲーム内の「遊び方」画面（2026年12月8日確認）をもとにまとめたものです。X（旧Twitter）の投稿は2026年12月13日に確認し、未検証のものはそう書いています。数値はアップデートで変わることがあります。</footer><script src="terms.js?v=050347bd"></script><script src="popup.js?v=32d4a6ed"></script><script src="pc.js?v=a0b7f96e"></script></body></html>
+</div></section><p class="pager"><a href="build.html">← ビルド・更新</a></p><footer>情報は有志Wiki「Frontier Archive - Codex」とゲーム内の「遊び方」画面（2026年12月8日確認）をもとにまとめたものです。X（旧Twitter）の投稿は2026年12月13日に確認し、未検証のものはそう書いています。数値はアップデートで変わることがあります。</footer><script src="terms.js?v=b35d1890"></script><script src="popup.js?v=65b34692"></script><script src="pc.js?v=a0b7f96e"></script></body></html>

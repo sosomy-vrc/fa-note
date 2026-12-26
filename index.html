@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+
+<html lang="ja"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>FrontierArchive 攻略まとめ</title><style>/* 古いiPhone(iOS 9〜)向け。CSS変数・grid・gap・clamp・light-dark()は使わない */
+*{-webkit-box-sizing:border-box;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:#fff;color:#17142a;font-size:16px;line-height:1.7;font-family:-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","ヒラギノ角ゴ ProN W3","Yu Gothic",Meiryo,sans-serif;overflow-x:hidden;word-wrap:break-word;overflow-wrap:break-word}
+a{color:#5a3fd1}
+h1,h2,h3{font-family:"Hiragino Mincho ProN","ヒラギノ明朝 ProN","Yu Mincho",serif;line-height:1.25;margin:0;font-weight:bold}
+h2{font-size:26px;margin-bottom:12px}
+h3{font-size:19px;margin:0 0 6px}
+p{margin:0 0 10px}
+img{max-width:100%;height:auto}
+.wrap{max-width:1100px;margin:0 auto}
+.band{padding:28px 16px}
+.band:nth-of-type(even){background:#f6f5fb}
+.anchor{display:block;position:relative;top:-60px;height:0;visibility:hidden}
+/* 目次（上に固定、横スクロール） */
+nav{position:-webkit-sticky;position:sticky;top:0;z-index:5;background:#241b4f;white-space:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:6px 8px}
+nav a{display:inline-block;color:#f3f0ff;text-decoration:none;font-size:14px;padding:9px 11px;border-radius:20px}
+nav a:active{background:rgba(255,255,255,.15)}
+/* ヒーロー */
+.hero{background:#241b4f;color:#f3f0ff;padding:24px 16px}
+.hero h1{font-size:32px;margin-bottom:14px;color:#fff}
+.hero p{color:#d9d3f5}
+.facts{margin:16px -5px;overflow:hidden}
+.facts div{float:left;width:46%;margin:5px 2%;border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:9px 11px}
+.facts b{display:block;font-size:19px;color:#fff;font-family:"Hiragino Mincho ProN","Yu Mincho",serif}
+.facts span{font-size:13px;color:#c9c2ee}
+.btn{display:inline-block;background:#fff;color:#241b4f;text-decoration:none;font-weight:bold;padding:11px 18px;border-radius:24px;margin:4px 8px 4px 0}
+.btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)}
+.dial{display:block;width:100%;max-width:300px;height:auto;margin:20px auto 0}
+.dial text{font-size:17px;font-weight:bold;fill:#fff}
+/* 手順 */
+.steps{counter-reset:s;padding:0;margin:0 0 10px;list-style:none}
+.steps li{background:#f6f5fb;border:1px solid #e3e1ee;border-radius:12px;padding:14px 14px 12px 52px;position:relative;margin-bottom:12px}
+.band:nth-of-type(even) .steps li{background:#fff}
+.steps li:before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:13px;width:28px;height:28px;line-height:28px;text-align:center;border-radius:50%;background:#5a3fd1;color:#fff;font-weight:bold}
+.grid2>*{margin-bottom:16px}
+.tips{padding-left:1.2em;margin:0 0 10px}.tips li{margin-bottom:8px}
+/* 表 */
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-bottom:10px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #e3e1ee;vertical-align:top}
+th{font-size:13px;color:#5b5870;font-weight:bold}
+/* カード */
+.civ{border:1px solid #e3e1ee;border-top:6px solid #888;border-radius:12px;padding:14px;background:#fff;margin-bottom:12px}
+.civ .perk{font-size:13px;color:#5b5870;margin-bottom:8px}
+.civ ul{padding-left:1.1em;margin:6px 0 8px;font-size:15px}
+details{margin-top:6px}
+summary{cursor:pointer;color:#5a3fd1;font-size:14px;padding:4px 0}
+.job{border:1px solid #e3e1ee;border-left:5px solid #888;border-radius:10px;padding:9px 12px;background:#fff;margin-bottom:8px}
+.job b{font-size:16px}.job small{display:block;color:#5b5870;font-size:13px}
+.job p{font-size:14px;margin:4px 0 0}
+.tag{display:inline-block;font-size:12px;line-height:1.5;border-radius:6px;padding:1px 7px;margin-left:6px;background:#f6f5fb;border:1px solid #e3e1ee;color:#5b5870;vertical-align:2px}
+.note{font-size:14px;color:#5b5870}
+.glo{margin:0}.glo dt{font-weight:bold}.glo dd{margin:0 0 10px;font-size:15px}
+.faq details{border-bottom:1px solid #e3e1ee;padding:6px 0}
+.faq summary{color:#17142a;font-weight:bold;font-size:16px;padding:6px 0}
+.faq p{font-size:15px;margin:6px 0 8px}
+.links{padding:0;list-style:none;margin:0}
+.links li{margin-bottom:10px}
+.links a{display:block;border:1px solid #e3e1ee;border-radius:10px;padding:12px 14px;text-decoration:none;color:#17142a;background:#fff}
+.links a span{display:block;font-size:13px;color:#5b5870}
+footer{padding:24px 16px;font-size:13px;color:#5b5870;border-top:1px solid #e3e1ee}
+/* 分類見出しとジャンプ */
+.grp{margin-top:22px;padding-bottom:4px;border-bottom:2px solid #e3e1ee}
+.jump{margin:8px 0 4px;line-height:2.4}
+.jump a{display:inline-block;line-height:1.5;border:1px solid #e3e1ee;background:#fff;border-radius:16px;padding:5px 11px;margin:0 6px 2px 0;font-size:14px;text-decoration:none;color:#17142a}
+/* アイコン */
+.bi{display:block;overflow:hidden}
+.bi .ic{float:left;margin-right:10px}
+.bi>span:last-child{display:block;overflow:hidden}
+.ic{display:inline-block;width:48px;height:48px;border-radius:8px;background-color:#0b1024;background-size:48px 48px;background-repeat:no-repeat}
+/* スマホ：表を縦並びに */
+@media (max-width:600px){
+ table{font-size:14px}
+ .stack thead{display:none}
+ .stack,.stack tbody,.stack tr,.stack td{display:block;width:auto}
+ .stack tr{padding:8px 0;border-bottom:1px solid #e3e1ee}
+ .stack td{border:0;padding:2px 0 2px 6.5em;overflow:hidden}
+ .stack td:before{content:attr(data-l);float:left;width:6em;margin-left:-6.5em;color:#5b5870;font-size:13px}
+ .stack td:empty{display:none}
+ .stack td[data-l=""]{padding-left:0}
+}
+/* 広い画面：横に並べる（flexは古いiOS用に-webkit-も） */
+@media (min-width:700px){
+ .band{padding:44px 4%}
+ h2{font-size:32px}
+ .hero{padding:44px 4%}
+ .hero .wrap{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center}
+ .hero .wrap>div{-webkit-flex:1.1;flex:1.1;padding-right:32px}
+ .hero .dial{-webkit-flex:1;flex:1;max-width:400px;margin:0}
+ .hero h1{font-size:46px}
+ .facts div{width:21%;margin:5px 2%}
+ .civs,.jobs,.grid2,.links,.glo{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin-left:-6px;margin-right:-6px}
+ .civ,.job,.grid2>*,.links li,.glo>div{width:48%;margin-left:1%;margin-right:1%}
+ .steps{overflow:hidden}
+ .steps li{float:left;width:48%;margin-right:2%}
+}
+@media (min-width:1000px){
+ .civ,.job,.links li,.glo>div{width:31.3%}
+}
+/* ダークモード（対応している端末だけ） */
+@media (prefers-color-scheme:dark){
+ body{background:#121020;color:#ecebf5}
+ a,summary{color:#a996ff}
+ .band:nth-of-type(even),.steps li,.tag{background:#1b1830}
+ .band:nth-of-type(even) .steps li,.civ,.job,.links a,.jump a{background:#121020}
+ .steps li,.civ,.job,.tag,.links a,.jump a,th,td,.grp,.faq details,footer,.stack tr{border-color:#2c2845}
+ .note,th,.civ .perk,.job small,.tag,.links a span,footer,.stack td:before{color:#a9a6bf}
+ .faq summary,.links a,.jump a{color:#ecebf5}
+ .steps li:before{background:#7a62e6}
+}
+h4{font-size:16px;margin:18px 0 6px;font-weight:bold}
+
+.pnav{position:static;background:#2f2566;white-space:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:4px 8px}
+.pnav a{display:inline-block;color:#e4defc;text-decoration:none;font-size:13px;padding:7px 10px}nav a.on{background:#f3f0ff;color:#241b4f;font-weight:bold}
+.menu{list-style:none;padding:0;margin:0}.menu li{margin:0 0 10px}.menu a{display:block;border:1px solid #d9d3f0;border-radius:10px;padding:12px 14px;text-decoration:none;color:#1d1838;background:#fff}.menu b{font-size:17px}.menu span{display:block;font-size:13px;color:#5d5876}
+.pager{overflow:hidden;padding:16px max(4vw,16px)}.pager a{color:#4b3aa6}.pager .nx{float:right}</style><meta content="noindex,nofollow,noarchive" name="robots"/><meta content="no-referrer" name="referrer"/><meta content="FA攻略" name="apple-mobile-web-app-title"/><meta content="#241b4f" name="theme-color"/><link href="apple-touch-icon.png" rel="apple-touch-icon"/><link href="apple-touch-icon.png" rel="icon" type="image/png"/></head><body><nav aria-label="ページ"><a class="on" href="index.html">トップ</a><a href="basics.html">遊び方</a><a href="boss.html">文明・ボス</a><a href="jobs.html">職業</a><a href="jobref.html">職業早見表</a><a href="reward.html">報酬</a><a href="gear.html">装備・クォーツ</a><a href="build.html">ビルド・更新</a><a href="faq.html">TIPS・FAQ</a></nav><header class="hero">
+<div class="wrap">
+<div>
+<h1>FrontierArchive<br/>攻略まとめ</h1>
+<p>VRChatのワールド「Frontier Archive」の総合攻略ページです。滅びた8つの文明の記録に挑む、ターン制ローグライトのコマンドバトルRPGです。最大8人で遊べて、ソロでも挑戦できます。</p>
+<div class="facts">
+<div><b>最大8人</b><span>前衛4人＋控え</span></div>
+<div><b>8文明</b><span>1文明＝10ラウンド</span></div>
+<div><b>4ロール</b><span>×各文明4パーク</span></div>
+<div><b>約2時間</b><span>30ラウンド凱旋の目安</span></div>
+</div>
+<a class="btn" href="https://vrchat.com/home/launch?worldId=wrld_b972d858-46bb-4e6e-92e8-5792a529d283">ワールドを開く</a><a class="btn ghost" href="https://www.youtube.com/watch?v=548NZtb8Tx8">トレーラー</a>
+</div>
+<svg aria-label="8つの文明。タップで各文明の情報へ" class="dial" id="dial" role="img" viewbox="0 0 400 400" xmlns:xlink="http://www.w3.org/1999/xlink"><a aria-label="王国" href="boss.html#civ-0" xlink:href="boss.html#civ-0"><path d="M129.4017776769684 23.60303005769117A190 190 0 0 1 270.5982223230316 23.60303005769117L228.98242811156035 127.58440181315743A78 78 0 0 0 171.01757188843968 127.58440181315743Z" fill="#c8941a"></path><text text-anchor="middle" x="200" y="72">王国</text></a><a aria-label="魔導" href="boss.html#civ-1" xlink:href="boss.html#civ-1"><path d="M274.81101188263506 25.34802462870269A190 190 0 0 1 374.65197537129734 125.18898811736499L271.69923199453257 169.28811091133932A78 78 0 0 0 230.7118890886607 128.30076800546743Z" fill="#c2412d"></path><text text-anchor="middle" x="294.7523086789974" y="111.24769132100263">魔導</text></a><a aria-label="東方" href="boss.html#civ-2" xlink:href="boss.html#civ-2"><path d="M376.39696994230883 129.4017776769684A190 190 0 0 1 376.39696994230883 270.59822232303156L272.41559818684254 228.98242811156035A78 78 0 0 0 272.41559818684254 171.01757188843965Z" fill="#228a7c"></path><text text-anchor="middle" x="334" y="206">東方</text></a><a aria-label="機工" href="boss.html#civ-3" xlink:href="boss.html#civ-3"><path d="M374.65197537129734 274.811011882635A190 190 0 0 1 274.81101188263506 374.65197537129734L230.7118890886607 271.69923199453257A78 78 0 0 0 271.69923199453257 230.71188908866068Z" fill="#6f7680"></path><text text-anchor="middle" x="294.7523086789974" y="300.75230867899734">機工</text></a><a aria-label="精霊" href="boss.html#civ-4" xlink:href="boss.html#civ-4"><path d="M270.5982223230316 376.39696994230883A190 190 0 0 1 129.4017776769684 376.39696994230883L171.01757188843968 272.41559818684254A78 78 0 0 0 228.98242811156035 272.41559818684254Z" fill="#3f9a4a"></path><text text-anchor="middle" x="200" y="340">精霊</text></a><a aria-label="天界" href="boss.html#civ-5" xlink:href="boss.html#civ-5"><path d="M125.18898811736499 374.65197537129734A190 190 0 0 1 25.34802462870269 274.81101188263506L128.30076800546743 230.7118890886607A78 78 0 0 0 169.28811091133932 271.69923199453257Z" fill="#3f86d6"></path><text text-anchor="middle" x="105.24769132100263" y="300.7523086789974">天界</text></a><a aria-label="深淵" href="boss.html#civ-6" xlink:href="boss.html#civ-6"><path d="M23.60303005769117 270.5982223230316A190 190 0 0 1 23.60303005769117 129.40177767696844L127.58440181315743 171.01757188843968A78 78 0 0 0 127.58440181315743 228.98242811156035Z" fill="#8e2ba3"></path><text text-anchor="middle" x="66" y="206.00000000000003">深淵</text></a><a aria-label="星界" href="boss.html#civ-7" xlink:href="boss.html#civ-7"><path d="M25.34802462870269 125.188988117365A190 190 0 0 1 125.18898811736494 25.34802462870269L169.2881109113393 128.30076800546743A78 78 0 0 0 128.30076800546743 169.28811091133932Z" fill="#4a4fc9"></path><text text-anchor="middle" x="105.2476913210026" y="111.24769132100263">星界</text></a><circle cx="200" cy="200" fill="#1a1340" r="70" stroke="#ffffff33"></circle><text fill="#fff" style="font:700 17px serif" text-anchor="middle" x="200" y="194">記録の間</text><text fill="#c9c2ee" style="font:13px sans-serif" text-anchor="middle" x="200" y="218">タップで文明へ</text></svg>
+</div>
+</header><section class="band"><div class="wrap"><h2>ページ一覧</h2><ul class="menu"><li><a href="basics.html"><b>遊び方</b><span>はじめての1ラン・ゲームの流れ・戦闘・8人プレイ・ロビー・試練の台</span></a></li><li><a href="boss.html"><b>文明・ボス</b><span>8文明・ボス攻略・ハザード</span></a></li><li><a href="jobs.html"><b>職業</b><span>職業一覧・強い職業・職業の指南</span></a></li><li><a href="jobref.html"><b>職業早見表</b><span>職業ごとのスキルの早見表</span></a></li><li><a href="reward.html"><b>報酬</b><span>ラウンド後に選ぶ報酬カード</span></a></li><li><a href="gear.html"><b>装備・クォーツ</b><span>装備・クォーツ（効果から探す）・アーツ</span></a></li><li><a href="build.html"><b>ビルド・更新</b><span>ビルド相談・更新履歴・X情報</span></a></li><li><a href="faq.html"><b>TIPS・FAQ</b><span>TIPS・FAQ・用語集・リンク</span></a></li></ul></div></section><section class="band"><span class="anchor" id="event"></span><div class="wrap">
+<h2>開催中のイベント「余白の夜」</h2>
+<p>期間限定のイベントです。何をすればいいか迷ったら、<b>毎日宿でログイン</b>して、<b>星界で星砂を集める</b>の2つをやればOKです。</p>
+<div class="scroll"><table class="stack"><thead><tr><th>期間</th><th>日程</th></tr></thead><tbody>
+<tr><td data-l="期間">全体</td><td data-l="日程">12月18日〜1月7日</td></tr>
+<tr><td data-l="期間">第一弾</td><td data-l="日程">12月18日〜12月31日</td></tr>
+<tr><td data-l="期間">第二弾</td><td data-l="日程">1月1日〜1月7日</td></tr>
+</tbody></table></div>
+<h3 style="margin-top:16px">やること</h3>
+<ul class="tips">
+<li><b>毎日ログインする（宿に行く）</b><br/>ログイン報酬として、限定装備（「夜待ちの灯」<span class="tag">推定</span>、効果は未確認）と、毎日チップ1万・核50個がもらえます。ログイン回数に応じた報酬もあるので、全部受け取りたいなら毎日ログインしましょう。ログインの判定は<b>宿に行ったとき</b>です。ワールドに入るだけでは数えられないので注意してください。</li>
+<li><b>星界で「名前のない星」を踏んで星砂を集める</b><br/>星界のラウンドに紫色の輪「名前のない星」が出ます。その上で手番を終えると「星砂」が1つもらえます。1ラウンドに3回まで出るので、星界を1周（10ラウンド）すると最大30個集まります。星砂は報酬と交換できます。</li>
+<li><b>イベント限定ボスに挑む</b><br/>イベント中は、星界の雑魚ラウンドの代わりにイベント限定のボスが出ます。<b>負けてもランは続きます</b>。攻略方法は宿で確認できます。</li>
+</ul>
+<p class="note">星砂の交換先の一覧と限定ボスの詳しい攻略は、まだこのページに載せていません。宿や交換所の画面のスクショをもらえれば追加します。情報は12月19日時点で共有されたイベント解説にもとづいています。</p>
+<p class="note">Discord（12/18）では「暦外のルナフォールを倒しても装備や報酬が落ちなかった」という報告が浅層・深層の両方であり、1月1日からの第二弾で追加される分が対象ではないか、と見られています（未検証）。</p>
+</div></section><p class="pager"><a class="nx" href="basics.html">遊び方 →</a></p><footer>情報は有志Wiki「Frontier Archive - Codex」とゲーム内の「遊び方」画面（2026年12月8日確認）をもとにまとめたものです。X（旧Twitter）の投稿は2026年12月13日に確認し、未検証のものはそう書いています。数値はアップデートで変わることがあります。</footer></body></html>

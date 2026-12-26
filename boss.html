@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+
+<html lang="ja"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>文明・ボス｜FrontierArchive 攻略まとめ</title><style>/* 古いiPhone(iOS 9〜)向け。CSS変数・grid・gap・clamp・light-dark()は使わない */
+*{-webkit-box-sizing:border-box;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:#fff;color:#17142a;font-size:16px;line-height:1.7;font-family:-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","ヒラギノ角ゴ ProN W3","Yu Gothic",Meiryo,sans-serif;overflow-x:hidden;word-wrap:break-word;overflow-wrap:break-word}
+a{color:#5a3fd1}
+h1,h2,h3{font-family:"Hiragino Mincho ProN","ヒラギノ明朝 ProN","Yu Mincho",serif;line-height:1.25;margin:0;font-weight:bold}
+h2{font-size:26px;margin-bottom:12px}
+h3{font-size:19px;margin:0 0 6px}
+p{margin:0 0 10px}
+img{max-width:100%;height:auto}
+.wrap{max-width:1100px;margin:0 auto}
+.band{padding:28px 16px}
+.band:nth-of-type(even){background:#f6f5fb}
+.anchor{display:block;position:relative;top:-60px;height:0;visibility:hidden}
+/* 目次（上に固定、横スクロール） */
+nav{position:-webkit-sticky;position:sticky;top:0;z-index:5;background:#241b4f;white-space:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:6px 8px}
+nav a{display:inline-block;color:#f3f0ff;text-decoration:none;font-size:14px;padding:9px 11px;border-radius:20px}
+nav a:active{background:rgba(255,255,255,.15)}
+/* ヒーロー */
+.hero{background:#241b4f;color:#f3f0ff;padding:24px 16px}
+.hero h1{font-size:32px;margin-bottom:14px;color:#fff}
+.hero p{color:#d9d3f5}
+.facts{margin:16px -5px;overflow:hidden}
+.facts div{float:left;width:46%;margin:5px 2%;border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:9px 11px}
+.facts b{display:block;font-size:19px;color:#fff;font-family:"Hiragino Mincho ProN","Yu Mincho",serif}
+.facts span{font-size:13px;color:#c9c2ee}
+.btn{display:inline-block;background:#fff;color:#241b4f;text-decoration:none;font-weight:bold;padding:11px 18px;border-radius:24px;margin:4px 8px 4px 0}
+.btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)}
+.dial{display:block;width:100%;max-width:300px;height:auto;margin:20px auto 0}
+.dial text{font-size:17px;font-weight:bold;fill:#fff}
+/* 手順 */
+.steps{counter-reset:s;padding:0;margin:0 0 10px;list-style:none}
+.steps li{background:#f6f5fb;border:1px solid #e3e1ee;border-radius:12px;padding:14px 14px 12px 52px;position:relative;margin-bottom:12px}
+.band:nth-of-type(even) .steps li{background:#fff}
+.steps li:before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:13px;width:28px;height:28px;line-height:28px;text-align:center;border-radius:50%;background:#5a3fd1;color:#fff;font-weight:bold}
+.grid2>*{margin-bottom:16px}
+.tips{padding-left:1.2em;margin:0 0 10px}.tips li{margin-bottom:8px}
+/* 表 */
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-bottom:10px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #e3e1ee;vertical-align:top}
+th{font-size:13px;color:#5b5870;font-weight:bold}
+/* カード */
+.civ{border:1px solid #e3e1ee;border-top:6px solid #888;border-radius:12px;padding:14px;background:#fff;margin-bottom:12px}
+.civ .perk{font-size:13px;color:#5b5870;margin-bottom:8px}
+.civ ul{padding-left:1.1em;margin:6px 0 8px;font-size:15px}
+details{margin-top:6px}
+summary{cursor:pointer;color:#5a3fd1;font-size:14px;padding:4px 0}
+.job{border:1px solid #e3e1ee;border-left:5px solid #888;border-radius:10px;padding:9px 12px;background:#fff;margin-bottom:8px}
+.job b{font-size:16px}.job small{display:block;color:#5b5870;font-size:13px}
+.job p{font-size:14px;margin:4px 0 0}
+.tag{display:inline-block;font-size:12px;line-height:1.5;border-radius:6px;padding:1px 7px;margin-left:6px;background:#f6f5fb;border:1px solid #e3e1ee;color:#5b5870;vertical-align:2px}
+.note{font-size:14px;color:#5b5870}
+.glo{margin:0}.glo dt{font-weight:bold}.glo dd{margin:0 0 10px;font-size:15px}
+.faq details{border-bottom:1px solid #e3e1ee;padding:6px 0}
+.faq summary{color:#17142a;font-weight:bold;font-size:16px;padding:6px 0}
+.faq p{font-size:15px;margin:6px 0 8px}
+.links{padding:0;list-style:none;margin:0}
+.links li{margin-bottom:10px}
+.links a{display:block;border:1px solid #e3e1ee;border-radius:10px;padding:12px 14px;text-decoration:none;color:#17142a;background:#fff}
+.links a span{display:block;font-size:13px;color:#5b5870}
+footer{padding:24px 16px;font-size:13px;color:#5b5870;border-top:1px solid #e3e1ee}
+/* 分類見出しとジャンプ */
+.grp{margin-top:22px;padding-bottom:4px;border-bottom:2px solid #e3e1ee}
+.jump{margin:8px 0 4px;line-height:2.4}
+.jump a{display:inline-block;line-height:1.5;border:1px solid #e3e1ee;background:#fff;border-radius:16px;padding:5px 11px;margin:0 6px 2px 0;font-size:14px;text-decoration:none;color:#17142a}
+/* アイコン */
+.bi{display:block;overflow:hidden}
+.bi .ic{float:left;margin-right:10px}
+.bi>span:last-child{display:block;overflow:hidden}
+.ic{display:inline-block;width:48px;height:48px;border-radius:8px;background-color:#0b1024;background-size:48px 48px;background-repeat:no-repeat}
+/* スマホ：表を縦並びに */
+@media (max-width:600px){
+ table{font-size:14px}
+ .stack thead{display:none}
+ .stack,.stack tbody,.stack tr,.stack td{display:block;width:auto}
+ .stack tr{padding:8px 0;border-bottom:1px solid #e3e1ee}
+ .stack td{border:0;padding:2px 0 2px 6.5em;overflow:hidden}
+ .stack td:before{content:attr(data-l);float:left;width:6em;margin-left:-6.5em;color:#5b5870;font-size:13px}
+ .stack td:empty{display:none}
+ .stack td[data-l=""]{padding-left:0}
+}
+/* 広い画面：横に並べる（flexは古いiOS用に-webkit-も） */
+@media (min-width:700px){
+ .band{padding:44px 4%}
+ h2{font-size:32px}
+ .hero{padding:44px 4%}
+ .hero .wrap{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center}
+ .hero .wrap>div{-webkit-flex:1.1;flex:1.1;padding-right:32px}
+ .hero .dial{-webkit-flex:1;flex:1;max-width:400px;margin:0}
+ .hero h1{font-size:46px}
+ .facts div{width:21%;margin:5px 2%}
+ .civs,.jobs,.grid2,.links,.glo{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin-left:-6px;margin-right:-6px}
+ .civ,.job,.grid2>*,.links li,.glo>div{width:48%;margin-left:1%;margin-right:1%}
+ .steps{overflow:hidden}
+ .steps li{float:left;width:48%;margin-right:2%}
+}
+@media (min-width:1000px){
+ .civ,.job,.links li,.glo>div{width:31.3%}
+}
+/* ダークモード（対応している端末だけ） */
+@media (prefers-color-scheme:dark){
+ body{background:#121020;color:#ecebf5}
+ a,summary{color:#a996ff}
+ .band:nth-of-type(even),.steps li,.tag{background:#1b1830}
+ .band:nth-of-type(even) .steps li,.civ,.job,.links a,.jump a{background:#121020}
+ .steps li,.civ,.job,.tag,.links a,.jump a,th,td,.grp,.faq details,footer,.stack tr{border-color:#2c2845}
+ .note,th,.civ .perk,.job small,.tag,.links a span,footer,.stack td:before{color:#a9a6bf}
+ .faq summary,.links a,.jump a{color:#ecebf5}
+ .steps li:before{background:#7a62e6}
+}
+h4{font-size:16px;margin:18px 0 6px;font-weight:bold}
+
+.pnav{position:static;background:#2f2566;white-space:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:4px 8px}
+.pnav a{display:inline-block;color:#e4defc;text-decoration:none;font-size:13px;padding:7px 10px}nav a.on{background:#f3f0ff;color:#241b4f;font-weight:bold}
+.menu{list-style:none;padding:0;margin:0}.menu li{margin:0 0 10px}.menu a{display:block;border:1px solid #d9d3f0;border-radius:10px;padding:12px 14px;text-decoration:none;color:#1d1838;background:#fff}.menu b{font-size:17px}.menu span{display:block;font-size:13px;color:#5d5876}
+.pager{overflow:hidden;padding:16px max(4vw,16px)}.pager a{color:#4b3aa6}.pager .nx{float:right}</style><meta content="noindex,nofollow,noarchive" name="robots"/><meta content="no-referrer" name="referrer"/><meta content="FA攻略" name="apple-mobile-web-app-title"/><meta content="#241b4f" name="theme-color"/><link href="apple-touch-icon.png" rel="apple-touch-icon"/><link href="apple-touch-icon.png" rel="icon" type="image/png"/></head><body><nav aria-label="ページ"><a href="index.html">トップ</a><a href="basics.html">遊び方</a><a class="on" href="boss.html">文明・ボス</a><a href="jobs.html">職業</a><a href="jobref.html">職業早見表</a><a href="reward.html">報酬</a><a href="gear.html">装備・クォーツ</a><a href="build.html">ビルド・更新</a><a href="faq.html">TIPS・FAQ</a></nav><nav aria-label="このページの目次" class="pnav"><a href="#civ">文明</a><a href="#boss">ボス</a><a href="#hzguide">ハザード</a></nav><section class="band"><span class="anchor" id="civ"></span><div class="wrap">
+<h2>8つの文明</h2>
+<p>文明ごとに戦場のルール（ギミック）があります。その文明の戦場では全員に、ほかの戦場ではその文明の職業の人に効きます。ボス名はネタバレ防止のため折りたたんでいます。</p>
+<div class="civs" id="civs"><article class="civ" style="border-top-color:#c8941a;"><span class="anchor" id="civ-0"></span><h3>王国<span class="tag">機略</span></h3><div class="perk">パーク：守護・統率・聖光・武勇</div><ul><li>違う技を続けて使うとカウント+1（最大3）。ダメージ技が1カウントごとに+17%（最大+51%）</li><li>同じ技を続けるとリセットされ、その技は-10%</li><li>支援技も「違う技」に数えます</li></ul><details><summary>ボス（ネタバレ）</summary><p style="font-size:14px;margin-top:6px">聖女アウレリア／不落の聖盾騎士 ヴァルド／闘技王 ガロッサ／覇王将軍 レオニス<br/><a href="#boss">ボス攻略へ</a></p></details></article><article class="civ" style="border-top-color:#c2412d;"><span class="anchor" id="civ-1"></span><h3>魔導<span class="tag">逆流</span></h3><div class="perk">パーク：炎・氷・雷・時</div><ul><li>4ヒット以下の攻撃は威力+26%、次の手番が8%早まる</li><li>5ヒット以上は最大HPの8%を自傷し、次の手番が15%遅れる</li><li>常に受けるダメージ+5%。回復や障壁を厚めに</li></ul><details><summary>ボス（ネタバレ）</summary><p style="font-size:14px;margin-top:6px">紅蓮の魔女 イグニア／時の大賢者 クロノア／雷霆の魔導王 ゼルガ／氷獄の槍騎士 ニヴル<br/><a href="#boss">ボス攻略へ</a></p></details></article><article class="civ" style="border-top-color:#228a7c;"><span class="anchor" id="civ-2"></span><h3>東方<span class="tag">初太刀／調息</span></h3><div class="perk">パーク：剣・気・影・符</div><ul><li>敵ごとの1ヒット目が+30%、2ヒット目以降は-10%（ブレイク中は減らない）</li><li>攻撃以外の行動の次の攻撃が+20%</li><li>単発の大技や範囲技が得意。多段技はブレイク後に</li></ul><details><summary>ボス（ネタバレ）</summary><p style="font-size:14px;margin-top:6px">不動の拳聖 ゴウエン／八景の剣仙 セイラン／月下の銀面 ツクヨ／黒き月の大方士 ヤクモ<br/><a href="#boss">ボス攻略へ</a></p></details></article><article class="civ" style="border-top-color:#6f7680;"><span class="anchor" id="civ-3"></span><h3>機工<span class="tag">熱</span></h3><div class="perk">パーク：銃・装甲・機巧・導力</div><ul><li>技で熱が上がり（消費CPの半分）、奥義は+40。通常攻撃で-10、防御で-30</li><li>熱60〜79で与ダメ+40%、80〜99で+60%</li><li>100で暴発して最大HPの5%を自傷。90前後で通常攻撃や防御で冷やす</li></ul><details><summary>ボス（ネタバレ）</summary><p style="font-size:14px;margin-top:6px">炉心の心臓 アークリアクター／千の銃口 アーセナル／機動要塞 アイアンフォート／歯車の王 ギアロード<br/><a href="#boss">ボス攻略へ</a></p></details></article><article class="civ" style="border-top-color:#3f9a4a;"><span class="anchor" id="civ-4"></span><h3>精霊<span class="tag">四季</span></h3><div class="perk">パーク：森・風・泉・獣</div><ul><li>手番6回ごとに春→夏→秋→冬</li><li>春は回復+40%、夏は与ダメ+20%だが回復-15%</li><li>秋はブレイク+40%だが被ダメ+5%、冬は冷気+2。回復は春のうちに</li></ul><details><summary>ボス（ネタバレ）</summary><p style="font-size:14px;margin-top:6px">泉の聖母 アクエリア／嵐を纏う風王 ゼフィル／永春の精霊王 フローラ／千年樹 ユグル<br/><a href="#boss">ボス攻略へ</a></p></details></article><article class="civ" style="border-top-color:#3f86d6;"><span class="anchor" id="civ-5"></span><h3>天界<span class="tag">天秤</span></h3><div class="perk">パーク：翼・天秤・光輪・裁き</div><ul><li>ダメージ技で断罪側に+1、それ以外の技で慈悲側に-1（-5〜+5）</li><li>断罪（+3以上）：与ダメ+30%、被ダメ+8%、回復-30%</li><li>慈悲（-3以下）：被ダメ-30%、回復+30%。ピンチや大技前は慈悲側へ</li></ul><details><summary>ボス（ネタバレ）</summary><p style="font-size:14px;margin-top:6px">最後の裁定者 ヴェルディクト／千の光輪 オルビス／大翼の天使長 セラフィエル／天秤の大審判 ユスティア<br/><a href="#boss">ボス攻略へ</a></p></details></article><article class="civ" style="border-top-color:#8e2ba3;"><span class="anchor" id="civ-6"></span><h3>深淵<span class="tag">侵蝕</span></h3><div class="perk">パーク：血・蝕・虚・鎖</div><ul><li>自分の手番ごとに侵蝕+5、与ダメ最大+39%</li><li>100で「深淵に堕ちる」3手番：与ダメ+65%、与ダメの10%回復、味方の回復は無効</li><li>堕ちる前にHPを満タン近くに。終わると攻撃-10%が1手番</li></ul><details><summary>ボス（ネタバレ）</summary><p style="font-size:14px;margin-top:6px">万象を蝕む者 イクリプス／千の鎖の巨人 ゲフィオン／紅血の女帝 サングリア／虚空を抱く者 ネフィラ<br/><a href="#boss">ボス攻略へ</a></p></details></article><article class="civ" style="border-top-color:#4a4fc9;"><span class="anchor" id="civ-7"></span><h3>星界<span class="tag">星と星座</span></h3><div class="perk">パーク：星座・重力・彗星・暦</div><ul><li>星の半径3m以内で技を使うと星が昇る</li><li>3つで味方の攻撃+15%、5つで味方のCP+30・攻撃+25%</li><li>寿命切れで落ちると全員に最大HP8%ダメージ。残りの少ない星から昇らせる</li></ul><details><summary>ボス（ネタバレ）</summary><p style="font-size:14px;margin-top:6px">星を編む者 アステリア／重き星の王 グラヴィス／千年彗星 コメティア／確定した明日 フェイト<br/><a href="#boss">ボス攻略へ</a></p></details></article></div>
+</div></section><section class="band"><span class="anchor" id="boss"></span><div class="wrap">
+<h2>ボス攻略</h2>
+<p>ボスは4・7ラウンドの「番人」、10ラウンドの「原典」、突発の「ハザード」、レアな「越境者」の4種類です。ボスごとの技や弱点はWikiでもまだほぼ未作成なので、ここでは確かめられた共通ルールとコツをまとめ、分からないところは「未確認」と書いています。</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>種類</th><th>出る場所</th><th>クリア条件</th><th>報酬・特徴</th></tr></thead>
+<tbody>
+<tr><td data-l="種類"><b>番人</b> ◆</td><td data-l="出る場所">各文明の4・7ラウンド目（4・7・14・17・24・27R…）</td><td data-l="クリア条件">撃破</td><td data-l="報酬・特徴">中ボス。登場時の表示は「WARDEN ◆番人 — 名前」。大技の前に範囲予告が出ます。クォーツを落とし、ずっと残ります。</td></tr>
+<tr><td data-l="種類"><b>原典</b> ◆◆</td><td data-l="出る場所">各文明の10R（10の倍数）</td><td data-l="クリア条件">撃破で次の文明へ</td><td data-l="報酬・特徴">文明のボス。登場時の表示は「SOVEREIGN ◆◆原典 — 名前」。たどり着くだけでその文明のパークが解放（勝たなくてOK）。URクォーツやロストアーツを落とします。原典のラウンドにはハザードが来ません。</td></tr>
+<tr><td data-l="種類"><b>ハザード</b> ◆◆◆</td><td data-l="出る場所">突発（ラウンドが乗っ取られる）</td><td data-l="クリア条件">8手番生き延びる、または討伐</td><td data-l="報酬・特徴">登場時の表示は「HAZARD ◆◆◆ハザード — 名前／ラウンドNが乗っ取られた／8手番 生き延びろ（倒すと第2形態）」。倒す前提ではない強敵。第1形態を倒すと第2形態、それも倒すと討伐で、報酬選択が2回増え、専用装備が解放されます。負けると倒れたのと同じ扱いで、ソロならランが終わります（Discord 12/07）。浅層では出にくくなります（12/15〜）。</td></tr>
+<tr><td data-l="種類"><b>ツインカラミティ</b></td><td data-l="出る場所">突発</td><td data-l="クリア条件">2体同時に倒す、または16ターン耐える</td><td data-l="報酬・特徴">ハザード2体同時。熟練者でも撃破に約2時間かかるとされ、耐えるのが基本です。21R以降に出ます。片方を倒すと残りターンが24まで戻ります（<a href="#twin">攻略</a>）。</td></tr>
+<tr><td data-l="種類"><b>越境者</b></td><td data-l="出る場所">まれに出現</td><td data-l="クリア条件">撃破（負けてもペナルティなし）</td><td data-l="報酬・特徴">出会うと専用の上級職業が解放。時間切れで即死攻撃が来ます。</td></tr>
+<tr><td data-l="種類"><b>記録の果て</b></td><td data-l="出る場所">50R突破後</td><td data-l="クリア条件">「挑む」か「凱旋する」を選ぶ</td><td data-l="報酬・特徴">案内役アーカイブガーディアンとの戦い。全員が「挑む」で開戦。負けても凱旋扱いで、壊れたクォーツも直ります。無限回廊のランでは現れません。戦闘の中身は未確認。</td></tr>
+</tbody></table></div>
+<div class="grid2" style="margin-top:22px">
+<div>
+<h3>番人・原典の共通ルール</h3>
+<ul class="tips">
+<li><b>HP50%で「耐えた！」</b>：そこから先はHPが減りません。殴っても無駄なので、敵に手番を回して次の形態やギミックを出させます。</li>
+<li><b>手番の加速・遅延は控える</b>：「耐えた！」の間は、敵を遅らせたり味方を早めたりしないよう案内されています。</li>
+<li><b>形態変化</b>：変わるタイミングは敵ごとに違います。月下の銀面ツクヨは2回変化します。</li>
+<li><b>範囲予告</b>：敵が技の準備に入ると床に赤い予告が出て、その敵の次の手番に発動します。足元の円の中で動けるので、範囲の外へ逃げましょう。大きな赤い予告は「決め技」で、何をしても止まりません。</li>
+<li><b>敵の情報</b>：PCなら戦闘中にGを押している間、詠唱・決め技までの数・ギミック・バフが見られます。</li>
+</ul>
+</div>
+<div>
+<h3>勝つためのコツ</h3>
+<ul class="tips">
+<li><b>長詠唱（「あとN手番」）はブレイクで止める</b>：妨害では止まりません。ブレイク中は被ダメージ+40%、当てるとCP+10。繰り返すほどブレイクしにくくなるので、長詠唱に合わせます。</li>
+<li><b>ふつうの詠唱は妨害で止める</b>：「詠唱を止める」と書かれた技（詠唱破り・魔封じの氷・気当て など）か、状態異常「封魔」。破砕の光・叩き割り（ブレイク値が高い）もショップで買えます。</li>
+<li><b>決め技は耐える</b>：範囲外へ逃げるか、防御（40%減）と障壁で受けます（<a href="basics.html#battle">予告と妨害</a>）。</li>
+<li><b>倒れたら戦闘中に起きる</b>：倒れるとクォーツが1つ破損し、戦闘が終わるまでに起き上がれば元に戻ります（URとロストアーツが優先して壊れます）。蘇生役か復活系の効果を用意します。</li>
+<li><b>ソロの場合</b>：ボスの登場時に「少人数の補正(1人)：敵HP 28%・火力 58%・ブレイク値 33%・ひとりの意地（1戦闘に1回 HP1で耐える）」と表示されます（2026-12-20の動画）。原典までたどり着けばパークは解放されるので、まず到達を目指しましょう。</li>
+</ul>
+</div>
+</div>
+<h3 style="margin-top:22px">ボス戦に効く装備・クォーツ</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>ねらい</th><th>候補</th></tr></thead>
+<tbody>
+<tr><td data-l="ねらい">ボスへの与ダメ</td><td data-l="候補">狩人の矢筒（工房 +16%）、狩人の結晶（+30/45/60%）、狩猟の結晶（+25/38/50%・会心）、対の鈴（+20%）、悪魔狩りの紋章（+12%）、桁あふれの鍵・真実の欠片（+8%）</td></tr>
+<tr><td data-l="ねらい">ブレイクを取る</td><td data-l="候補">破砕の籠手（工房 +30%）、破砕の結晶、粉砕の結晶、影縫いの針（+40%）、嵐の戦槌</td></tr>
+<tr><td data-l="ねらい">倒れない</td><td data-l="候補">食いしばりの結晶、不死鳥の結晶、延長の札、不屈の勲章、不屈の結晶・鉄心の結晶（HP30%以下で被ダメ減）</td></tr>
+<tr><td data-l="ねらい">大技に割り込む</td><td data-l="候補">開始CPを増やす闘気の結晶・闘士の鉢巻、CPを稼ぐ気迫の結晶</td></tr>
+</tbody></table></div>
+<p class="note">同じ効果のクォーツは重ならないので、「ボス与ダメ」系は1つに絞りましょう（狩人と狩猟は別の効果です）。</p>
+<h3 style="margin-top:26px">文明別ボス一覧</h3>
+<p class="note">その文明の戦場では文明ギミックが全員に効くので、ボス戦もギミックに沿って戦うのが基本です。この一覧の32体は<b>原典の候補</b>です（2026-12-20の動画で、10・20・30・40・50ラウンドに出た原典がすべてこの一覧のボスでした）。番人は別の名前のボスで、下の「動画で出会ったボス」にまとめています。12/05に機工・精霊・天界・深淵・星界の原典20体が作り直され、原典ごとの仕掛けがあります。原典を封技（物理の原典）か封魔（魔法の原典）にしている間は、階層や激昂による上乗せダメージがなくなります（公式Discord 12/05）。</p>
+<details><summary>ボス名と戦い方を見る（ネタバレ）</summary>
+<div class="scroll" style="margin-top:8px"><table class="stack">
+<thead><tr><th>文明</th><th>ボス</th><th>ギミックの戦い方</th><th>原典ドロップ</th></tr></thead>
+<tbody id="blist"><tr><td data-l="文明"><b style="color:#c8941a">王国</b><br/><span class="note">機略</span></td><td data-l="ボス">聖女アウレリア<br/>不落の聖盾騎士 ヴァルド<br/>闘技王 ガロッサ<br/>覇王将軍 レオニス</td><td data-l="ギミックの戦い方">違う技を順番に使って機略3（+51%）を保つ。同じ技を続けない</td><td data-l="原典ドロップ">誓約の王冠<br/>聖剣の祝祷</td></tr><tr><td data-l="文明"><b style="color:#c2412d">魔導</b><br/><span class="note">逆流</span></td><td data-l="ボス">紅蓮の魔女 イグニア<br/>時の大賢者 クロノア<br/>雷霆の魔導王 ゼルガ<br/>氷獄の槍騎士 ニヴル</td><td data-l="ギミックの戦い方">4ヒット以下の技を中心に。被ダメ+5%なので回復・障壁を厚めに</td><td data-l="原典ドロップ">白紙の魔導書<br/>アルス・マグナ</td></tr><tr><td data-l="文明"><b style="color:#228a7c">東方</b><br/><span class="note">初太刀／調息</span></td><td data-l="ボス">不動の拳聖 ゴウエン<br/>八景の剣仙 セイラン<br/>月下の銀面 ツクヨ<br/>黒き月の大方士 ヤクモ</td><td data-l="ギミックの戦い方">ブレイク前は単発の大技、多段技はブレイク後に。大技の前に攻撃以外の行動で調息</td><td data-l="原典ドロップ">明鏡止水<br/>天叢雲</td></tr><tr><td data-l="文明"><b style="color:#6f7680">機工</b><br/><span class="note">熱</span></td><td data-l="ボス">炉心の心臓 アークリアクター<br/>千の銃口 アーセナル<br/>機動要塞 アイアンフォート<br/>歯車の王 ギアロード</td><td data-l="ギミックの戦い方">熱80〜99を保ち、90前後で通常攻撃や防御・アーツを挟んで暴発を避ける</td><td data-l="原典ドロップ">臨界炉心<br/>全機関解放</td></tr><tr><td data-l="文明"><b style="color:#3f9a4a">精霊</b><br/><span class="note">四季</span></td><td data-l="ボス">泉の聖母 アクエリア<br/>嵐を纏う風王 ゼフィル<br/>永春の精霊王 フローラ<br/>千年樹 ユグル</td><td data-l="ギミックの戦い方">回復は春、攻めは夏、ブレイクは秋が有利。冬は味方の手番が遅れる</td><td data-l="原典ドロップ">千年樹の種<br/>芽吹きの環</td></tr><tr><td data-l="文明"><b style="color:#3f86d6">天界</b><br/><span class="note">天秤</span></td><td data-l="ボス">最後の裁定者 ヴェルディクト<br/>千の光輪 オルビス<br/>大翼の天使長 セラフィエル<br/>天秤の大審判 ユスティア</td><td data-l="ギミックの戦い方">攻める時は断罪（与ダメ+30%）、大技を受ける前は慈悲（被ダメ-30%）へ</td><td data-l="原典ドロップ">天秤の審判<br/>天の裁き</td></tr><tr><td data-l="文明"><b style="color:#8e2ba3">深淵</b><br/><span class="note">侵蝕</span></td><td data-l="ボス">万象を蝕む者 イクリプス<br/>千の鎖の巨人 ゲフィオン<br/>紅血の女帝 サングリア<br/>虚空を抱く者 ネフィラ</td><td data-l="ギミックの戦い方">堕ちている3手番は味方の回復が効かない。堕ちる前にHPを満タン近くに</td><td data-l="原典ドロップ">虚ろの心臓<br/>虚無の門</td></tr><tr><td data-l="文明"><b style="color:#4a4fc9">星界</b><br/><span class="note">星と星座</span></td><td data-l="ボス">星を編む者 アステリア<br/>重き星の王 グラヴィス<br/>千年彗星 コメティア<br/>確定した明日 フェイト</td><td data-l="ギミックの戦い方">星を昇らせて味方を強化。寿命切れで全員に最大HP8%ダメージなので放置しない</td><td data-l="原典ドロップ">星詠みの眼<br/>星界の門</td></tr></tbody></table></div>
+</details>
+<span class="anchor" id="bossrec"></span><h3 style="margin-top:26px">動画で出会ったボスと「記録のヒント」</h3>
+<p class="note">2026-12-20に撮影したラン（彗星弓ソロ、魔導→星界→王国→星界→精霊）で出たボスです。戦闘中の「ENEMY INFO（敵の情報）」に、決め技の名前と<b>記録のヒント</b>（攻略の手がかりになる一文）が出ます。決め技の「（防御貫通）」は画面の表示どおりです。</p>
+<details><summary>ボスごとの記録のヒントを見る（ネタバレ）</summary>
+<div class="scroll" style="margin-top:8px"><table class="stack">
+<thead><tr><th>ラウンド</th><th>ボス</th><th>決め技</th><th>記録のヒント・読み解き</th></tr></thead>
+<tbody>
+<tr><td data-l="ラウンド">4</td><td data-l="ボス"><b>二相獣 ヤヌス</b><br/><small class="note">番人・魔導</small></td><td data-l="決め技">「相の○○」（読み取れず）</td><td data-l="記録のヒント・読み解き">「燃える相に剣は届かず、凍える相に呪は届かない。相が裏返る瞬間、拒まれた一撃はすべて、拒ませた者へ返る」<br/><small class="note">TIPS：炎の相には魔法、氷の相には物理で攻める</small></td></tr>
+<tr><td data-l="ラウンド">7</td><td data-l="ボス"><b>試作魔導兵 ゼロナイン</b><br/><small class="note">番人・魔導</small></td><td data-l="決め技">—</td><td data-l="記録のヒント・読み解き">「試作兵は打たれるほどに熱を帯びる。限界を超えると、彼は震えだす ― 次に動くとき、そのまわりには何も残らない。冷えている間の彼は、ひどく脆い」<br/><small class="note">熱が限界を超えて震えたら離れる。冷えている間に攻める</small></td></tr>
+<tr><td data-l="ラウンド">10</td><td data-l="ボス"><b>紅蓮の魔女 イグニア</b><br/><small class="note">原典・魔導</small></td><td data-l="決め技">「爆炎」</td><td data-l="記録のヒント・読み解き">「紅蓮の炎は、焼かれた者を種火に変える。種火の隣にいる者もまた燃える。終焉の時、炎の壁は外から迫る」<br/><small class="note">種火になった人の隣に立たない。最後は外側から炎が迫るので内側へ</small></td></tr>
+<tr><td data-l="ラウンド">14</td><td data-l="ボス"><b>重力井戸 グラビティウェル</b><br/><small class="note">番人・星界</small></td><td data-l="決め技">「井戸の底」</td><td data-l="記録のヒント・読み解き">「井戸の底へ、すべてが落ちていく。最も近い者ほど深く引かれ、落ちた者はしばらく起き上がれない ― 井戸の口から遠い者だけが、底を見下ろしていられる。渦が深く沈みこめば、井戸の手はさらに遠くまで伸びてくる」<br/><small class="note">TIPS：近くの者を引き寄せる（当たると気絶）。6mより離れれば届かない</small></td></tr>
+<tr><td data-l="ラウンド">17・37</td><td data-l="ボス"><b>落ちてくる月 ルナフォール</b><br/><small class="note">番人・星界</small></td><td data-l="決め技">「月落とし」</td><td data-l="記録のヒント・読み解き">「落ちてくる月から、逃げられる場所はない。けれど身を固くして待つ者の上を、月はただ影を落として過ぎていく。月がさらに近づけば、その光に引かれて星界の兵が降りてくる」<br/><small class="note">月落としは逃げられないので防御して受ける</small></td></tr>
+<tr><td data-l="ラウンド">20</td><td data-l="ボス"><b>確定した明日 フェイト</b><br/><small class="note">原典・星界</small></td><td data-l="決め技">「予定された終わり」（防御貫通）</td><td data-l="記録のヒント・読み解き">「確定した明日に与えた傷は、まだ確定していない。書き留められただけで、決算の日にまとめて確定する。昨日と同じ今日を過ごす者は、読まれる ― 読まれた記録は、取り消される。まだ誰も過ごしたことのない一日は、彼女にも読めない。決算が済めば、予定された終わりが告げられる」<br/><small class="note">TIPS：予定された終わりはHPが35%を切った人から終わらせる。同じ行動をくり返さない</small></td></tr>
+<tr><td data-l="ラウンド">24</td><td data-l="ボス"><b>断頭台の ギヨーム</b><br/><small class="note">番人・王国</small></td><td data-l="決め技">「処刑」</td><td data-l="記録のヒント・読み解き">「印を刻まれた者に、断頭台の刃が落ちる。刃の重さは、そこに立つ影の数で割られる ― 孤独な者には重すぎる。伏せても、刃は止まらない」<br/><small class="note">印を付けられた人のところに集まって分けて受ける</small></td></tr>
+<tr><td data-l="ラウンド">27</td><td data-l="ボス"><b>不動の衛兵長 ガルム</b><br/><small class="note">番人・王国</small></td><td data-l="決め技">「城門圧殺」（防御貫通。読み取りやや不確か）</td><td data-l="記録のヒント・読み解き">「衛兵長は城門そのものだ。正面に立つものはすべて押し潰される。門が最後に振り向くのは、最後に門を叩いた者の方。そして門の正面は、どんな刃も鈍らせる」<br/><small class="note">正面に立たない。最後に攻撃した人の方を向く。正面からの攻撃は効きにくい</small></td></tr>
+<tr><td data-l="ラウンド">30</td><td data-l="ボス"><b>闘技王 ガロッサ</b><br/><small class="note">原典・王国</small></td><td data-l="決め技">—</td><td data-l="記録のヒント・読み解き">「闘技王は一騎打ちを好む。名を呼ばれていない者の刃は、浅くしか届かない。技が厳しくなれば、横槍を入れる者への怒りは、やがて爆ぜる ― 見届ける者が多いほど、その怒りは長くこらえる」<br/><small class="note">名前を呼ばれた人が戦う。横から手を出しすぎない</small></td></tr>
+<tr><td data-l="ラウンド">40</td><td data-l="ボス"><b>星を編む者 アステリア</b><br/><small class="note">原典・星界</small></td><td data-l="決め技">「星の輪」</td><td data-l="記録のヒント・読み解き">「編み手は、星図を地には描かない。頭上に小さく編み、編んだ形のまま降らす。その中に、自分の星を探すこと。どの星図にも、ひとつだけ暗いままの星がある ― たったひとつの、ほつれた編み目だ。ほつれを引かれた編み物は、ほどける」<br/><small class="note">頭上の星図の中で暗い星の位置が安全地帯</small></td></tr>
+<tr><td data-l="ラウンド">44</td><td data-l="ボス"><b>夏炎の蜂女王 ソルフィ</b><br/><small class="note">番人・精霊</small></td><td data-l="決め技">「太陽の蜜」</td><td data-l="記録のヒント・読み解き">「女王の熱は、狙われた者の足もとに蜜となって満ちる。滴る蜜の上に留まる者は、長く灼かれ続ける。羽音が高まるたび、群れはまた集まってくる」<br/><small class="note">足もとの蜜から出る</small></td></tr>
+<tr><td data-l="ラウンド">47</td><td data-l="ボス"><b>秋の刈り手 ハーヴェスト</b><br/><small class="note">番人・精霊</small></td><td data-l="決め技">「収穫」</td><td data-l="記録のヒント・読み解き">「刈り手の鎌は、右と左を交互に払う ― どちらも刈り手から見た向き。収穫の時、もう熟した実は一つも見逃されない。枝に残るのは、まだ熟していない実と、薄い殻に包まれた実だけ」<br/><small class="note">鎌は左右交互。HPが減った人（熟した実）が狙われるので、回復か障壁で守る</small></td></tr>
+<tr><td data-l="ラウンド">50</td><td data-l="ボス"><b>嵐を纏う風王 ゼフィル</b><br/><small class="note">原典・精霊</small></td><td data-l="決め技">未確認</td><td data-l="記録のヒント・読み解き">記録のヒントは未確認</td></tr>
+<tr><td data-l="ラウンド">29</td><td data-l="ボス"><b>鏡合わせの影 ミラーリング</b><br/><small class="note">ハザード</small></td><td data-l="決め技">—</td><td data-l="記録のヒント・読み解き">記録のヒントは未確認</td></tr>
+<tr><td data-l="ラウンド">34</td><td data-l="ボス"><b>繰り返す影 ループバック</b><br/><small class="note">ハザード</small></td><td data-l="決め技">「無限周回」</td><td data-l="記録のヒント・読み解き">「影は同じ手順を、何度でもなぞる。なぞるたびに、手つきは鋭くなる。手順を断ち切れるのは、崩す一撃だけ」<br/><small class="note">周回するたび威力+15%。ブレイクで周回を断つ</small></td></tr>
+<tr><td data-l="ラウンド">46</td><td data-l="ボス"><b>入れ子の夢 リカージョン</b><br/><small class="note">ハザード</small></td><td data-l="決め技">「無限の入れ子」</td><td data-l="記録のヒント・読み解き">「夢の中には、夢がある。生まれた写しは、放っておけばまた写しを生む。写しが多いほど、夢の主は目を覚まさない」<br/><small class="note">写し（最大2）を早めに倒す</small></td></tr>
+</tbody></table></div>
+<p class="note">「読み解き」の小さい字はヒントからの推測です（TIPSと書いたものはゲーム内TIPSの文）。ゲーム内のTIPSは<a href="faq.html#tips">ゲーム内TIPS</a>にまとめています。</p>
+</details>
+<span class="anchor" id="bossseen"></span><h3 style="margin-top:22px">スクショで見たボスと「記録のヒント」（追加分）</h3><p class="note">2026-12-20にゲーム内で撮影した画面（敵の情報：デスクトップはGキー）から書き写しました。上の動画の表にないボスだけを載せています（アステリア・ハーヴェストは上の表）。「記録のヒント」は12/15から敵の情報に出るようになった、ギミックの手がかりです。「番人（推定）」は撮影した順番からの推定、「読み取れるコツ」はヒントの文からページ側で推測したもので、未検証です。</p><details><summary>ボスの名前とヒントを見る（ネタバレ）</summary><div class="scroll"><table class="stack"><thead><tr><th>文明</th><th>種類</th><th>ボス</th><th>大技（撮影時の表示）</th><th>記録のヒント</th><th>読み取れるコツ（推測）</th></tr></thead><tbody><tr><td data-l="文明">天界</td><td data-l="種類">番人（推定）</td><td data-l="ボス"><b>七つの鐘 セブンベル</b></td><td data-l="大技（撮影時の表示）">詠唱「小鐘の響き」</td><td data-l="記録のヒント"><small>「大の鐘は三度、続けて打ち鳴らされる ― 身構えた者には、ただの鐘の音だ。弔いの鐘は、いちばん弱った者の足もとで鳴る。誰かがひとりで倒れはじめれば、鐘の鳴る間はいっそう短くなる」</small></td><td data-l="読み取れるコツ（推測）">3連続の鐘は構え（防御）で受ける。HPがいちばん低い人の足元に弔いの鐘が来るので、HPをそろえておく。</td></tr><tr><td data-l="文明">天界</td><td data-l="種類">番人（推定）</td><td data-l="ボス"><b>堕ちかけた熾天使 フォールン</b></td><td data-l="大技（撮影時の表示）">詠唱「黒い羽の雨」</td><td data-l="記録のヒント"><small>「堕ちる光は、翼の外へとこぼれていく。翼の下、熾天使の懐だけは、光の届かない影になる。片翼が黒く染まれば、焦げた羽の一打ちはいっそう重くなる」</small></td><td data-l="読み取れるコツ（推測）">光の攻撃は翼の外側に落ちる。ボスの懐（すぐ近く）が安全地帯。</td></tr><tr><td data-l="文明">天界</td><td data-l="種類">原典</td><td data-l="ボス"><b>千の光輪 オルビス</b></td><td data-l="大技（撮影時の表示）">詠唱「光輪の刃」</td><td data-l="記録のヒント"><small>「オルビスを囲む光輪は、そのまま盾だ。投げられた輪は着いた所に立ち、やがて一直線に帰る。誰かにくぐられた輪は、帰っても盾にならない。輪を通った光は強くなる ― 誰の光であっても。千輪の展開は、誰にも潜られずに帰った輪の数だけ広がる」</small></td><td data-l="読み取れるコツ（推測）">投げられて立った輪を誰かがくぐると、その輪は盾に戻らない。輪越しの攻撃は強くなる。輪はくぐってから帰す。</td></tr><tr><td data-l="文明">精霊</td><td data-l="種類">原典</td><td data-l="ボス"><b>泉の聖母 アクエリア</b></td><td data-l="大技（撮影時の表示）">決め技「大いなる洪水」（防御貫通）</td><td data-l="記録のヒント"><small>「聖母の雨は、誰でも等しく癒す。あふれた癒しは消えない ― 水になって、頭の上にたまる。聖母の衣は、水を帯びた刃にだけ道をあける。けれど器には底がある。満ちた者は沈む。隣の誰かが、半分を引き取らないかぎり」</small></td><td data-l="読み取れるコツ（推測）">回復しすぎた分が頭上の水になり、水を帯びた攻撃だけがボスに通る。満タンになった人は隣の人に半分引き取ってもらう（近くに寄る）。</td></tr><tr><td data-l="文明">星界</td><td data-l="種類">ハザード</td><td data-l="ボス"><b>裏返る天秤 インバース</b></td><td data-l="大技（撮影時の表示）">決め技「天秤の審判」・「反転まで N」</td><td data-l="記録のヒント"><small>「天秤は、ときどき裏返る。裏返った天秤の前では、刃は癒しに、癒しは刃に変わる。皿の傾きを見てから、手を出すこと」</small></td><td data-l="読み取れるコツ（推測）">反転中は攻撃で回復、回復でダメージ。下のハザード表も参照。</td></tr><tr><td data-l="文明">機工</td><td data-l="種類">番人（推定）</td><td data-l="ボス"><b>記憶の人形 メモリア</b></td><td data-l="大技（撮影時の表示）">決め技「消去」</td><td data-l="記録のヒント"><small>「人形は記録を読み、弱った記録から消していく。読み取りの糸は、いちばん傷ついた者へ伸びる。消されるのは残りの少ない記録だけ ― 薄い殻が一枚あれば、記録は守られる」</small></td><td data-l="読み取れるコツ（推測）">HPがいちばん減った人が狙われる。障壁が1枚あれば消去を防げる。</td></tr><tr><td data-l="文明">機工</td><td data-l="種類">ハザード</td><td data-l="ボス"><b>散らばる欠片 フラグメント</b></td><td data-l="大技（撮影時の表示）">決め技「砕け散る全て」</td><td data-l="記録のヒント"><small>「散らばった欠片は、やがて本体へ帰る。拾った者だけが、それを砕ける。誰がどれを拾うか、先に決めておくこと」</small></td><td data-l="読み取れるコツ（推測）">欠片を拾う担当を先に決める。下のハザード表も参照。</td></tr><tr><td data-l="文明">機工</td><td data-l="種類">原典</td><td data-l="ボス"><b>歯車の王 ギアロード</b></td><td data-l="大技（撮影時の表示）">決め技「大歯車の回転」</td><td data-l="記録のヒント"><small>「王は、離れて立つ者どうしを歯車でつなぐ。噛み合った歯車は、片方が回れば、もう片方は逆に回る。大歯車の歯が届かないのは、王の懐だけ。歯車が逆に回り始めたら、つながれた二人は同じ向きに回る。空を噛んだ大歯車は、しばらく回らない」</small></td><td data-l="読み取れるコツ（推測）">離れた2人が歯車でつながり、片方が動くともう片方は逆に動く。大歯車はボスの懐が安全。</td></tr><tr><td data-l="文明">深淵</td><td data-l="種類">番人（推定）</td><td data-l="ボス"><b>深淵を見る眼 アビスアイ</b></td><td data-l="大技（撮影時の表示）">決め技「深淵の凝視」</td><td data-l="記録のヒント"><small>「深淵を覗く者は、深淵にもまた覗かれている。瞳が見開かれたとき、その視線が届くのは瞳のすぐそばに立つ者だけ ― 見つめられた者は、しばし光を失う。瞳孔が底なしに開けば、その一瞥はもう外れない」</small></td><td data-l="読み取れるコツ（推測）">瞳が見開いたら近くにいる人が暗闇に。開ききると必中なので、その前に離れる。</td></tr><tr><td data-l="文明">深淵</td><td data-l="種類">番人（推定）</td><td data-l="ボス"><b>鎖の看守 ワーデン</b></td><td data-l="大技（撮影時の表示）">決め技「連行の鎖」</td><td data-l="記録のヒント"><small>「看守は、最後に檻を叩いた者を覚えている。連行の鎖は手近な囚人から引きずり、その背に並んだ者まで巻き込んでいく。牢の鍵がすべて開け放たれれば、囚われていた者たちも這い出してくる」</small></td><td data-l="読み取れるコツ（推測）">最後に攻撃した人が狙われ、その後ろに並んだ人も巻き込まれる。ほかの人は後ろに立たない。</td></tr><tr><td data-l="文明">深淵</td><td data-l="種類">原典</td><td data-l="ボス"><b>千の鎖の巨人 ゲフィオン</b></td><td data-l="大技（撮影時の表示）">決め技「千鎖の処断」</td><td data-l="記録のヒント"><small>「千の鎖は、巨人の鎧であり、枷でもある。杭を砕けば鎖は緩み、鎧は薄くなり、巨人は暴れだす。緩んだ鎖は、その杭に立つ者が締め直せる。張りつめた鎖の上には、立たないこと」</small></td><td data-l="読み取れるコツ（推測）">杭を壊すと鎧が薄くなるが暴れだす。杭に立つと鎖を締め直せる。張った鎖の上に立たない。</td></tr></tbody></table></div></details>
+<div class="grid2" style="margin-top:26px">
+<div id="hazard">
+<h3>ハザード</h3>
+<p>記録を乗っ取る突発の異物です。倒す前提ではなく、8手番生き延びれば撃退でクリアになります（タイムアウトだけは例外で、倒すしかありません）。ハザードの予告は決め技と同じく止まらないので、範囲外へ逃げるか耐えましょう。出現率はランごとに0から上がり、ナイトメアでは増えます。</p>
+<ul class="tips">
+<li><b>出る条件</b>：原典を倒したランの11ラウンド以降だけ。原典を倒したあとはラウンドを越えるたびに出現率が上がります。原典のラウンドには来ません。</li>
+<li><b>予兆</b>：出撃前の「次」の欄に「観測儀：歪みなら○○／ハザードなら○○／歪み率○%／ハザード率○%」と出ます（例：ハザードなら入れ子の夢リカージョン、ハザード率12.7%）。勝ち方で出やすいハザードが変わるとTIPSにあります。</li>
+<li><b>動き</b>：毎手番2回動きます。遅延・凍結・気絶は効きません。</li>
+<li><b>撃退</b>：画面の「ハザード戦 撃退まで あと○手番」が、ハザードの手番が来るたびに1つ進みます。</li>
+</ul>
+<p class="note">個別のハザードの記録のヒントは<a href="#bossrec">動画で出会ったボス</a>を見てください（2026-12-20）。ハザードごとの攻略は下の<a href="#hzguide">「ハザード別の攻略」</a>にまとめました。</p>
+<details><summary>ハザード一覧と討伐報酬</summary>
+<div class="scroll" style="margin-top:8px"><table class="stack"><thead><tr><th>ハザード</th><th>報酬</th><th>効果</th></tr></thead><tbody id="hlist"><tr><td data-l="ハザード"><b>虚ろの王ヌル</b></td><td data-l="報酬">虚ろの冠</td><td data-l="効果">与ダメの10%回復、最大HP+8%</td></tr><tr><td data-l="ハザード"><b>不壊体イミュータブル</b></td><td data-l="報酬">砕けぬ核</td><td data-l="効果">被ダメ-15%、ブレイク値+20%、HP2%再生</td></tr><tr><td data-l="ハザード"><b>狂い時計の道化デッドロック</b></td><td data-l="報酬">道化の懐中時計</td><td data-l="効果">戦闘開始時に誰よりも早く動く、速度+12%、会心+5%</td></tr><tr><td data-l="ハザード"><b>鏡写しの旅人ドッペル</b></td><td data-l="報酬">鏡の欠片</td><td data-l="効果">受けたダメの20%を反射、被ダメ-6%</td></tr><tr><td data-l="ハザード"><b>繰り返す影ループバック</b></td><td data-l="報酬">周回の砂時計</td><td data-l="効果">同じ技を続けると威力+20%、開始CP+15</td></tr><tr><td data-l="ハザード"><b>あふれる器オーバーフロー</b></td><td data-l="報酬">桁あふれの鍵</td><td data-l="効果">会心+10%、ボスへの与ダメ+8%</td></tr><tr><td data-l="ハザード"><b>漏れ出す澱メモリリーク</b></td><td data-l="報酬">封の栓</td><td data-l="効果">1戦闘1回状態異常を防ぐ、被ダメ-8%</td></tr><tr><td data-l="ハザード"><b>尽きる砂時計タイムアウト</b></td><td data-l="報酬">延長の札</td><td data-l="効果">1回HP1で耐える、最大HP+10%</td></tr><tr><td data-l="ハザード"><b>競う双子レースコンディション</b></td><td data-l="報酬">対の鈴</td><td data-l="効果">ボスへの与ダメ+20%、会心+4%</td></tr><tr><td data-l="ハザード"><b>裏返る天秤インバース</b></td><td data-l="報酬">裏返しの護符</td><td data-l="効果">与ダメの12%回復、火力・防御・魔防+4%</td></tr><tr><td data-l="ハザード"><b>入れ子の夢リカージョン</b></td><td data-l="報酬">入れ子の箱</td><td data-l="効果">撃破でCP+30、開始CP+15</td></tr><tr><td data-l="ハザード"><b>行き止まりの番デッドエンド</b></td><td data-l="報酬">抜け道の地図</td><td data-l="効果">移動範囲+1.5m、会心+4%</td></tr><tr><td data-l="ハザード"><b>残り香の亡霊ゴースト</b></td><td data-l="報酬">影縫いの針</td><td data-l="効果">ブレイク値+40%、ボスへの与ダメ+6%</td></tr><tr><td data-l="ハザード"><b>蝕まれた写本コラプト</b></td><td data-l="報酬">綴じ直しの糸</td><td data-l="効果">手番開始時HP5%回復、最大HP+8%</td></tr><tr><td data-l="ハザード"><b>上書きの筆オーバーライト</b></td><td data-l="報酬">消えない墨</td><td data-l="効果">火力・防御・魔防+9%、最大HP+6%</td></tr><tr><td data-l="ハザード"><b>散らばる欠片フラグメント</b></td><td data-l="報酬">継ぎの金</td><td data-l="効果">被ダメ-15%、ブレイク値+20%、最大HP+6%</td></tr><tr><td data-l="ハザード"><b>凍てつく刻フリーズ</b></td><td data-l="報酬">解凍の火種</td><td data-l="効果">最初の手番を大きく早める、速度+5%、開始CP+20</td></tr><tr><td data-l="ハザード"><b>鏡合わせの影ミラーリング</b></td><td data-l="報酬">真実の欠片</td><td data-l="効果">誰よりも先に動く、速度+14%、ボスへの与ダメ+8%</td></tr><tr><td data-l="ハザード"><b>迷い子ロスト</b></td><td data-l="報酬">写しの頁</td><td data-l="効果">最大HP+18%、被ダメ-5%</td></tr><tr><td data-l="ハザード"><b>終わりを告げる者ターミネイト</b></td><td data-l="報酬">再起動の鍵</td><td data-l="効果">受けたダメの30%を反射、最大HP+8%</td></tr></tbody></table></div>
+</details>
+</div>
+<div>
+<h3>越境者：イヴェリス</h3>
+<p>画面が割れる演出で現れるレアボスで、コラボ作品『ぶいちゃパーティ CUBEver』のボスです。11月21日のアップデートで長期戦にならないよう調整されています。</p>
+<details><summary>イヴェリス戦の攻略（ネタバレ）</summary>
+<ul class="tips" style="margin-top:8px">
+<li><b>永傷</b>：防御すると1段階下がります（止血！→大出血→出血→創傷）。創傷か出血で防御すると「手当て」で消えます。<b>「止血！」のときは防御だけ</b>。解除スキルや防御以外の行動は即死です。</li>
+<li>第一形態は連撃の1段目しか通りません。遅延は効かず、速度低下は効きます。</li>
+<li>テディベア狂想曲は範囲攻撃なので範囲外へ。夜想曲（2手番の長詠唱）は指定の塔の中へ入ります。</li>
+<li>テディベア小夜曲で全回復されますが「失血！」が付きます。</li>
+<li>第二形態ではくまが出て、イヴェリスの手番ごとに3体まで補充されます。くまが残ると「袋叩き」が強くなり、「綿の宴」でボスが回復します。くまを0にすると「結界 綻び」でダメージが通りやすくなります。</li>
+<li>範囲攻撃役とデバフ解除役がいると安定します。行動順（ATボーナス）を見て回復を渡さないように。</li>
+<li>時間切れで即死攻撃が来るので、火力役が大事です。</li>
+</ul>
+</details>
+</div>
+</div>
+<span class="anchor" id="hzguide"></span><h3 style="margin-top:28px">ハザード別の攻略</h3>
+<p class="note">公式Discordの攻略スレッド（2026-10-29〜10-30にまとめられ、11/27に英語版で追記、12/10まで補足あり）と質問チャンネルをもとにしています。その後のアップデート（12/05の原典の作り直し、12/06の防御の変更、12/15の深度）でハザードの細部が変わっている可能性があります。名前はこのページの表記です。</p>
+<ul class="tips">
+<li><b>挑む目安</b>：20〜30R以降。デッドロックとドッペル以外は3人以上、できればもっと多い人数で（10/29）。</li>
+<li><b>手数とブレイクが大事</b>：ハザードには1回で与えられるダメージに上限があるので、速度で行動回数を増やし、ブレイクを狙います。ソロなら速度型のレンジが対応しやすいという声（11/05〜12/11）。</li>
+<li><b>即死技の割り込み</b>：即死技を持つ敵は、手番に割り込んで先に撃ってくることがあります（11/28）。</li>
+<li><b>設置物で受ける</b>：設置物の中に入ると通常攻撃と直線系の範囲攻撃を肩代わりしてくれます（10/16）。</li>
+</ul>
+<details open=""><summary>ハザード20体のギミックと対処</summary><div class="scroll"><table class="stack"><thead><tr><th>#</th><th>ハザード</th><th>ギミックと対処</th><th>討伐報酬</th></tr></thead><tbody><tr><td data-l="#">1</td><td data-l="ハザード"><b>不壊体イミュータブル</b></td><td data-l="ギミックと対処">ブレイク値の高い技で亀裂を入れ、ブレイクさせて削ります。直線の「終わりの一撃」は即死で、食いしばりも貫くことがあるので射線から離れます（設置物で防げた報告あり）。第2形態は「巻き戻し」（一定手番後に決まったHP%へ戻る）と「反射」（最後に攻撃した人へ与ダメの一部を返す）を交互に使います。</td><td data-l="討伐報酬"><b>砕けぬ核</b><br/><small>被ダメ-15%、ブレイク値+20%、HP2%再生</small></td></tr><tr><td data-l="#">2</td><td data-l="ハザード"><b>狂い時計の道化デッドロック</b></td><td data-l="ギミックと対処">即死の「ファイナル・チャイム」が来ます。攻撃のたびに出るカウントダウンが1になったら全員で防御（構え）し、「耐えた！」が出てから攻撃を再開します。デスクトップは三人称視点にすると見やすいです。HPが少なく2人でも倒せます。</td><td data-l="討伐報酬"><b>道化の懐中時計</b><br/><small>戦闘開始時に誰よりも早く動く、速度+12%、会心+5%</small></td></tr><tr><td data-l="#">3</td><td data-l="ハザード"><b>鏡写しの旅人ドッペル</b></td><td data-l="ギミックと対処">「双子の印」が2人に付いたら、次の詠唱までに2人が4〜8m離れます（1人だけ残っているときはボスから離れる）。第2形態は分身が出ます。<b>自分の名前の分身だけ</b>を攻撃してください（他人の分身を殴ると回復）。分身を全部倒すまで本体にダメージが通りません。2人でも倒せます。</td><td data-l="討伐報酬"><b>鏡の欠片</b><br/><small>受けたダメの20%を反射、被ダメ-6%</small></td></tr><tr><td data-l="#">4</td><td data-l="ハザード"><b>虚ろの王ヌル</b></td><td data-l="ギミックと対処">範囲攻撃が即死です。移動4m以上を用意し、赤い予告の端から0.5m以上離れます。「ヌル化」が付いた人は、カウント0までに味方のそばへ（離れていると即死）。第2形態は赤と紫のエリアがルーレットのように回り、手番の終わりに中にいると装備に関係なく即死。移る前にボスを中央に寄せ、味方も中央に集まります。最後は安全地帯が2か所だけになります。</td><td data-l="討伐報酬"><b>虚ろの冠</b><br/><small>与ダメの10%回復、最大HP+8%</small></td></tr><tr><td data-l="#">5</td><td data-l="ハザード"><b>終わりを告げる者ターミネイト</b></td><td data-l="ギミックと対処">必殺技「シャットダウン」の前に、大きな円「保存の場所」が出ます。攻撃より移動を優先して中に入ってください。入れないとほぼ倒れます。</td><td data-l="討伐報酬"><b>再起動の鍵</b><br/><small>受けたダメの30%を反射、最大HP+8%</small></td></tr><tr><td data-l="#">6</td><td data-l="ハザード"><b>蝕まれた写本コラプト</b></td><td data-l="ギミックと対処">範囲攻撃で「侵蝕－（技名）」が付きます。侵蝕された技は、カウントが消える（必殺技が終わる）まで使わないこと。</td><td data-l="討伐報酬"><b>綴じ直しの糸</b><br/><small>手番開始時HP5%回復、最大HP+8%</small></td></tr><tr><td data-l="#">7</td><td data-l="ハザード"><b>上書きの筆オーバーライト</b></td><td data-l="ギミックと対処">バフとデバフを入れ替える技を使います。バフを配る職業は、掛けるタイミングに注意します。</td><td data-l="討伐報酬"><b>消えない墨</b><br/><small>火力・防御・魔防+9%、最大HP+6%</small></td></tr><tr><td data-l="#">8</td><td data-l="ハザード"><b>散らばる欠片フラグメント</b></td><td data-l="ギミックと対処">中盤から黄色い円の「欠片」が出ます。手番の開始時に乗って回収すると、必殺技「砕け散る全て」が軽くなります。散開（全員に黄色）と頭割り（1人に青）も来るので、ボスの中央付近を4方向に分かれて囲みます。誰がどれを拾うか先に決めておきましょう。</td><td data-l="討伐報酬"><b>継ぎの金</b><br/><small>被ダメ-15%、ブレイク値+20%、最大HP+6%</small></td></tr><tr><td data-l="#">9</td><td data-l="ハザード"><b>凍てつく刻フリーズ</b></td><td data-l="ギミックと対処">動かない・防御すると「凍結」が溜まり、受けるダメージが増えます。再生装備があるなら、危ないとき以外は防御せず、毎手番動きながら攻撃します。</td><td data-l="討伐報酬"><b>解凍の火種</b><br/><small>最初の手番を大きく早める、速度+5%、開始CP+20</small></td></tr><tr><td data-l="#">10</td><td data-l="ハザード"><b>鏡合わせの影ミラーリング</b></td><td data-l="ギミックと対処">攻撃の予告と実際の範囲が逆（左右反転）です。迷ったら赤い予告の中に立ちます。</td><td data-l="討伐報酬"><b>真実の欠片</b><br/><small>誰よりも先に動く、速度+14%、ボスへの与ダメ+8%</small></td></tr><tr><td data-l="#">11</td><td data-l="ハザード"><b>迷い子ロスト</b></td><td data-l="ギミックと対処">範囲の予告が、予告直後の1人の手番にしか見えません。予告を見た人は少し待って、全員が位置を覚えられるようにします。</td><td data-l="討伐報酬"><b>写しの頁</b><br/><small>最大HP+18%、被ダメ-5%</small></td></tr><tr><td data-l="#">12</td><td data-l="ハザード"><b>尽きる砂時計タイムアウト</b></td><td data-l="ギミックと対処">耐えて撃退する勝ち方がなく、倒すしかありません。ボスの表示の上の時間が切れると負けです。再生装備があればそれほどきつくありません。</td><td data-l="討伐報酬"><b>延長の札</b><br/><small>1回HP1で耐える、最大HP+10%</small></td></tr><tr><td data-l="#">13</td><td data-l="ハザード"><b>競う双子レースコンディション</b></td><td data-l="ギミックと対処">2体同時に出ます。範囲技で2体をまとめて削り、ほぼ同時に倒します（東方の番人「阿と吽」に近く、相方の巻き戻しまで1手番）。回復役がいると安定します。</td><td data-l="討伐報酬"><b>対の鈴</b><br/><small>ボスへの与ダメ+20%、会心+4%</small></td></tr><tr><td data-l="#">14</td><td data-l="ハザード"><b>裏返る天秤インバース</b></td><td data-l="ギミックと対処">一定手番ごとに「反転」します。反転中は攻撃で回復、回復でダメージになります。回復技がない人は防御やCP集めに回ります。</td><td data-l="討伐報酬"><b>裏返しの護符</b><br/><small>与ダメの12%回復、火力・防御・魔防+4%</small></td></tr><tr><td data-l="#">15</td><td data-l="ハザード"><b>入れ子の夢リカージョン</b></td><td data-l="ギミックと対処">呼び出す雑魚「入れ子の写し」が多いほど、ボスの受けるダメージが減ります。雑魚を倒し続けましょう。</td><td data-l="討伐報酬"><b>入れ子の箱</b><br/><small>撃破でCP+30、開始CP+15</small></td></tr><tr><td data-l="#">16</td><td data-l="ハザード"><b>行き止まりの番デッドエンド</b></td><td data-l="ギミックと対処">緑の円「出口」が出て、カウント内に踏まないと大ダメージ（ほぼ即死）。マップの中央付近にいると間に合いやすいです。</td><td data-l="討伐報酬"><b>抜け道の地図</b><br/><small>移動範囲+1.5m、会心+4%</small></td></tr><tr><td data-l="#">17</td><td data-l="ハザード"><b>残り香の亡霊ゴースト</b></td><td data-l="ギミックと対処">「姿を消す」と「姿を現す」を切り替えます。消えているときは範囲技を当てると姿を現します。消えている間はダメージカットがあると見られています（殴っても回復はしない）。</td><td data-l="討伐報酬"><b>影縫いの針</b><br/><small>ブレイク値+40%、ボスへの与ダメ+6%</small></td></tr><tr><td data-l="#">18</td><td data-l="ハザード"><b>繰り返す影ループバック</b></td><td data-l="ギミックと対処">手番や攻撃回数に応じて「回転数」が増え、ボスの攻撃が強くなります。短期決戦で。</td><td data-l="討伐報酬"><b>周回の砂時計</b><br/><small>同じ技を続けると威力+20%、開始CP+15</small></td></tr><tr><td data-l="#">19</td><td data-l="ハザード"><b>あふれる器オーバーフロー</b></td><td data-l="ギミックと対処">「容量」ゲージは時間でも攻撃でも上がり、100%を超えても溜まります。必殺技は手番の進みで来て、容量が多いほど痛いので、100%前後で攻撃をやめて全員で防御します。必殺技かブレイクで0に戻ります。</td><td data-l="討伐報酬"><b>桁あふれの鍵</b><br/><small>会心+10%、ボスへの与ダメ+8%</small></td></tr><tr><td data-l="#">20</td><td data-l="ハザード"><b>漏れ出す澱メモリリーク</b></td><td data-l="ギミックと対処">範囲攻撃のあとに紫の「ヘドロ」が残り、溜まるほど受けるダメージが増えます。黄色い円（4人以上なら固定の4か所、3人以下だと動く）を踏むと消せます。間に合わなければ防御。ヘドロを踏むとダメージと毒（即死ではない）。</td><td data-l="討伐報酬"><b>封の栓</b><br/><small>1戦闘1回状態異常を防ぐ、被ダメ-8%</small></td></tr></tbody></table></div></details>
+<span class="anchor" id="hzsolo"></span><h3 style="margin-top:24px">ソロでハザードに挑むとき</h3>
+<p class="note">2026-12-22にまとめました。もとはDiscordのプレイヤーの感想（11/08〜12/02）と、上のハザード攻略です。<span class="tag">未検証</span></p>
+<ul class="tips">
+<li><b>まず決めること</b>：8手番耐えて「撃退」するか、第2形態まで倒して「討伐」するか。報酬選択+2回と専用装備の解放は討伐のときだけです。第1形態を倒しただけでは討伐になりません。</li>
+<li><b>タイムアウトだけは例外</b>：耐えて撃退する勝ち方がなく、時間内に倒さないと負けます。</li>
+<li><b>1回の行動で何発も当てるより、行動の回数</b>：上限に届いた追撃が1ダメージになるという報告があるので、多段攻撃もまとめて上限にかかるかもしれません（Claudeの推測）。速度と手番を増やす方が確実です。</li>
+<li><b>最初の相手</b>：HPが少なく2人でも倒せるというデッドロックが候補です。それ以外は3人以上が目安とされています（ドッペルは2人でも可）。</li>
+</ul>
+<div class="scroll"><table class="stack"><thead><tr><th>職業</th><th>向いている狙い</th><th>理由</th><th>注意</th></tr></thead><tbody>
+<tr><td data-l="職業"><b>自動機使い</b><br/><small>機工・アサシン</small></td><td data-l="向いている狙い">討伐</td><td data-l="理由">自動機の手数がプレイヤーとは別に数えられる。12/01に「ソロで倒すなら自動機使いか刻影」の声</td><td data-l="注意">耐久は低め。<a href="build.html#autobuild">ビルド案</a></td></tr>
+<tr><td data-l="職業"><b>刻影</b><br/><small>魔導・アサシン</small></td><td data-l="向いている狙い">討伐</td><td data-l="理由">遅延と先手で手番を取り、会心で削る。通常のハザードをほぼ全部ソロで倒せると言われた（11/20）</td><td data-l="注意">11/21・11/22に下方。制作者は「ナーフしても火力上位」（11/24）</td></tr>
+<tr><td data-l="職業"><b>流星</b><br/><small>星界・アサシン</small></td><td data-l="向いている狙い">討伐</td><td data-l="理由">攻撃を当てるたびに速度+3%（最大+18%）</td><td data-l="注意">光跡を連撃に使うと、その分の速度は下がるはず</td></tr>
+<tr><td data-l="職業"><b>聖弓兵</b><br/><small>王国・レンジ</small></td><td data-l="向いている狙い">撃退・安定</td><td data-l="理由">攻撃しながら回復でき、ハザードも安定という評判</td><td data-l="注意">開幕は祝福が0</td></tr>
+<tr><td data-l="職業"><b>箱の巫女</b><br/><small>東方・レンジ</small></td><td data-l="向いている狙い">撃退・安定</td><td data-l="理由">自分で障壁を張れる。オーバードタイムで追加2回行動</td><td data-l="注意">レンジで遅く、ソロ討伐は手数が足りないことが多い（12/01）。韋駄天や彗星のマスターで速度を補う</td></tr>
+</tbody></table></div>
+<span class="anchor" id="twin"></span><h3 style="margin-top:24px">ツインカラミティ（双子の災厄）</h3>
+<ul class="tips">
+<li><b>出る場所</b>：21R以降、ハザードのかわりに2体のハザードが同時に出ます（公式10/29）。強さは1体のときのおよそ2倍という見方です。</li>
+<li><b>ターン</b>：撃退までは16ターン。どちらかを倒すと残りが24ターンまで戻るので、範囲火力がなければ片方ずつ倒してターンを稼ぎます。</li>
+<li><b>第2形態</b>：2体をほぼ同時に倒す必要があります。片方だけ倒すと、最大HPの50%で復活します。</li>
+<li><b>連携技</b>：ターン表示の下に「連携技」と出たときだけ、2体のギミックが合わさります。それ以外の攻撃は、使った方のギミックだけです。</li>
+<li><b>準備</b>：毎手番10〜12%の再生、速度+50%以上、30〜40R以降で4人以上、蘇生と障壁（URか職業）、抜け道の地図や疾風の靴で移動を伸ばす。障壁と回復の両方がないと厳しいという声が多いです（12/19）。</li>
+</ul>
+<div class="scroll"><table class="stack"><thead><tr><th>組み合わせ</th><th>ハザード</th><th>連携技の対処</th></tr></thead><tbody><tr><td data-l="組み合わせ"><b>逆さの霧</b></td><td data-l="ハザード">鏡合わせの影ミラーリング＋迷い子ロスト</td><td data-l="連携技の対処">予告はどちらも予告直後の1人にしか見えません。ミラーリングの攻撃は予告の逆、ロストは予告どおり（形は円・直線・扇の3種）。どちらの攻撃かを見分けます。連携技は「半分以外を全部」攻撃し、赤い予告の側が安全です。連携技でロストの扇を受けると実績「霧を信じた者」。</td></tr><tr><td data-l="組み合わせ"><b>終わらない器</b></td><td data-l="ハザード">繰り返す影ループバック＋あふれる器オーバーフロー</td><td data-l="連携技の対処">容量は100%を超えて溜まり、長引くほど回転数でも痛くなります。連携技「無尽の器」のときは青い円「器」に必ず入ってください。</td></tr><tr><td data-l="組み合わせ"><b>書き変わる写本</b></td><td data-l="ハザード">蝕まれた写本コラプト＋上書きの筆オーバーライト</td><td data-l="連携技の対処">連携技で2人に赤い円の印が付きます。印の2人は味方とボスから4m以上離れます。</td></tr><tr><td data-l="組み合わせ"><b>凍える澱</b></td><td data-l="ハザード">凍てつく刻フリーズ＋漏れ出す澱メモリリーク</td><td data-l="連携技の対処">紫のヘドロがランダムに出ます。踏まないようにしつつ、止まるとフリーズの凍結が溜まるので動き続けます。</td></tr><tr><td data-l="組み合わせ"><b>欠けた亡霊</b></td><td data-l="ハザード">残り香の亡霊ゴースト＋散らばる欠片フラグメント</td><td data-l="連携技の対処">「欠片」と表示された黄色い円が人数＋1個出るので、1人1つずつ乗ります（1つは割れる）。乗るとダメージが減るようです。</td></tr></tbody></table></div>
+<p class="note">難しさの順は「終わらない器」がいちばん難しく、「逆さの霧」がいちばん易しいという意見でおおむね一致しています（Discord 12/09）。出典：Discord攻略スレッド（11/07、英語版12/10、補足12/02）。</p>
+<span class="anchor" id="crosser"></span><h3 style="margin-top:24px">越境者（コラボボス）まとめ</h3>
+<p>どの文明でも乱入することがあり（17Rでの遭遇報告）、出会うと親職業から上級職業が解放されます。11/21に長引きすぎないよう調整され、時間切れ（長くても40分ほど）が付きました。</p>
+<div class="scroll"><table class="stack"><thead><tr><th>越境者</th><th>文明</th><th>解放される職業</th><th>攻略メモ</th><th>情報の時期</th></tr></thead><tbody><tr><td data-l="越境者"><b>いなり（九部いなり）</b></td><td data-l="文明">東方</td><td data-l="解放される職業">風水師 → 箱の巫女</td><td data-l="攻略メモ">デバフ（毒・火傷・火力-25%・印など）を入れると「感情」が溜まり、3つで「大結界」が壊れて軽減なしでダメージが通ります。「魔力爆破」は自分のCPが多いほど痛いので、発動前にCPを使い切ります。吸血・点燃・強い通常攻撃にも注意。48ラウンドでHP約42万の報告。結界を壊さず毒と燃焼で削り切った例もあります。決闘者が定番で、審問官・暗勁士・蝕術士・聖弓兵・闘技指南役も相性がいいという声。</td><td data-l="情報の時期"><small>11/03〜12/11</small></td></tr><tr><td data-l="越境者"><b>イヴェリス</b></td><td data-l="文明">深淵</td><td data-l="解放される職業">紅牙 → 永傷の姫</td><td data-l="攻略メモ">上の「イヴェリス戦の攻略」を参照。12/11には「明らかに柔らかくなって楽になった」という声があります。</td><td data-l="情報の時期"><small>11/01〜12/11</small></td></tr><tr><td data-l="越境者"><b>センシア</b></td><td data-l="文明">精霊</td><td data-l="解放される職業">清泉師 → 海月の精</td><td data-l="攻略メモ">順番どおりに床を踏む記憶ゲームがあります。1つ踏んだら少し止まり（必要な秒数は表示される）、次へ。11/21に判定が自分の画面基準に作り直されました。</td><td data-l="情報の時期"><small>11/15〜12/19</small></td></tr></tbody></table></div>
+<span class="anchor" id="rumor"></span><h3 style="margin-top:24px">噂のボス</h3>
+<p>第二等開拓士以上になると、開拓者協会の受付で「今週の噂」を聞けます。条件を満たすと次のラウンドに特殊なボスが出て、同じランにいれば第二等未満の人も報酬をもらえます。12/15から噂は<b>深層のランだけ</b>になりました。</p>
+<details><summary>これまでの噂の条件（ネタバレ・Discordの考察スレッドより）</summary><div class="scroll"><table class="stack"><thead><tr><th>週</th><th>条件（プレイヤーの報告）</th></tr></thead><tbody><tr><td data-l="週">11/23の週</td><td data-l="条件（プレイヤーの報告）">30R・40Rの原典戦で、敵が5回動くまで防御か移動だけ → 41Rに出現</td></tr><tr><td data-l="週">11/30の週</td><td data-l="条件（プレイヤーの報告）">30F・40Fで設置物を累計6個以上置き、撃破時に2個残す → 次のラウンドに出現（罠師が楽、ソロ可）</td></tr><tr><td data-l="週">12/07の週</td><td data-l="条件（プレイヤーの報告）">30Rと40Rの原典を毒か火傷でとどめ → 41Rに出現（日付をまたいだランでは出なかった報告あり）</td></tr><tr><td data-l="週">12/14の週</td><td data-l="条件（プレイヤーの報告）">最短41R。ソロでは不可で2人必要。2人が離れないことが条件らしく、3人だと距離が足りないことがある（詳細は不明）</td></tr></tbody></table></div></details>
+</div></section><p class="pager"><a href="basics.html">← 遊び方</a><a class="nx" href="jobs.html">職業 →</a></p><footer>情報は有志Wiki「Frontier Archive - Codex」とゲーム内の「遊び方」画面（2026年12月8日確認）をもとにまとめたものです。X（旧Twitter）の投稿は2026年12月13日に確認し、未検証のものはそう書いています。数値はアップデートで変わることがあります。</footer></body></html>

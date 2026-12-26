@@ -116,7 +116,27 @@ h4{font-size:16px;margin:18px 0 6px;font-weight:bold}
 .pnav{position:static;background:#2f2566;white-space:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:4px 8px}
 .pnav a{display:inline-block;color:#e4defc;text-decoration:none;font-size:13px;padding:7px 10px}nav a.on{background:#f3f0ff;color:#241b4f;font-weight:bold}
 .menu{list-style:none;padding:0;margin:0}.menu li{margin:0 0 10px}.menu a{display:block;border:1px solid #d9d3f0;border-radius:10px;padding:12px 14px;text-decoration:none;color:#1d1838;background:#fff}.menu b{font-size:17px}.menu span{display:block;font-size:13px;color:#5d5876}
-.pager{overflow:hidden;padding:16px max(4vw,16px)}.pager a{color:#4b3aa6}.pager .nx{float:right}</style><meta content="noindex,nofollow,noarchive" name="robots"/><meta content="no-referrer" name="referrer"/><meta content="FA攻略" name="apple-mobile-web-app-title"/><meta content="#241b4f" name="theme-color"/><link href="apple-touch-icon.png" rel="apple-touch-icon"/><link href="apple-touch-icon.png" rel="icon" type="image/png"/></head><body><nav aria-label="ページ"><a href="index.html">トップ</a><a href="basics.html">遊び方</a><a href="boss.html">文明・ボス</a><a href="jobs.html">職業</a><a href="jobref.html">職業早見表</a><a href="reward.html">報酬</a><a href="gear.html">装備・クォーツ</a><a href="build.html">ビルド・更新</a><a class="on" href="faq.html">TIPS・FAQ</a></nav><nav aria-label="このページの目次" class="pnav"><a href="#tips">TIPS</a><a href="#faq">FAQ</a><a href="#words">用語集</a><a href="#links">リンク</a></nav><section class="band"><span class="anchor" id="tips"></span><div class="wrap">
+.pager{overflow:hidden;padding:16px max(4vw,16px)}.pager a{color:#4b3aa6}.pager .nx{float:right}
+/* 名前をタップすると出る説明（make-site.py が付ける） */
+a.t{color:inherit;text-decoration:none;border-bottom:1px dashed #7a63d8;-webkit-tap-highlight-color:rgba(90,63,209,.2)}
+a.t:active{background:#ece7ff}
+.pop-bg,.pop{display:none;position:fixed;z-index:50}
+.pop-bg{top:0;right:0;bottom:0;left:0;background:rgba(20,14,48,.55)}
+.pop{left:0;right:0;bottom:0;max-width:640px;margin:0 auto;background:#fff;color:#17142a;border-radius:16px 16px 0 0;font-size:16px;line-height:1.6}
+.pop-body{max-height:70vh;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:18px 18px 28px}
+.pop-x{position:absolute;top:8px;right:8px;z-index:1;width:44px;height:44px;border:0;border-radius:22px;background:#f0edfb;color:#241b4f;font-size:26px;line-height:44px;padding:0;-webkit-appearance:none}
+.pop-card{padding:0 0 14px;margin:0 0 14px;border-bottom:1px solid #e3def5}
+.pop-card:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.pop-card:first-child .pop-n{margin-right:44px}
+.pop-k{display:inline-block;font-size:12px;color:#4b3aa6;background:#ece7ff;border-radius:10px;padding:1px 9px}
+.pop-n{display:block;font-size:20px;margin:4px 0 6px}
+.pop dl{margin:0}
+.pop dt{font-size:12px;color:#5d5876}
+.pop dd{margin:0 0 7px}
+.pop-more{display:inline-block;padding:8px 0;color:#4b3aa6}
+@media print{.pop,.pop-bg{display:none!important}}
+.pop-note{font-size:13px;color:#5d5876;margin:0 44px 10px 0}
+</style><meta content="noindex,nofollow,noarchive" name="robots"/><meta content="no-referrer" name="referrer"/><meta content="FA攻略" name="apple-mobile-web-app-title"/><meta content="#241b4f" name="theme-color"/><link href="apple-touch-icon.png" rel="apple-touch-icon"/><link href="apple-touch-icon.png" rel="icon" type="image/png"/></head><body><nav aria-label="ページ"><a href="index.html">トップ</a><a href="basics.html">遊び方</a><a href="boss.html">文明・ボス</a><a href="jobs.html">職業</a><a href="jobref.html">職業早見表</a><a href="reward.html">報酬</a><a href="gear.html">装備・クォーツ</a><a href="build.html">ビルド・更新</a><a class="on" href="faq.html">TIPS・FAQ</a></nav><nav aria-label="このページの目次" class="pnav"><a href="#tips">TIPS</a><a href="#faq">FAQ</a><a href="#words">用語集</a><a href="#links">リンク</a></nav><section class="band"><span class="anchor" id="tips"></span><div class="wrap">
 <h2>ゲーム内TIPS</h2>
 <p>ロビーや報酬台にいるとき画面の左下に出る「TIPS」の文です。2026-12-20の動画で読めたものをまとめました（一部読み取れなかった部分は「…」）。</p>
 <div class="grid2">
@@ -162,8 +182,8 @@ h4{font-size:16px;margin:18px 0 6px;font-weight:bold}
 </div></section><section class="band faq"><span class="anchor" id="faq"></span><div class="wrap">
 <h2>よくある質問</h2>
 <details><summary>どの職業を使えばいい？</summary><p>好きな職業で大丈夫です。複数人ならアタック・レンジ・アサシン・スペシャルをバランスよく組むと攻略しやすくなります。</p></details>
-<details><summary>装備は何を使えばいい？</summary><p>迷ったら疾風の靴です。移動距離が重要なゲームなので、移動を伸ばす装備を優先しましょう。</p></details>
-<details><summary>クォーツは何がいい？</summary><p>全職業向けは闘気の結晶と気迫の結晶です。職業によっては鍛錬の結晶や頑丈の結晶も有効です。</p></details>
+<details><summary>装備は何を使えばいい？</summary><p>迷ったら<a class="t" data-t="4" href="gear.html#t6">疾風の靴</a>です。移動距離が重要なゲームなので、移動を伸ばす装備を優先しましょう。</p></details>
+<details><summary>クォーツは何がいい？</summary><p>全職業向けは<a class="t" data-t="28" href="gear.html#qr6">闘気の結晶</a>と<a class="t" data-t="30" href="gear.html#qr7">気迫の結晶</a>です。職業によっては<a class="t" data-t="176" href="gear.html#qr0">鍛錬の結晶</a>や<a class="t" data-t="177" href="gear.html#qr1">頑丈の結晶</a>も有効です。</p></details>
 <details><summary>プレイ時間はどのくらい？</summary><p>慣れるまでは1文明約40分、30ラウンドの凱旋まで約2時間です。慣れれば50ラウンドを1時間前後で終えられます。</p></details>
 <details><summary>悪夢の扉に進んでいい？</summary><p>敵が強化された高難度コンテンツで、入ると50ラウンドまで凱旋できません。慣れてから挑戦しましょう。</p></details>
 <details><summary>魔石はラン以外で使える？</summary><p>使えません。次のランにも持ち越せないので、ラン中に使い切りましょう（引き直し1個、今の3枚のレアリティを1段階ずつ上げるのに3個）。</p></details>
@@ -192,4 +212,4 @@ h4{font-size:16px;margin:18px 0 6px;font-weight:bold}
 <li><a href="https://www.youtube.com/watch?v=548NZtb8Tx8">公式トレーラー<span>YouTube</span></a></li>
 <li><a href="https://x.com/Liwa__o">りわ（制作者）<span>X ・ #frarc</span></a></li>
 </ul>
-</div></section><p class="pager"><a href="build.html">← ビルド・更新</a></p><footer>情報は有志Wiki「Frontier Archive - Codex」とゲーム内の「遊び方」画面（2026年12月8日確認）をもとにまとめたものです。X（旧Twitter）の投稿は2026年12月13日に確認し、未検証のものはそう書いています。数値はアップデートで変わることがあります。</footer></body></html>
+</div></section><p class="pager"><a href="build.html">← ビルド・更新</a></p><footer>情報は有志Wiki「Frontier Archive - Codex」とゲーム内の「遊び方」画面（2026年12月8日確認）をもとにまとめたものです。X（旧Twitter）の投稿は2026年12月13日に確認し、未検証のものはそう書いています。数値はアップデートで変わることがあります。</footer><script src="terms.js?v=050347bd"></script><script src="popup.js?v=32d4a6ed"></script></body></html>

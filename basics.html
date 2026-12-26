@@ -116,11 +116,31 @@ h4{font-size:16px;margin:18px 0 6px;font-weight:bold}
 .pnav{position:static;background:#2f2566;white-space:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:4px 8px}
 .pnav a{display:inline-block;color:#e4defc;text-decoration:none;font-size:13px;padding:7px 10px}nav a.on{background:#f3f0ff;color:#241b4f;font-weight:bold}
 .menu{list-style:none;padding:0;margin:0}.menu li{margin:0 0 10px}.menu a{display:block;border:1px solid #d9d3f0;border-radius:10px;padding:12px 14px;text-decoration:none;color:#1d1838;background:#fff}.menu b{font-size:17px}.menu span{display:block;font-size:13px;color:#5d5876}
-.pager{overflow:hidden;padding:16px max(4vw,16px)}.pager a{color:#4b3aa6}.pager .nx{float:right}</style><meta content="noindex,nofollow,noarchive" name="robots"/><meta content="no-referrer" name="referrer"/><meta content="FA攻略" name="apple-mobile-web-app-title"/><meta content="#241b4f" name="theme-color"/><link href="apple-touch-icon.png" rel="apple-touch-icon"/><link href="apple-touch-icon.png" rel="icon" type="image/png"/></head><body><nav aria-label="ページ"><a href="index.html">トップ</a><a class="on" href="basics.html">遊び方</a><a href="boss.html">文明・ボス</a><a href="jobs.html">職業</a><a href="jobref.html">職業早見表</a><a href="reward.html">報酬</a><a href="gear.html">装備・クォーツ</a><a href="build.html">ビルド・更新</a><a href="faq.html">TIPS・FAQ</a></nav><nav aria-label="このページの目次" class="pnav"><a href="#start">はじめに</a><a href="#flow">ゲームの流れ</a><a href="#battle">戦闘</a><a href="#party">8人プレイ</a><a href="#lobby">ロビー</a><a href="#trial">試練の台</a></nav><section class="band"><span class="anchor" id="start"></span><div class="wrap">
+.pager{overflow:hidden;padding:16px max(4vw,16px)}.pager a{color:#4b3aa6}.pager .nx{float:right}
+/* 名前をタップすると出る説明（make-site.py が付ける） */
+a.t{color:inherit;text-decoration:none;border-bottom:1px dashed #7a63d8;-webkit-tap-highlight-color:rgba(90,63,209,.2)}
+a.t:active{background:#ece7ff}
+.pop-bg,.pop{display:none;position:fixed;z-index:50}
+.pop-bg{top:0;right:0;bottom:0;left:0;background:rgba(20,14,48,.55)}
+.pop{left:0;right:0;bottom:0;max-width:640px;margin:0 auto;background:#fff;color:#17142a;border-radius:16px 16px 0 0;font-size:16px;line-height:1.6}
+.pop-body{max-height:70vh;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:18px 18px 28px}
+.pop-x{position:absolute;top:8px;right:8px;z-index:1;width:44px;height:44px;border:0;border-radius:22px;background:#f0edfb;color:#241b4f;font-size:26px;line-height:44px;padding:0;-webkit-appearance:none}
+.pop-card{padding:0 0 14px;margin:0 0 14px;border-bottom:1px solid #e3def5}
+.pop-card:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.pop-card:first-child .pop-n{margin-right:44px}
+.pop-k{display:inline-block;font-size:12px;color:#4b3aa6;background:#ece7ff;border-radius:10px;padding:1px 9px}
+.pop-n{display:block;font-size:20px;margin:4px 0 6px}
+.pop dl{margin:0}
+.pop dt{font-size:12px;color:#5d5876}
+.pop dd{margin:0 0 7px}
+.pop-more{display:inline-block;padding:8px 0;color:#4b3aa6}
+@media print{.pop,.pop-bg{display:none!important}}
+.pop-note{font-size:13px;color:#5d5876;margin:0 44px 10px 0}
+</style><meta content="noindex,nofollow,noarchive" name="robots"/><meta content="no-referrer" name="referrer"/><meta content="FA攻略" name="apple-mobile-web-app-title"/><meta content="#241b4f" name="theme-color"/><link href="apple-touch-icon.png" rel="apple-touch-icon"/><link href="apple-touch-icon.png" rel="icon" type="image/png"/></head><body><nav aria-label="ページ"><a href="index.html">トップ</a><a class="on" href="basics.html">遊び方</a><a href="boss.html">文明・ボス</a><a href="jobs.html">職業</a><a href="jobref.html">職業早見表</a><a href="reward.html">報酬</a><a href="gear.html">装備・クォーツ</a><a href="build.html">ビルド・更新</a><a href="faq.html">TIPS・FAQ</a></nav><nav aria-label="このページの目次" class="pnav"><a href="#start">はじめに</a><a href="#flow">ゲームの流れ</a><a href="#battle">戦闘</a><a href="#party">8人プレイ</a><a href="#lobby">ロビー</a><a href="#trial">試練の台</a></nav><section class="band"><span class="anchor" id="start"></span><div class="wrap">
 <h2>はじめての1ラン</h2>
 <p>ロビー「記録の間」で準備して、4ステップで出撃できます。</p>
 <ol class="steps">
-<li><h3>職業台で職業を選ぶ</h3>職業は「ロール × パーク」で決まります。最初は見習い剣士・見習い弓士・見習い短剣使い・見習い術士から選べ、お試しパークを1つ付けられます。</li>
+<li><h3>職業台で職業を選ぶ</h3>職業は「ロール × パーク」で決まります。最初は<a class="t" data-t="0" href="jobs.html#job136">見習い剣士</a>・<a class="t" data-t="1" href="jobs.html#job137">見習い弓士</a>・<a class="t" data-t="2" href="jobs.html#job138">見習い短剣使い</a>・<a class="t" data-t="3" href="jobs.html#job139">見習い術士</a>から選べ、お試しパークを1つ付けられます。</li>
 <li><h3>参加して光の円に入る</h3>出撃台で「参加」し、中央の「記録の管理者」の周りにある光の円に入ると準備完了です。ランの途中でも、ラウンドの合間なら円に入って参加できます。</li>
 <li><h3>管理者に話しかける</h3>誰か1人が話しかけると5秒後に出撃します。カウント中にもう一度話しかけると取り消せます。</li>
 <li><h3>報酬台で強化を選ぶ</h3>勝つたびに、新しい技・技の強化・パッシブ・ステータス強化から1枚選び、次のラウンドへ進みます。カードのレアリティは下の表を見てください。</li>
@@ -149,7 +169,7 @@ h4{font-size:16px;margin:18px 0 6px;font-weight:bold}
 <li>通貨とショップ品はインスタンスごと。抜けてから30分以内に同じインスタンスへ戻れば引き継げますが、それ以外は通貨200からです。使い切ってOKです。</li>
 <li>途中で抜けても、同じインスタンスに戻ればランに復帰できます。</li>
 <li>まずは各文明の10ラウンド（原典）到達を目指します。到達するだけで新しいパークが解放されます。</li>
-<li>装備に迷ったら疾風の靴。移動距離がとても大事なゲームです。</li>
+<li>装備に迷ったら<a class="t" data-t="4" href="gear.html#t6">疾風の靴</a>。移動距離がとても大事なゲームです。</li>
 <li>クォーツは同じ効果を重ねても最大値しか効きません。種類をばらしましょう。</li>
 <li>マルチでは回復役と守り役がいると安定します。</li>
 <li>ボスは「知らないと負ける」仕掛けを持ちます。敵図鑑に残る記録の言葉と、頭上の表示がヒントです。</li>
@@ -219,7 +239,7 @@ h4{font-size:16px;margin:18px 0 6px;font-weight:bold}
 <h3 style="margin-top:22px">予告と妨害</h3>
 <div class="scroll"><table class="stack"><thead><tr><th>敵の攻撃</th><th>見え方</th><th>止め方</th></tr></thead><tbody>
 <tr><td data-l="敵の攻撃">ふつうの技</td><td data-l="見え方">床に赤い予告。敵の次の手番に発動</td><td data-l="止め方">その手番のうちに範囲の外へ</td></tr>
-<tr><td data-l="敵の攻撃">詠唱中の技</td><td data-l="見え方">赤い予告</td><td data-l="止め方"><b>妨害</b>で止まる：「詠唱を止める」と書かれた技（詠唱破り・魔封じの氷・気当て など）を当てるか、状態異常「封魔」を掛ける。封印術師の「見張りの眼」は詠唱開始時に自動で止める</td></tr>
+<tr><td data-l="敵の攻撃">詠唱中の技</td><td data-l="見え方">赤い予告</td><td data-l="止め方"><b>妨害</b>で止まる：「詠唱を止める」と書かれた技（詠唱破り・<a class="t" data-t="5" href="gear.html#t160">魔封じの氷</a>・気当て など）を当てるか、状態異常「封魔」を掛ける。<a class="t" data-t="6" href="jobref.html#ref281">封印術師</a>の「見張りの眼」は詠唱開始時に自動で止める</td></tr>
 <tr><td data-l="敵の攻撃">長詠唱</td><td data-l="見え方">「あとN手番」と出る予告</td><td data-l="止め方">妨害では止まらない。<b>ブレイク</b>すれば止まる</td></tr>
 <tr><td data-l="敵の攻撃">決め技</td><td data-l="見え方">大きな赤い予告</td><td data-l="止め方">何をしても止まらない。範囲外へ逃げるか、防御（40%減）・障壁で耐える</td></tr>
 <tr><td data-l="敵の攻撃">ハザードの技</td><td data-l="見え方">予告</td><td data-l="止め方">決め技と同じく止まらない</td></tr>
@@ -298,5 +318,5 @@ h4{font-size:16px;margin:18px 0 6px;font-weight:bold}
 </ul>
 </div>
 </div>
-<p class="note">ここでの「祝福」はランを楽にする試練の台の設定です。聖弓兵などの職業が使う資源としての「祝福」とは別物です。個々の祝福・刻印の中身は、遊び方の画面には書かれていませんでした。</p>
-</div></section><p class="pager"><a href="index.html">← トップ</a><a class="nx" href="boss.html">文明・ボス →</a></p><footer>情報は有志Wiki「Frontier Archive - Codex」とゲーム内の「遊び方」画面（2026年12月8日確認）をもとにまとめたものです。X（旧Twitter）の投稿は2026年12月13日に確認し、未検証のものはそう書いています。数値はアップデートで変わることがあります。</footer></body></html>
+<p class="note">ここでの「祝福」はランを楽にする試練の台の設定です。<a class="t" data-t="7" href="jobref.html#ref258">聖弓兵</a>などの職業が使う資源としての「祝福」とは別物です。個々の祝福・刻印の中身は、遊び方の画面には書かれていませんでした。</p>
+</div></section><p class="pager"><a href="index.html">← トップ</a><a class="nx" href="boss.html">文明・ボス →</a></p><footer>情報は有志Wiki「Frontier Archive - Codex」とゲーム内の「遊び方」画面（2026年12月8日確認）をもとにまとめたものです。X（旧Twitter）の投稿は2026年12月13日に確認し、未検証のものはそう書いています。数値はアップデートで変わることがあります。</footer><script src="terms.js?v=050347bd"></script><script src="popup.js?v=32d4a6ed"></script></body></html>

@@ -116,15 +116,35 @@ h4{font-size:16px;margin:18px 0 6px;font-weight:bold}
 .pnav{position:static;background:#2f2566;white-space:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:4px 8px}
 .pnav a{display:inline-block;color:#e4defc;text-decoration:none;font-size:13px;padding:7px 10px}nav a.on{background:#f3f0ff;color:#241b4f;font-weight:bold}
 .menu{list-style:none;padding:0;margin:0}.menu li{margin:0 0 10px}.menu a{display:block;border:1px solid #d9d3f0;border-radius:10px;padding:12px 14px;text-decoration:none;color:#1d1838;background:#fff}.menu b{font-size:17px}.menu span{display:block;font-size:13px;color:#5d5876}
-.pager{overflow:hidden;padding:16px max(4vw,16px)}.pager a{color:#4b3aa6}.pager .nx{float:right}</style><meta content="noindex,nofollow,noarchive" name="robots"/><meta content="no-referrer" name="referrer"/><meta content="FA攻略" name="apple-mobile-web-app-title"/><meta content="#241b4f" name="theme-color"/><link href="apple-touch-icon.png" rel="apple-touch-icon"/><link href="apple-touch-icon.png" rel="icon" type="image/png"/></head><body><nav aria-label="ページ"><a href="index.html">トップ</a><a href="basics.html">遊び方</a><a href="boss.html">文明・ボス</a><a href="jobs.html">職業</a><a href="jobref.html">職業早見表</a><a href="reward.html">報酬</a><a href="gear.html">装備・クォーツ</a><a class="on" href="build.html">ビルド・更新</a><a href="faq.html">TIPS・FAQ</a></nav><nav aria-label="このページの目次" class="pnav"><a href="#build">ビルド相談</a><a href="#impress">使ってみた感想</a><a href="#runcards">ランの記録</a><a href="#teams">人数別編成</a><a href="#xinfo">更新・X情報</a></nav><section class="band"><span class="anchor" id="build"></span><div class="wrap">
+.pager{overflow:hidden;padding:16px max(4vw,16px)}.pager a{color:#4b3aa6}.pager .nx{float:right}
+/* 名前をタップすると出る説明（make-site.py が付ける） */
+a.t{color:inherit;text-decoration:none;border-bottom:1px dashed #7a63d8;-webkit-tap-highlight-color:rgba(90,63,209,.2)}
+a.t:active{background:#ece7ff}
+.pop-bg,.pop{display:none;position:fixed;z-index:50}
+.pop-bg{top:0;right:0;bottom:0;left:0;background:rgba(20,14,48,.55)}
+.pop{left:0;right:0;bottom:0;max-width:640px;margin:0 auto;background:#fff;color:#17142a;border-radius:16px 16px 0 0;font-size:16px;line-height:1.6}
+.pop-body{max-height:70vh;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:18px 18px 28px}
+.pop-x{position:absolute;top:8px;right:8px;z-index:1;width:44px;height:44px;border:0;border-radius:22px;background:#f0edfb;color:#241b4f;font-size:26px;line-height:44px;padding:0;-webkit-appearance:none}
+.pop-card{padding:0 0 14px;margin:0 0 14px;border-bottom:1px solid #e3def5}
+.pop-card:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.pop-card:first-child .pop-n{margin-right:44px}
+.pop-k{display:inline-block;font-size:12px;color:#4b3aa6;background:#ece7ff;border-radius:10px;padding:1px 9px}
+.pop-n{display:block;font-size:20px;margin:4px 0 6px}
+.pop dl{margin:0}
+.pop dt{font-size:12px;color:#5d5876}
+.pop dd{margin:0 0 7px}
+.pop-more{display:inline-block;padding:8px 0;color:#4b3aa6}
+@media print{.pop,.pop-bg{display:none!important}}
+.pop-note{font-size:13px;color:#5d5876;margin:0 44px 10px 0}
+</style><meta content="noindex,nofollow,noarchive" name="robots"/><meta content="no-referrer" name="referrer"/><meta content="FA攻略" name="apple-mobile-web-app-title"/><meta content="#241b4f" name="theme-color"/><link href="apple-touch-icon.png" rel="apple-touch-icon"/><link href="apple-touch-icon.png" rel="icon" type="image/png"/></head><body><nav aria-label="ページ"><a href="index.html">トップ</a><a href="basics.html">遊び方</a><a href="boss.html">文明・ボス</a><a href="jobs.html">職業</a><a href="jobref.html">職業早見表</a><a href="reward.html">報酬</a><a href="gear.html">装備・クォーツ</a><a class="on" href="build.html">ビルド・更新</a><a href="faq.html">TIPS・FAQ</a></nav><nav aria-label="このページの目次" class="pnav"><a href="#build">ビルド相談</a><a href="#impress">使ってみた感想</a><a href="#runcards">ランの記録</a><a href="#teams">人数別編成</a><a href="#xinfo">更新・X情報</a></nav><section class="band"><span class="anchor" id="build"></span><div class="wrap">
 <h2>ビルド相談</h2>
 <div class="grid2">
 <div>
 <p>職業・装備・クォーツ・アーツの名前を挙げて、攻略プロジェクトのClaudeに聞くと、このページと同じデータをもとにおすすめを答えます。</p>
-<p class="note">聞き方の例：「颯剣士で精霊の30ラウンドを目指すクォーツは？」「ソロで安定する職業と装備は？」「疾風の靴と抜け道の地図はどっちがいい？」</p>
+<p class="note">聞き方の例：「<a class="t" data-t="97" href="jobref.html#ref318">颯剣士</a>で精霊の30ラウンドを目指すクォーツは？」「ソロで安定する職業と装備は？」「<a class="t" data-t="4" href="gear.html#t6">疾風の靴</a>と<a class="t" data-t="62" href="gear.html#t32">抜け道の地図</a>はどっちがいい？」</p>
 </div>
 <ul class="tips">
-<li>移動を伸ばす装備（疾風の靴、抜け道の地図）は、どの職業でもまず候補になります。</li>
+<li>移動を伸ばす装備（<a class="t" data-t="4" href="gear.html#t6">疾風の靴</a>、<a class="t" data-t="62" href="gear.html#t32">抜け道の地図</a>）は、どの職業でもまず候補になります。</li>
 <li>文明ギミックに合う職業を選ぶと伸びます。たとえば王国は違う技を順に使うほど強く、東方は単発の大技が得意です。</li>
 <li>クォーツは「火力・CP・生存」の3系統から1つずつ選ぶと、効果の重複を避けやすくなります。</li>
 </ul>
@@ -132,29 +152,29 @@ h4{font-size:16px;margin:18px 0 6px;font-weight:bold}
 <h3 style="margin-top:26px">おすすめビルド（レンジ・ヒーラー）</h3>
 <p class="note">装着枠はクォーツ3（アーツもここを使う）・マスタークォーツ1・装備1。同じ効果は重ならないので、マスターとクォーツで効果がかぶらないように組んでいます。マスターは2026-12-14時点で手持ちの段階です。回復量を上げるクォーツや装備は見つかっていないため、ヒーラーは手数・生存・CPで伸ばしています。CPは戦闘をまたいで持ち越されません。</p>
 <div class="scroll"><table class="stack"><thead><tr><th>ビルド</th><th>マスター</th><th>クォーツ・アーツ（3枠）</th><th>装備</th><th>ねらい</th></tr></thead><tbody>
-<tr><td data-l="ビルド"><b>① レンジ・雑魚一掃</b></td><td data-l="マスター">星編み（段階5）</td><td data-l="クォーツ・アーツ（3枠）">開幕Lv3・鍛錬・会心の極意</td><td data-l="装備">黄金の賽（なければ熟練の証）</td><td data-l="ねらい">開始CP120ですぐ全体奥義。星編みの「味方全員の火力+39%（3手番）」が開幕に乗る。号令は星編みと効果がかぶるので外した</td></tr>
-<tr><td data-l="ビルド"><b>② レンジ・持久（R11以降のハザード対策）</b></td><td data-l="マスター">聖女（段階3）</td><td data-l="クォーツ・アーツ（3枠）">開幕Lv3・鉄壁・守りの帳</td><td data-l="装備">守りの指輪</td><td data-l="ねらい">HP+27%・再生11%・1回耐えをマスターで確保し、クォーツは防御と全体障壁に回す。ハザードは8手番耐えれば撃退</td></tr>
-<tr><td data-l="ビルド"><b>③ レンジ・ボス戦ソロ</b></td><td data-l="マスター">聖泉（段階3）</td><td data-l="クォーツ・アーツ（3枠）">狩人・闘魂・粉砕</td><td data-l="装備">狩人の矢筒</td><td data-l="ねらい">再生・吸収・1回耐えをマスターでまかない、クォーツはボス火力・CPの回転・ブレイクに集中</td></tr>
-<tr><td data-l="ビルド"><b>④ レンジ・ボス戦（回復役あり）</b></td><td data-l="マスター">紅蓮（段階3）</td><td data-l="クォーツ・アーツ（3枠）">狩人・粉砕・闘魂</td><td data-l="装備">対の鈴（なければ狩人の矢筒）</td><td data-l="ねらい">火力+32%、HP50%以下でさらに与ダメ+40%、吸収11%。回復は味方に任せて火力に寄せる</td></tr>
-<tr><td data-l="ビルド"><b>⑤ ヒーラー・ボス戦ソロ</b></td><td data-l="マスター">聖泉（段階3）</td><td data-l="クォーツ・アーツ（3枠）">闘魂・鉄壁・狩人</td><td data-l="装備">守りの指輪</td><td data-l="ねらい">自己回復はマスター、CPの回転は闘魂。倒しきる火力として狩人を残す</td></tr>
-<tr><td data-l="ビルド"><b>⑥ ヒーラー・ボス戦PT</b></td><td data-l="マスター">光輪（段階3）</td><td data-l="クォーツ・アーツ（3枠）">千年樹の種（なければ疾風）・闘魂・守りの帳</td><td data-l="装備">守りの指輪</td><td data-l="ねらい">開始CP+54で初手から回復できる。防御で受けるダメ55%減・再生11%で倒れにくい。闘魂は開始CPがかぶるので通常攻撃のCP目当て</td></tr>
-<tr><td data-l="ビルド"><b>⑦ ヒーラー・雑魚戦ソロ</b></td><td data-l="マスター">星編み（段階5）</td><td data-l="クォーツ・アーツ（3枠）">奥義が全体攻撃なら 開幕Lv3・鍛錬・隕石／違えば 隕石・爆炎陣・鍛錬</td><td data-l="装備">黄金の賽（なければ熟練の証）</td><td data-l="ねらい">全体奥義か範囲アーツでまとめて倒す。ヒーラーの奥義の範囲は未確認</td></tr>
-<tr><td data-l="ビルド"><b>⑧ ヒーラー・雑魚戦PT</b></td><td data-l="マスター">歯車（段階2）</td><td data-l="クォーツ・アーツ（3枠）">号砲・戦旗・開幕Lv3</td><td data-l="装備">疾風の靴</td><td data-l="ねらい">最初の手番63早めで味方より先に動き、全員の火力+21%と号砲のCP+10でレンジの開幕奥義を後押し</td></tr>
+<tr><td data-l="ビルド"><b>① レンジ・雑魚一掃</b></td><td data-l="マスター"><a class="t" data-t="98" href="gear.html#mr26">星編み</a>（段階5）</td><td data-l="クォーツ・アーツ（3枠）"><a class="t" data-t="99" href="gear.html#qr27">開幕</a>Lv3・<a class="t" data-f="クォーツ" data-t="100" href="gear.html#qr0">鍛錬</a>・<a class="t" data-f="クォーツ" data-t="101" href="gear.html#qr18">会心の極意</a></td><td data-l="装備"><a class="t" data-t="102" href="gear.html#t41">黄金の賽</a>（なければ<a class="t" data-t="103" href="gear.html#t12">熟練の証</a>）</td><td data-l="ねらい">開始CP120ですぐ全体奥義。<a class="t" data-t="98" href="gear.html#mr26">星編み</a>の「味方全員の火力+39%（3手番）」が開幕に乗る。号令は<a class="t" data-t="98" href="gear.html#mr26">星編み</a>と効果がかぶるので外した</td></tr>
+<tr><td data-l="ビルド"><b>② レンジ・持久（R11以降のハザード対策）</b></td><td data-l="マスター"><a class="t" data-t="104" href="gear.html#mr0">聖女</a>（段階3）</td><td data-l="クォーツ・アーツ（3枠）"><a class="t" data-t="99" href="gear.html#qr27">開幕</a>Lv3・<a class="t" data-f="クォーツ" data-t="105" href="gear.html#qr9">鉄壁</a>・<a class="t" data-t="106" href="gear.html#t137">守りの帳</a></td><td data-l="装備"><a class="t" data-t="107" href="gear.html#t0">守りの指輪</a></td><td data-l="ねらい">HP+27%・再生11%・1回耐えをマスターで確保し、クォーツは防御と全体障壁に回す。ハザードは8手番耐えれば撃退</td></tr>
+<tr><td data-l="ビルド"><b>③ レンジ・ボス戦ソロ</b></td><td data-l="マスター"><a class="t" data-t="108" href="gear.html#mr15">聖泉</a>（段階3）</td><td data-l="クォーツ・アーツ（3枠）"><a class="t" data-f="クォーツ" data-t="109" href="gear.html#qr16">狩人</a>・<a class="t" data-t="110" href="gear.html#qr28">闘魂</a>・<a class="t" data-t="111" href="gear.html#qr29">粉砕</a></td><td data-l="装備"><a class="t" data-t="10" href="gear.html#t1">狩人の矢筒</a></td><td data-l="ねらい">再生・吸収・1回耐えをマスターでまかない、クォーツはボス火力・CPの回転・ブレイクに集中</td></tr>
+<tr><td data-l="ビルド"><b>④ レンジ・ボス戦（回復役あり）</b></td><td data-l="マスター"><a class="t" data-t="112" href="gear.html#mr3">紅蓮</a>（段階3）</td><td data-l="クォーツ・アーツ（3枠）"><a class="t" data-f="クォーツ" data-t="109" href="gear.html#qr16">狩人</a>・<a class="t" data-t="111" href="gear.html#qr29">粉砕</a>・<a class="t" data-t="110" href="gear.html#qr28">闘魂</a></td><td data-l="装備"><a class="t" data-t="13" href="gear.html#t29">対の鈴</a>（なければ<a class="t" data-t="10" href="gear.html#t1">狩人の矢筒</a>）</td><td data-l="ねらい">火力+32%、HP50%以下でさらに与ダメ+40%、吸収11%。回復は味方に任せて火力に寄せる</td></tr>
+<tr><td data-l="ビルド"><b>⑤ ヒーラー・ボス戦ソロ</b></td><td data-l="マスター"><a class="t" data-t="108" href="gear.html#mr15">聖泉</a>（段階3）</td><td data-l="クォーツ・アーツ（3枠）"><a class="t" data-t="110" href="gear.html#qr28">闘魂</a>・<a class="t" data-f="クォーツ" data-t="105" href="gear.html#qr9">鉄壁</a>・<a class="t" data-f="クォーツ" data-t="109" href="gear.html#qr16">狩人</a></td><td data-l="装備"><a class="t" data-t="107" href="gear.html#t0">守りの指輪</a></td><td data-l="ねらい">自己回復はマスター、CPの回転は<a class="t" data-t="110" href="gear.html#qr28">闘魂</a>。倒しきる火力として狩人を残す</td></tr>
+<tr><td data-l="ビルド"><b>⑥ ヒーラー・ボス戦PT</b></td><td data-l="マスター"><a class="t" data-t="113" href="gear.html#mr20">光輪</a>（段階3）</td><td data-l="クォーツ・アーツ（3枠）"><a class="t" data-t="39" href="gear.html#t117">千年樹の種</a>（なければ疾風）・<a class="t" data-t="110" href="gear.html#qr28">闘魂</a>・<a class="t" data-t="106" href="gear.html#t137">守りの帳</a></td><td data-l="装備"><a class="t" data-t="107" href="gear.html#t0">守りの指輪</a></td><td data-l="ねらい">開始CP+54で初手から回復できる。防御で受けるダメ55%減・再生11%で倒れにくい。<a class="t" data-t="110" href="gear.html#qr28">闘魂</a>は開始CPがかぶるので通常攻撃のCP目当て</td></tr>
+<tr><td data-l="ビルド"><b>⑦ ヒーラー・雑魚戦ソロ</b></td><td data-l="マスター"><a class="t" data-t="98" href="gear.html#mr26">星編み</a>（段階5）</td><td data-l="クォーツ・アーツ（3枠）">奥義が全体攻撃なら <a class="t" data-t="99" href="gear.html#qr27">開幕</a>Lv3・<a class="t" data-f="クォーツ" data-t="100" href="gear.html#qr0">鍛錬</a>・<a class="t" data-t="114" href="gear.html#t140">隕石</a>／違えば <a class="t" data-t="114" href="gear.html#t140">隕石</a>・<a class="t" data-t="115" href="gear.html#t131">爆炎陣</a>・<a class="t" data-f="クォーツ" data-t="100" href="gear.html#qr0">鍛錬</a></td><td data-l="装備"><a class="t" data-t="102" href="gear.html#t41">黄金の賽</a>（なければ<a class="t" data-t="103" href="gear.html#t12">熟練の証</a>）</td><td data-l="ねらい">全体奥義か範囲アーツでまとめて倒す。ヒーラーの奥義の範囲は未確認</td></tr>
+<tr><td data-l="ビルド"><b>⑧ ヒーラー・雑魚戦PT</b></td><td data-l="マスター"><a class="t" data-t="116" href="gear.html#mr14">歯車</a>（段階2）</td><td data-l="クォーツ・アーツ（3枠）"><a class="t" data-t="117" href="gear.html#t164">号砲</a>・<a class="t" data-t="118" href="gear.html#t146">戦旗</a>・<a class="t" data-t="99" href="gear.html#qr27">開幕</a>Lv3</td><td data-l="装備"><a class="t" data-t="4" href="gear.html#t6">疾風の靴</a></td><td data-l="ねらい">最初の手番63早めで味方より先に動き、全員の火力+21%と号砲のCP+10でレンジの開幕奥義を後押し</td></tr>
 </tbody></table></div>
 <ul class="tips">
-<li>開幕がLv2のときは、①②の装備を闘士の鉢巻（開始CP+25）にすると100に届きます。</li>
-<li>ボス戦では技にCP15〜40を使うので、通常攻撃でCPがたまる効果（闘魂・気迫、マスターの天秤・銃口・明日・星編み）が火力にも回復にも効きます。</li>
+<li>開幕がLv2のときは、①②の装備を<a class="t" data-t="29" href="gear.html#t7">闘士の鉢巻</a>（開始CP+25）にすると100に届きます。</li>
+<li>ボス戦では技にCP15〜40を使うので、通常攻撃でCPがたまる効果（<a class="t" data-t="110" href="gear.html#qr28">闘魂</a>・<a class="t" data-t="119" href="reward.html#t239">気迫</a>、マスターの天秤・銃口・明日・<a class="t" data-t="98" href="gear.html#mr26">星編み</a>）が火力にも回復にも効きます。</li>
 <li>レンジは射程8mで全体奥義を撃てるので、雑魚戦では移動を伸ばす装備はいりません。</li>
 </ul>
 <span class="anchor" id="autobuild"></span><h3 style="margin-top:26px">自動機使い：ソロのハザード討伐向けビルド案</h3>
-<p class="note">2026-12-22にClaudeが組んだ案で、誰も試していません（<span class="tag">未検証</span>）。自動機使い専用の完成ビルドは見つからなかったので、評判と、同じ機工アサシンの双銃使いのソロ向け構成（再生・韋駄天・賭博師、雷霆）をもとにしています。マスターは2026-12-20時点で手持ちの段階です。</p>
+<p class="note">2026-12-22にClaudeが組んだ案で、誰も試していません（<span class="tag">未検証</span>）。自動機使い専用の完成ビルドは見つからなかったので、評判と、同じ機工アサシンの<a class="t" data-t="120" href="jobref.html#ref309">双銃使い</a>のソロ向け構成（再生・<a class="t" data-t="76" href="gear.html#qr35">韋駄天</a>・<a class="t" data-t="121" href="gear.html#qr36">賭博師</a>、<a class="t" data-t="122" href="gear.html#mr5">雷霆</a>）をもとにしています。マスターは2026-12-20時点で手持ちの段階です。</p>
 <div class="scroll"><table class="stack"><thead><tr><th>種類</th><th>おすすめ</th><th>効果</th><th>理由・注意</th></tr></thead><tbody>
 <tr><td data-l="種類">報酬（技）</td><td data-l="おすすめ"><b>指令射撃・自動機展開</b></td><td data-l="効果">指令射撃はディレイが軽く連射できる。威力などの数値は未確認</td><td data-l="理由・注意">Discordでおすすめの声。自動機に使う「稼働」は自分の手番ごとに+1（最大6）</td></tr>
-<tr><td data-l="種類">報酬（強化）</td><td data-l="おすすめ"><b>速度 → 再生 → 最大HP → 会心</b></td><td data-l="効果">速度カードは+10〜20%、最大HPは+10〜30%、会心は+5〜10%</td><td data-l="理由・注意">ソロにはHP1で1回耐える補正があるので、食いしばりは後回し</td></tr>
-<tr><td data-l="種類">クォーツ</td><td data-l="おすすめ"><b>再生・韋駄天・賭博師</b></td><td data-l="効果">Lv3で、再生はHP10%回復、韋駄天は速度+36%、賭博師は会心+30%・会心ダメ+100%</td><td data-l="理由・注意">再生は合計12%が上限なので、クォーツがLv3なら報酬の再生は2%分しか効かない。韋駄天は防御・魔防-15%、賭博師は火力-15%。すぐ倒れるなら賭博師を頑丈に</td></tr>
-<tr><td data-l="種類">マスター</td><td data-l="おすすめ"><b>雷霆（段階3）</b></td><td data-l="効果">速度+22%・会心+14%・追加攻撃</td><td data-l="理由・注意">速度だけなら彗星（段階4、+26%）が上。守りなら聖泉（段階4）で、これだけで再生の上限に届く</td></tr>
-<tr><td data-l="種類">装備</td><td data-l="おすすめ"><b>真実の欠片・道化の懐中時計</b></td><td data-l="効果">最速行動と、速度+14%・ボス+8%／速度+12%・会心+5%</td><td data-l="理由・注意">ミラーリング／デッドロックの討伐報酬。なければ守りの指輪（被ダメ-12%）</td></tr>
-<tr><td data-l="種類">UR</td><td data-l="おすすめ"><b>臨界炉心</b></td><td data-l="効果">技の威力+60%・ディレイ-20%（Lv5の値）</td><td data-l="理由・注意">手番開始時にHP8%を失うので再生とセットで</td></tr>
+<tr><td data-l="種類">報酬（強化）</td><td data-l="おすすめ"><b>速度 → <a class="t" data-t="123" href="reward.html#t243">再生</a> → 最大HP → 会心</b></td><td data-l="効果">速度カードは+10〜20%、最大HPは+10〜30%、会心は+5〜10%</td><td data-l="理由・注意">ソロにはHP1で1回耐える補正があるので、<a class="t" data-t="70" href="jobs.html#t414">食いしばり</a>は後回し</td></tr>
+<tr><td data-l="種類">クォーツ</td><td data-l="おすすめ"><b><a class="t" data-f="クォーツ" data-t="123" href="gear.html#qr11">再生</a>・<a class="t" data-t="76" href="gear.html#qr35">韋駄天</a>・<a class="t" data-t="121" href="gear.html#qr36">賭博師</a></b></td><td data-l="効果">Lv3で、再生はHP10%回復、<a class="t" data-t="76" href="gear.html#qr35">韋駄天</a>は速度+36%、<a class="t" data-t="121" href="gear.html#qr36">賭博師</a>は会心+30%・会心ダメ+100%</td><td data-l="理由・注意">再生は合計12%が上限なので、クォーツがLv3なら報酬の再生は2%分しか効かない。<a class="t" data-t="76" href="gear.html#qr35">韋駄天</a>は防御・魔防-15%、<a class="t" data-t="121" href="gear.html#qr36">賭博師</a>は火力-15%。すぐ倒れるなら<a class="t" data-t="121" href="gear.html#qr36">賭博師</a>を頑丈に</td></tr>
+<tr><td data-l="種類">マスター</td><td data-l="おすすめ"><b><a class="t" data-t="122" href="gear.html#mr5">雷霆</a>（段階3）</b></td><td data-l="効果">速度+22%・会心+14%・追加攻撃</td><td data-l="理由・注意">速度だけなら彗星（段階4、+26%）が上。守りなら<a class="t" data-t="108" href="gear.html#mr15">聖泉</a>（段階4）で、これだけで再生の上限に届く</td></tr>
+<tr><td data-l="種類">装備</td><td data-l="おすすめ"><b><a class="t" data-t="16" href="gear.html#t38">真実の欠片</a>・<a class="t" data-t="56" href="gear.html#t23">道化の懐中時計</a></b></td><td data-l="効果">最速行動と、速度+14%・ボス+8%／速度+12%・会心+5%</td><td data-l="理由・注意"><a class="t" data-t="47" href="boss.html#t450">ミラーリング</a>／<a class="t" data-t="69" href="boss.html#t420">デッドロック</a>の討伐報酬。なければ<a class="t" data-t="107" href="gear.html#t0">守りの指輪</a>（被ダメ-12%）</td></tr>
+<tr><td data-l="種類">UR</td><td data-l="おすすめ"><b><a class="t" data-t="37" href="gear.html#t116">臨界炉心</a></b></td><td data-l="効果">技の威力+60%・ディレイ-20%（Lv5の値）</td><td data-l="理由・注意">手番開始時にHP8%を失うので再生とセットで</td></tr>
 </tbody></table></div>
 <span class="anchor" id="impress"></span><h3 style="margin-top:26px">使ってみた感想</h3>
 <ul class="tips">
@@ -168,37 +188,37 @@ h4{font-size:16px;margin:18px 0 6px;font-weight:bold}
 <p><b>ひとことで</b>：確定会心で大きな火力が出て楽しく、また使いたい職業。守りは薄いので、ハザードは苦手です。</p>
 <h4>よかったところ</h4>
 <ul class="tips">
-<li><b>確定会心の一撃が強い</b>：周期が4以上たまると近日点射<span class="tag">推定</span>が必ず会心になるので、会心ダメージを積むほど火力が伸びます。</li>
+<li><b>確定会心の一撃が強い</b>：周期が4以上たまると<a class="t" data-t="124" href="reward.html#t203">近日点射</a><span class="tag">推定</span>が必ず会心になるので、会心ダメージを積むほど火力が伸びます。</li>
 <li><b>攻撃技の種類が多い</b>：直線範囲の攻撃も、複数回の攻撃もあります。普段使いの攻撃はディレイが少なく、これも強いです。</li>
 <li><b>星界とレンジの相性がいい</b>：射程が広いので、無理なく星の上で技を使えます。</li>
 </ul>
 <h4>難しかったところ</h4>
 <ul class="tips">
-<li><b>大技（回帰彗星<span class="tag">推定</span>）が使いにくい</b>：詠唱中にボスが2回続けて動くと、範囲攻撃を避けられません。火力も思ったほど出ず、確定会心の技の方が強く感じました。</li>
+<li><b>大技（<a class="t" data-t="125" href="reward.html#t199">回帰彗星</a><span class="tag">推定</span>）が使いにくい</b>：詠唱中にボスが2回続けて動くと、範囲攻撃を避けられません。火力も思ったほど出ず、確定会心の技の方が強く感じました。</li>
 <li><b>周期を使い切ったあとがつらい</b>：ため直しが大変で、会心率も落ちます（周期1つにつき会心+5%なので、5つで25%）。</li>
 <li><b>耐久力が不安</b>：防御面のスキルがなく、回復は吸収頼みです。特にハザードが苦手で、倒し切るステージやツインカラミティのクリアは難しいです。</li>
 </ul>
 <h4>使っていた構成</h4>
 <div class="scroll"><table class="stack"><thead><tr><th>枠</th><th>使っていたもの</th><th>理由・メモ</th></tr></thead><tbody>
-<tr><td data-l="枠">クォーツ</td><td data-l="使っていたもの"><b>吸収・賭博師・闘魂</b><span class="tag">闘魂は推定</span></td><td data-l="理由・メモ">吸収で回復、賭博師で会心と会心ダメージ、闘魂で通常攻撃と開始時のCP</td></tr>
-<tr><td data-l="枠">マスター（序盤）</td><td data-l="使っていたもの"><b>星編み</b></td><td data-l="理由・メモ">会心と、通常攻撃命中時のCPが伸びる</td></tr>
-<tr><td data-l="枠">マスター（終盤）</td><td data-l="使っていたもの"><b>天秤</b>など</td><td data-l="理由・メモ">会心ダメージが上限に届いたら、火力などが伸びるものに替える。上限は150%（記憶による値、<span class="tag">未検証</span>）</td></tr>
-<tr><td data-l="枠">UR枠</td><td data-l="使っていたもの"><b>虚無の門</b>（ロストアーツ）</td><td data-l="理由・メモ">火力が上がるURを持っていないため</td></tr>
+<tr><td data-l="枠">クォーツ</td><td data-l="使っていたもの"><b><a class="t" data-f="クォーツ" data-t="126" href="gear.html#qr12">吸収</a>・<a class="t" data-t="121" href="gear.html#qr36">賭博師</a>・<a class="t" data-t="110" href="gear.html#qr28">闘魂</a></b><span class="tag"><a class="t" data-t="110" href="gear.html#qr28">闘魂</a>は推定</span></td><td data-l="理由・メモ">吸収で回復、<a class="t" data-t="121" href="gear.html#qr36">賭博師</a>で会心と会心ダメージ、<a class="t" data-t="110" href="gear.html#qr28">闘魂</a>で通常攻撃と開始時のCP</td></tr>
+<tr><td data-l="枠">マスター（序盤）</td><td data-l="使っていたもの"><b><a class="t" data-t="98" href="gear.html#mr26">星編み</a></b></td><td data-l="理由・メモ">会心と、通常攻撃命中時のCPが伸びる</td></tr>
+<tr><td data-l="枠">マスター（終盤）</td><td data-l="使っていたもの"><b><a class="t" data-t="127" href="gear.html#mr22">天秤</a></b>など</td><td data-l="理由・メモ">会心ダメージが上限に届いたら、火力などが伸びるものに替える。上限は150%（記憶による値、<span class="tag">未検証</span>）</td></tr>
+<tr><td data-l="枠">UR枠</td><td data-l="使っていたもの"><b><a class="t" data-t="44" href="gear.html#t128">虚無の門</a></b>（ロストアーツ）</td><td data-l="理由・メモ">火力が上がるURを持っていないため</td></tr>
 <tr><td data-l="枠">装備</td><td data-l="使っていたもの">「余白の夜」の限定装備</td><td data-l="理由・メモ">名前は<a href="#runcards">記録カード</a>にある「夜待ちの灯」<span class="tag">推定</span>。効果は未確認</td></tr>
 </tbody></table></div>
 <h4>次に試したいこと</h4>
 <p class="note">どれもまだ試していません（<span class="tag">未検証</span>）。</p>
 <ul class="tips">
-<li><b>ロストアーツは天叢雲</b>：範囲攻撃の技が取れれば、全体攻撃の虚無の門は出番がありません。天叢雲は単体への必ず会心の一撃なので、積んだ会心ダメージを活かせます。</li>
-<li><b>最大HPや速度を優先するなら、吸収を再生に</b>：再生は与ダメージに関係なく最大HPの割合で回復し、手番が多いほど回数も増えます。Discordにも、ハザードでは再生12%の方が安定するという決闘者の声があります（11/25）。再生は合計12%が上限です。</li>
-<li><b>回帰彗星を取らず、近日点射を中心に</b>（Claudeの案）：周期は周期観測や軌道予測でためます。</li>
+<li><b>ロストアーツは<a class="t" data-t="36" href="gear.html#t124">天叢雲</a></b>：範囲攻撃の技が取れれば、全体攻撃の<a class="t" data-t="44" href="gear.html#t128">虚無の門</a>は出番がありません。<a class="t" data-t="36" href="gear.html#t124">天叢雲</a>は単体への必ず会心の一撃なので、積んだ会心ダメージを活かせます。</li>
+<li><b>最大HPや速度を優先するなら、吸収を再生に</b>：再生は与ダメージに関係なく最大HPの割合で回復し、手番が多いほど回数も増えます。Discordにも、ハザードでは再生12%の方が安定するという<a class="t" data-t="89" href="jobref.html#ref263">決闘者</a>の声があります（11/25）。再生は合計12%が上限です。</li>
+<li><b><a class="t" data-t="125" href="reward.html#t199">回帰彗星</a>を取らず、<a class="t" data-t="124" href="reward.html#t203">近日点射</a>を中心に</b>（Claudeの案）：周期は<a class="t" data-t="128" href="reward.html#t204">周期観測</a>や<a class="t" data-t="129" href="reward.html#t202">軌道予測</a>でためます。</li>
 </ul>
 <span class="anchor" id="impjinrai"></span><h3 style="margin-top:26px">使ってみた感想：迅雷（魔導・アサシン）</h3>
-<p class="note">2026-12-24時点。このページの持ち主が、銃剣士（機工・アタック）とのペアで遊んだ感想です。ソロでも使用感はあまり変わらなそう、とのことです。</p>
+<p class="note">2026-12-24時点。このページの持ち主が、<a class="t" data-t="130" href="jobref.html#ref301">銃剣士</a>（機工・アタック）とのペアで遊んだ感想です。ソロでも使用感はあまり変わらなそう、とのことです。</p>
 <p><b>ひとことで</b>：電光石火の連発で火力がかなり高く、楽しい職業。また使いたい。次はソロでも試したい。</p>
 <h4>動かし方のコツ</h4>
 <ul class="tips">
-<li><b>早めに奥義を撃つ</b>：迅雷の奥義で「勢い」を最大までためられます。毎回走ってためるより動きやすくなります。</li>
+<li><b>早めに奥義を撃つ</b>：<a class="t" data-t="131" href="jobref.html#ref278">迅雷</a>の奥義で「勢い」を最大までためられます。毎回走ってためるより動きやすくなります。</li>
 <li><b>あとは電光石火を連発</b>：勢いが一定以上（Lv1で5以上。記憶による値）あると必ず会心になる技です。必要な数はレベルが上がると減りますが、奥義で最大までたまるので、あまり気にしなくて大丈夫です。ディレイがかなり少なく火力も高いので、取ってからはずっとこれを使うほどです。</li>
 <li><b>奥義は一度でいい</b>：電光石火を使っても勢いは減りません。一度最大までためれば、会心確定の電光石火をずっと撃てて、速度アップ（最大+30%）も効いたままです。</li>
 <li><b>電光石火の強化は、レジェンドならLv2で十分</b>：Lv2からLv3では火力が上がらず、必要な勢いの数が減るだけでした（記憶による値、<span class="tag">未検証</span>）。奥義で勢いは最大になるので、残りの報酬はほかの強化に回せます。</li>
@@ -206,92 +226,92 @@ h4{font-size:16px;margin:18px 0 6px;font-weight:bold}
 </ul>
 <h4>耐久とハザード</h4>
 <ul class="tips">
-<li><b>耐久は意外と高い</b>：速度が上がると手番が増え、再生がよく回ります。彗星弓より倒れにくく感じました。</li>
+<li><b>耐久は意外と高い</b>：速度が上がると手番が増え、再生がよく回ります。<a class="t" data-t="132" href="jobref.html#ref373">彗星弓</a>より倒れにくく感じました。</li>
 <li><b>ハザードはあまり得意ではない</b>：41〜42ラウンドあたりで<a href="boss.html#twin">ツインカラミティ</a>が来て、撃退に必要な16ターンを耐えきれずに敗北しました。</li>
 </ul>
 <h4>使っていた構成</h4>
 <div class="scroll"><table class="stack"><thead><tr><th>枠</th><th>使っていたもの</th><th>理由・メモ</th></tr></thead><tbody>
-<tr><td data-l="枠">クォーツ</td><td data-l="使っていたもの"><b>韋駄天・賭博師・再生</b></td><td data-l="理由・メモ">速度で手番と再生の回数を増やし、賭博師で会心ダメージを伸ばす。再生は「たぶん」とのこと</td></tr>
-<tr><td data-l="枠">マスター（最初）</td><td data-l="使っていたもの"><b>雷霆</b></td><td data-l="理由・メモ">速度と会心率が伸びる。CPが足りず回りが悪かった</td></tr>
-<tr><td data-l="枠">マスター（変更後）</td><td data-l="使っていたもの"><b>明日</b></td><td data-l="理由・メモ">速度と開始CPが伸びる。奥義を早く撃てるようになった</td></tr>
-<tr><td data-l="枠">UR枠</td><td data-l="使っていたもの"><b>虚無の門</b>（ロストアーツ）</td><td data-l="理由・メモ"></td></tr>
+<tr><td data-l="枠">クォーツ</td><td data-l="使っていたもの"><b><a class="t" data-t="76" href="gear.html#qr35">韋駄天</a>・<a class="t" data-t="121" href="gear.html#qr36">賭博師</a>・<a class="t" data-f="クォーツ" data-t="123" href="gear.html#qr11">再生</a></b></td><td data-l="理由・メモ">速度で手番と再生の回数を増やし、<a class="t" data-t="121" href="gear.html#qr36">賭博師</a>で会心ダメージを伸ばす。再生は「たぶん」とのこと</td></tr>
+<tr><td data-l="枠">マスター（最初）</td><td data-l="使っていたもの"><b><a class="t" data-t="122" href="gear.html#mr5">雷霆</a></b></td><td data-l="理由・メモ">速度と会心率が伸びる。CPが足りず回りが悪かった</td></tr>
+<tr><td data-l="枠">マスター（変更後）</td><td data-l="使っていたもの"><b><a class="t" data-t="133" href="gear.html#mr29">明日</a></b></td><td data-l="理由・メモ">速度と開始CPが伸びる。奥義を早く撃てるようになった</td></tr>
+<tr><td data-l="枠">UR枠</td><td data-l="使っていたもの"><b><a class="t" data-t="44" href="gear.html#t128">虚無の門</a></b>（ロストアーツ）</td><td data-l="理由・メモ"></td></tr>
 <tr><td data-l="枠">装備</td><td data-l="使っていたもの">「余白の夜」の限定装備</td><td data-l="理由・メモ">名前は<a href="#runcards">記録カード</a>にある「夜待ちの灯」<span class="tag">推定</span>。効果は未確認</td></tr>
 </tbody></table></div>
-<p class="note">Claudeの案（<span class="tag">未検証</span>）：闘士の鉢巻（開始CP+25）など、開始CPが増えるものを足すと、奥義をさらに早く撃てそうです。</p>
+<p class="note">Claudeの案（<span class="tag">未検証</span>）：<a class="t" data-t="29" href="gear.html#t7">闘士の鉢巻</a>（開始CP+25）など、開始CPが増えるものを足すと、奥義をさらに早く撃てそうです。</p>
 <span class="anchor" id="imprinbu"></span><h3 style="margin-top:26px">使ってみた感想：輪舞（天界・アサシン）</h3>
 <p class="note">2026-12-26時点。このページの持ち主がソロで50ラウンドを突破したときの感想です。構成は「<a href="#runcards">ランの記録</a>」にあります。</p>
-<p><b>ひとことで</b>：危なげなくクリアできた職業。ただし序盤は、迅雷より少し使いづらく感じました。</p>
+<p><b>ひとことで</b>：危なげなくクリアできた職業。ただし序盤は、<a class="t" data-t="131" href="jobref.html#ref278">迅雷</a>より少し使いづらく感じました。</p>
 <h4>迅雷とくらべて</h4>
 <ul class="tips">
-<li><b>よいところ</b>：旋律が、迅雷の勢いよりかなりたまりやすいです。範囲攻撃が多いのも、迅雷にない強みです。</li>
-<li><b>気をつけるところ</b>：確定会心の技がないので、会心率を自前で積む必要がありそうです。突破したときの会心の強化は合計+38%で、ほかに賭博師Lv3（会心+30%）と雷霆を使っていました。</li>
+<li><b>よいところ</b>：旋律が、<a class="t" data-t="131" href="jobref.html#ref278">迅雷</a>の勢いよりかなりたまりやすいです。範囲攻撃が多いのも、<a class="t" data-t="131" href="jobref.html#ref278">迅雷</a>にない強みです。</li>
+<li><b>気をつけるところ</b>：確定会心の技がないので、会心率を自前で積む必要がありそうです。突破したときの会心の強化は合計+38%で、ほかに<a class="t" data-t="121" href="gear.html#qr36">賭博師</a>Lv3（会心+30%）と<a class="t" data-t="122" href="gear.html#mr5">雷霆</a>を使っていました。</li>
 <li><b>ハザード</b>：<a href="boss.html#twin">ツインカラミティ</a>は超えられなさそう、という手ごたえでした。</li>
 </ul>
 <span class="anchor" id="impnagakizu"></span><h3 style="margin-top:26px">使ってみた感想：永傷の姫（深淵・アサシン）</h3>
-<p class="note">2026-12-26時点。このページの持ち主が、箱の巫女（東方・レンジ）とのペアで50ラウンドを突破したときの感想です。構成は「<a href="#runcards">ランの記録</a>」にあります。</p>
+<p class="note">2026-12-26時点。このページの持ち主が、<a class="t" data-t="75" href="jobref.html#ref291">箱の巫女</a>（東方・レンジ）とのペアで50ラウンドを突破したときの感想です。構成は「<a href="#runcards">ランの記録</a>」にあります。</p>
 <p><b>ひとことで</b>：かなり強いクラス。危なげなくクリアできました。</p>
 <ul class="tips">
 <li><b>よいところ</b>：全体に当たる奥義も、回復技もあります。</li>
 <li><b>ハザード</b>：こちらも<a href="boss.html#twin">ツインカラミティ</a>は超えられなさそう、という手ごたえでした。</li>
 </ul>
 <span class="anchor" id="runcards"></span><h3 style="margin-top:26px">ランの記録：50ラウンドを突破した構成</h3>
-<p class="note">このページの持ち主のゲーム内「記録カード」（2026-12-25 23:37 と 12-26 01:47 に撮影）を書き写したものです。職業は輪舞（天界・アサシン）と永傷の姫（深淵・アサシン）。◆はレア度（◆◆レア、◆◆◆エピック、◆◆◆◆レジェンド）。マスターの段階はカードに出ないので分かりません。使い心地は「使ってみた感想」の<a href="#imprinbu">輪舞</a>と<a href="#impnagakizu">永傷の姫</a>にあります。</p>
-<div class="scroll"><table class="stack"><thead><tr><th>項目</th><th>輪舞</th><th>永傷の姫</th></tr></thead><tbody>
+<p class="note">このページの持ち主のゲーム内「記録カード」（2026-12-25 23:37 と 12-26 01:47 に撮影）を書き写したものです。職業は<a class="t" data-t="134" href="jobref.html#ref344">輪舞</a>（天界・アサシン）と<a class="t" data-t="94" href="jobref.html#ref358">永傷の姫</a>（深淵・アサシン）。◆はレア度（◆◆レア、◆◆◆エピック、◆◆◆◆レジェンド）。マスターの段階はカードに出ないので分かりません。使い心地は「使ってみた感想」の<a href="#imprinbu">輪舞</a>と<a href="#impnagakizu">永傷の姫</a>にあります。</p>
+<div class="scroll"><table class="stack"><thead><tr><th>項目</th><th><a class="t" data-t="134" href="jobref.html#ref344">輪舞</a></th><th><a class="t" data-t="94" href="jobref.html#ref358">永傷の姫</a></th></tr></thead><tbody>
 <tr><td data-l="項目">到達</td><td data-l="輪舞"><div>ラウンド51（50R突破）</div></td><td data-l="永傷の姫"><div>ラウンド51（50R突破）</div></td></tr>
-<tr><td data-l="項目">人数</td><td data-l="輪舞"><div>ソロ</div></td><td data-l="永傷の姫"><div>ペア（相方は箱の巫女）</div></td></tr>
-<tr><td data-l="項目">技</td><td data-l="輪舞"><div><b>舞い斬り</b> Lv3 ◆◆◆◆<br/><b>花冠の円舞</b> Lv3 ◆◆◆◆<br/><b>輪舞の回り込み</b> Lv3 ◆◆◆◆</div></td><td data-l="永傷の姫"><div><b>肉切り包丁</b> Lv3 ◆◆◆◆<br/><b>ぬいぐるみの抱擁</b> Lv2 ◆◆◆◆<br/><b>テディベア狂騒曲</b> Lv2 ◆◆◆</div></td></tr>
-<tr><td data-l="項目">パッシブ</td><td data-l="輪舞"><div><b>旋律の備え</b> Lv3 ◆◆◆<br/><b>破砕</b> Lv3 ◆◆◆◆<br/><b>闘気</b> Lv3 ◆◆◆◆<br/><b>鉄壁</b> Lv2 ◆◆<br/><b>長い旋律</b> Lv2 ◆◆◆◆<br/><b>再生</b> Lv2 ◆◆◆◆</div></td><td data-l="永傷の姫"><div><b>闘気</b> Lv3 ◆◆◆◆<br/><b>破砕</b> Lv2 ◆◆<br/><b>気迫</b> Lv3 ◆◆◆◆<br/><b>再生</b> Lv2 ◆◆◆◆<br/><b>鉄壁</b> Lv1 ◆◆<br/><b>鍛錬</b> Lv1 ◆◆◆◆</div></td></tr>
+<tr><td data-l="項目">人数</td><td data-l="輪舞"><div>ソロ</div></td><td data-l="永傷の姫"><div>ペア（相方は<a class="t" data-t="75" href="jobref.html#ref291">箱の巫女</a>）</div></td></tr>
+<tr><td data-l="項目">技</td><td data-l="輪舞"><div><b><a class="t" data-t="135" href="jobs.html#t412">舞い斬り</a></b> Lv3 ◆◆◆◆<br/><b><a class="t" data-t="136" href="jobs.html#t412">花冠の円舞</a></b> Lv3 ◆◆◆◆<br/><b>輪舞の回り込み</b> Lv3 ◆◆◆◆</div></td><td data-l="永傷の姫"><div><b>肉切り包丁</b> Lv3 ◆◆◆◆<br/><b>ぬいぐるみの抱擁</b> Lv2 ◆◆◆◆<br/><b>テディベア狂騒曲</b> Lv2 ◆◆◆</div></td></tr>
+<tr><td data-l="項目">パッシブ</td><td data-l="輪舞"><div><b><a class="t" data-t="137" href="jobs.html#t412">旋律の備え</a></b> Lv3 ◆◆◆<br/><b><a class="t" data-f="報酬（パッシブ）" data-t="138" href="reward.html#t236">破砕</a></b> Lv3 ◆◆◆◆<br/><b><a class="t" data-f="報酬（パッシブ）" data-t="139" href="reward.html#t240">闘気</a></b> Lv3 ◆◆◆◆<br/><b><a class="t" data-f="報酬（パッシブ）" data-t="105" href="reward.html#t248">鉄壁</a></b> Lv2 ◆◆<br/><b><a class="t" data-t="140" href="jobs.html#t412">長い旋律</a></b> Lv2 ◆◆◆◆<br/><b><a class="t" data-f="報酬（パッシブ）" data-t="123" href="reward.html#t243">再生</a></b> Lv2 ◆◆◆◆</div></td><td data-l="永傷の姫"><div><b><a class="t" data-f="報酬（パッシブ）" data-t="139" href="reward.html#t240">闘気</a></b> Lv3 ◆◆◆◆<br/><b><a class="t" data-f="報酬（パッシブ）" data-t="138" href="reward.html#t236">破砕</a></b> Lv2 ◆◆<br/><b><a class="t" data-f="報酬（パッシブ）" data-t="119" href="reward.html#t239">気迫</a></b> Lv3 ◆◆◆◆<br/><b><a class="t" data-f="報酬（パッシブ）" data-t="123" href="reward.html#t243">再生</a></b> Lv2 ◆◆◆◆<br/><b><a class="t" data-f="報酬（パッシブ）" data-t="105" href="reward.html#t248">鉄壁</a></b> Lv1 ◆◆<br/><b><a class="t" data-f="報酬（パッシブ）" data-t="100" href="reward.html#t238">鍛錬</a></b> Lv1 ◆◆◆◆</div></td></tr>
 <tr><td data-l="項目">強化の合計</td><td data-l="輪舞"><div>最大HP+41%<br/>火力+119%<br/>防御・魔防+96%<br/>速度+96%<br/>会心+38%<br/>命中・回避+35%<br/>観の目+11%</div></td><td data-l="永傷の姫"><div>最大HP+114%<br/>火力+130%<br/>防御・魔防+88%<br/>速度+79%<br/>会心+54%<br/>命中・回避+8%<br/>観の目+4%</div></td></tr>
-<tr><td data-l="項目">クォーツ</td><td data-l="輪舞"><div><b>粉砕・韋駄天・賭博師</b>（すべてLv3）</div></td><td data-l="永傷の姫"><div><b>粉砕・韋駄天・賭博師</b>（すべてLv3）</div></td></tr>
-<tr><td data-l="項目">マスター</td><td data-l="輪舞"><div><b>雷霆</b></div></td><td data-l="永傷の姫"><div><b>覇王</b></div></td></tr>
-<tr><td data-l="項目">ロストアーツ</td><td data-l="輪舞"><div><b>虚無の門</b> Lv5</div></td><td data-l="永傷の姫"><div><b>全機関解放</b> Lv1</div></td></tr>
+<tr><td data-l="項目">クォーツ</td><td data-l="輪舞"><div><b><a class="t" data-t="111" href="gear.html#qr29">粉砕</a>・<a class="t" data-t="76" href="gear.html#qr35">韋駄天</a>・<a class="t" data-t="121" href="gear.html#qr36">賭博師</a></b>（すべてLv3）</div></td><td data-l="永傷の姫"><div><b><a class="t" data-t="111" href="gear.html#qr29">粉砕</a>・<a class="t" data-t="76" href="gear.html#qr35">韋駄天</a>・<a class="t" data-t="121" href="gear.html#qr36">賭博師</a></b>（すべてLv3）</div></td></tr>
+<tr><td data-l="項目">マスター</td><td data-l="輪舞"><div><b><a class="t" data-t="122" href="gear.html#mr5">雷霆</a></b></div></td><td data-l="永傷の姫"><div><b><a class="t" data-t="141" href="gear.html#mr2">覇王</a></b></div></td></tr>
+<tr><td data-l="項目">ロストアーツ</td><td data-l="輪舞"><div><b><a class="t" data-t="44" href="gear.html#t128">虚無の門</a></b> Lv5</div></td><td data-l="永傷の姫"><div><b><a class="t" data-t="38" href="gear.html#t125">全機関解放</a></b> Lv1</div></td></tr>
 <tr><td data-l="項目">装備</td><td data-l="輪舞"><div>夜待ちの灯 Lv1</div></td><td data-l="永傷の姫"><div>夜待ちの灯 Lv1</div></td></tr>
 </tbody></table></div>
 <h4>2つの記録から分かること</h4>
 <ul class="tips">
-<li><b>土台は同じ</b>：クォーツの粉砕・韋駄天・賭博師と、パッシブの破砕・闘気・鉄壁・再生は、どちらの職業でも使っています。ブレイクと手数で押しながら、再生と鉄壁で耐える形です。</li>
-<li><b>職業で変えたところ</b>：輪舞は旋律の備え・長い旋律で旋律を増やし、永傷の姫は気迫でCP、鍛錬で火力を足しています。</li>
-<li><b>強化は火力が最多</b>：次は、輪舞が速度と防御・魔防、永傷の姫が最大HPです。永傷の姫は技で自分の最大HPを削る職業です。</li>
-<li><b>ブレイクは上限に届いていそう</b>（輪舞、Claudeの計算、<span class="tag">未検証</span>）：粉砕Lv3の+100%に、破砕Lv3レジェンドの約+74%を足すと、上乗せの上限+150%（11/24時点）を超えます。破砕の強化を早めに止めて、ほかに回せるかもしれません。</li>
+<li><b>土台は同じ</b>：クォーツの<a class="t" data-t="111" href="gear.html#qr29">粉砕</a>・<a class="t" data-t="76" href="gear.html#qr35">韋駄天</a>・<a class="t" data-t="121" href="gear.html#qr36">賭博師</a>と、パッシブの<a class="t" data-t="138" href="reward.html#t236">破砕</a>・<a class="t" data-t="139" href="reward.html#t240">闘気</a>・<a class="t" data-t="105" href="reward.html#t248">鉄壁</a>・再生は、どちらの職業でも使っています。ブレイクと手数で押しながら、再生と<a class="t" data-t="105" href="reward.html#t248">鉄壁</a>で耐える形です。</li>
+<li><b>職業で変えたところ</b>：<a class="t" data-t="134" href="jobref.html#ref344">輪舞</a>は<a class="t" data-t="137" href="jobs.html#t412">旋律の備え</a>・<a class="t" data-t="140" href="jobs.html#t412">長い旋律</a>で旋律を増やし、<a class="t" data-t="94" href="jobref.html#ref358">永傷の姫</a>は<a class="t" data-t="119" href="reward.html#t239">気迫</a>でCP、<a class="t" data-t="100" href="reward.html#t238">鍛錬</a>で火力を足しています。</li>
+<li><b>強化は火力が最多</b>：次は、<a class="t" data-t="134" href="jobref.html#ref344">輪舞</a>が速度と防御・魔防、<a class="t" data-t="94" href="jobref.html#ref358">永傷の姫</a>が最大HPです。<a class="t" data-t="94" href="jobref.html#ref358">永傷の姫</a>は技で自分の最大HPを削る職業です。</li>
+<li><b>ブレイクは上限に届いていそう</b>（<a class="t" data-t="134" href="jobref.html#ref344">輪舞</a>、Claudeの計算、<span class="tag">未検証</span>）：<a class="t" data-t="111" href="gear.html#qr29">粉砕</a>Lv3の+100%に、<a class="t" data-t="138" href="reward.html#t236">破砕</a>Lv3レジェンドの約+74%を足すと、上乗せの上限+150%（11/24時点）を超えます。<a class="t" data-t="138" href="reward.html#t236">破砕</a>の強化を早めに止めて、ほかに回せるかもしれません。</li>
 </ul>
 <p class="note">通算の記録：最高突破50R。勝利は984から1048、原典撃破は94から100、倒した敵は3423から3649に増えました（2枚のカードの差）。輪舞の回り込み、ぬいぐるみの抱擁、テディベア狂騒曲、夜待ちの灯の効果の数値はまだ分かりません。</p>
 <span class="anchor" id="teams"></span><h3 style="margin-top:26px">人数別のおすすめ編成と選ぶ技</h3>
 <p class="note">いつ時点か：2026-12-21にまとめました。公式Discord・Xのプレイヤーの感想（12/20まで）と有志のおすすめビルド（スプレッドシート 12/10）、職業指南所の記事をもとにしています。どれも 未検証 です。「技一覧から選んだ案」は有志のビルドがまだない職業で、有志シートの技一覧からClaudeが選んだものです（誰も試していません）。制作者のliwaさんは「どの職を使っても変わらないように調整している」と書いているので、強さの順位ではなく役割の組み方の参考にしてください。</p>
 <ul class="tips">
 <li><b>人数が少ないほど、回復役も殴れる職にします。</b>2人でピュアヒーラーを入れると火力が実質1人分になり、回復が追いつかなくなってジリ貧になります（プレイ報告 12/21）。</li>
-<li>回復は各自でも持ちます（再生のクォーツ、聖泉のマスターなど）。再生は合計12%が上限です。</li>
+<li>回復は各自でも持ちます（<a class="t" data-t="123" href="reward.html#t243">再生</a>のクォーツ、<a class="t" data-t="142" href="gear.html#mr15">聖泉のマスター</a>など）。再生は合計12%が上限です。</li>
 <li>2人以上では「戦術リンク」があり、片方がブレイクすると相方が追撃し、倒れそうなときはかばいます。ブレイクを取れる人がいると強いです。</li>
 <li>20〜30R以降のハザードは1回の与ダメージに上限があるので、速度と手数、ブレイクで押します。ツインカラミティは4人以上・蘇生と障壁ありが推奨です。</li>
 </ul>
 <h4>2人ペア：回復できるアタッカー2人</h4>
 <div class="scroll"><table class="stack"><thead><tr><th>職業（ロール）</th><th>役割</th><th>選ぶ技</th><th>パッシブ・クォーツ</th><th>出典</th></tr></thead><tbody>
-<tr><td data-l="職業（ロール）"><b>聖弓兵</b>（レンジ）</td><td data-l="役割">回復しながら攻撃。2人までが対象の技が多く、ペアでかなり強いと言われる</td><td data-l="選ぶ技">守りの矢・聖なる矢・天の弓（祈りの狙撃か光の円でも可）</td><td data-l="パッシブ・クォーツ">恵みの矢・祝福の守り・慈愛・食いしばり・聖射手／闘魂・狂戦士か韋駄天・鷹の目か追撃・方士</td><td data-l="出典">有志「ソロorペア用」</td></tr>
-<tr><td data-l="職業（ロール）"><b>決闘者</b>（アサシン）</td><td data-l="役割">一点集中の火力。挑発で敵を引きつける</td><td data-l="選ぶ技">決闘の申し込み・挑発の剣・刺突</td><td data-l="パッシブ・クォーツ">会心の極意・決闘の作法・決闘王・破砕・追撃・食いしばり／開幕か闘魂・賭博師・再生</td><td data-l="出典">有志ビルド</td></tr>
-<tr><td data-l="職業（ロール）">別案：<b>箱の巫女</b>（レンジ）</td><td data-l="役割">火力と全員への障壁</td><td data-l="選ぶ技">狐火・大結界・オーバードタイム</td><td data-l="パッシブ・クォーツ">会心の極意・集中・鍛錬・破砕・追撃・食いしばり／開幕か闘魂・賭博師・再生</td><td data-l="出典">有志「手数型」</td></tr>
-<tr><td data-l="職業（ロール）">別案：<b>血契師</b>（スペシャル）</td><td data-l="役割">回復と蘇生（自分のHPを払う）</td><td data-l="選ぶ技">鎮めの血・血膜・血潮の奉納</td><td data-l="パッシブ・クォーツ">再生・城塞など／闘魂</td><td data-l="出典">有志「安定デュオ」</td></tr>
+<tr><td data-l="職業（ロール）"><b><a class="t" data-t="7" href="jobref.html#ref258">聖弓兵</a></b>（レンジ）</td><td data-l="役割">回復しながら攻撃。2人までが対象の技が多く、ペアでかなり強いと言われる</td><td data-l="選ぶ技"><a class="t" data-t="143" href="jobs.html#t385">守りの矢</a>・聖なる矢・天の弓（祈りの狙撃か光の円でも可）</td><td data-l="パッシブ・クォーツ">恵みの矢・<a class="t" data-t="144" href="jobs.html#t385">祝福の守り</a>・慈愛・<a class="t" data-f="報酬（パッシブ）" data-t="70" href="jobs.html#t414">食いしばり</a>・聖射手／<a class="t" data-t="110" href="gear.html#qr28">闘魂</a>・<a class="t" data-t="145" href="gear.html#qr23">狂戦士</a>か<a class="t" data-t="76" href="gear.html#qr35">韋駄天</a>・<a class="t" data-t="146" href="gear.html#qr25">鷹の目</a>か<a class="t" data-f="クォーツ" data-t="147" href="gear.html#qr32">追撃</a>・<a class="t" data-t="148" href="jobref.html#ref300">方士</a></td><td data-l="出典">有志「ソロorペア用」</td></tr>
+<tr><td data-l="職業（ロール）"><b><a class="t" data-t="89" href="jobref.html#ref263">決闘者</a></b>（アサシン）</td><td data-l="役割">一点集中の火力。挑発で敵を引きつける</td><td data-l="選ぶ技">決闘の申し込み・挑発の剣・刺突</td><td data-l="パッシブ・クォーツ"><a class="t" data-f="報酬（パッシブ）" data-t="101" href="reward.html#t219">会心の極意</a>・決闘の作法・決闘王・<a class="t" data-f="報酬（パッシブ）" data-t="138" href="reward.html#t236">破砕</a>・<a class="t" data-f="報酬（パッシブ）" data-t="147" href="reward.html#t214">追撃</a>・<a class="t" data-f="報酬（パッシブ）" data-t="70" href="jobs.html#t414">食いしばり</a>／<a class="t" data-t="99" href="gear.html#qr27">開幕</a>か<a class="t" data-t="110" href="gear.html#qr28">闘魂</a>・<a class="t" data-t="121" href="gear.html#qr36">賭博師</a>・<a class="t" data-f="クォーツ" data-t="123" href="gear.html#qr11">再生</a></td><td data-l="出典">有志ビルド</td></tr>
+<tr><td data-l="職業（ロール）">別案：<b><a class="t" data-t="75" href="jobref.html#ref291">箱の巫女</a></b>（レンジ）</td><td data-l="役割">火力と全員への障壁</td><td data-l="選ぶ技">狐火・大結界・オーバードタイム</td><td data-l="パッシブ・クォーツ"><a class="t" data-f="報酬（パッシブ）" data-t="101" href="reward.html#t219">会心の極意</a>・<a class="t" data-f="報酬（パッシブ）" data-t="149" href="reward.html#t242">集中</a>・<a class="t" data-f="報酬（パッシブ）" data-t="100" href="reward.html#t238">鍛錬</a>・<a class="t" data-f="報酬（パッシブ）" data-t="138" href="reward.html#t236">破砕</a>・<a class="t" data-f="報酬（パッシブ）" data-t="147" href="reward.html#t214">追撃</a>・<a class="t" data-f="報酬（パッシブ）" data-t="70" href="jobs.html#t414">食いしばり</a>／<a class="t" data-t="99" href="gear.html#qr27">開幕</a>か<a class="t" data-t="110" href="gear.html#qr28">闘魂</a>・<a class="t" data-t="121" href="gear.html#qr36">賭博師</a>・<a class="t" data-f="クォーツ" data-t="123" href="gear.html#qr11">再生</a></td><td data-l="出典">有志「手数型」</td></tr>
+<tr><td data-l="職業（ロール）">別案：<b><a class="t" data-t="150" href="jobref.html#ref363">血契師</a></b>（スペシャル）</td><td data-l="役割">回復と蘇生（自分のHPを払う）</td><td data-l="選ぶ技"><a class="t" data-t="151" href="jobs.html#t408">鎮めの血</a>・<a class="t" data-t="152" href="jobs.html#t408">血膜</a>・<a class="t" data-t="153" href="jobs.html#t408">血潮の奉納</a></td><td data-l="パッシブ・クォーツ"><a class="t" data-f="報酬（パッシブ）" data-t="123" href="reward.html#t243">再生</a>・城塞など／<a class="t" data-t="110" href="gear.html#qr28">闘魂</a></td><td data-l="出典">有志「安定デュオ」</td></tr>
 </tbody></table></div>
 <h4>3人：ブレイク役＋火力役＋回復役</h4>
 <div class="scroll"><table class="stack"><thead><tr><th>職業（ロール）</th><th>役割</th><th>選ぶ技</th><th>パッシブ・クォーツ</th><th>出典</th></tr></thead><tbody>
-<tr><td data-l="職業（ロール）"><b>八景剣士</b>（アタッカー）</td><td data-l="役割">ブレイクと前衛</td><td data-l="選ぶ技">参ノ型・穿／肆ノ型・朧／伍ノ型・残月</td><td data-l="パッシブ・クォーツ">剣気・型の心得・流水・鍛錬・闘気・食いしばり／闘魂・狂戦士・再生</td><td data-l="出典">有志「伍景剣士」</td></tr>
-<tr><td data-l="職業（ロール）"><b>箱の巫女</b>（レンジ）</td><td data-l="役割">火力と全員への障壁</td><td data-l="選ぶ技">狐火・大結界・オーバードタイム</td><td data-l="パッシブ・クォーツ">会心の極意・集中・鍛錬・破砕・追撃・食いしばり／回復役がいるので開幕・狂戦士・賭博師・闘技</td><td data-l="出典">有志＋職業指南所</td></tr>
-<tr><td data-l="職業（ロール）"><b>血契師</b>（スペシャル）</td><td data-l="役割">回復・再生・蘇生</td><td data-l="選ぶ技">血潮の奉納・血脈の環（全体に再生）・血膜</td><td data-l="パッシブ・クォーツ">再生・城塞など／闘魂</td><td data-l="出典">技一覧から選んだ案</td></tr>
+<tr><td data-l="職業（ロール）"><b><a class="t" data-t="154" href="jobref.html#ref284">八景剣士</a></b>（アタッカー）</td><td data-l="役割">ブレイクと前衛</td><td data-l="選ぶ技">参ノ型・穿／肆ノ型・朧／伍ノ型・残月</td><td data-l="パッシブ・クォーツ">剣気・型の心得・流水・<a class="t" data-f="報酬（パッシブ）" data-t="100" href="reward.html#t238">鍛錬</a>・<a class="t" data-f="報酬（パッシブ）" data-t="139" href="reward.html#t240">闘気</a>・<a class="t" data-f="報酬（パッシブ）" data-t="70" href="jobs.html#t414">食いしばり</a>／<a class="t" data-t="110" href="gear.html#qr28">闘魂</a>・<a class="t" data-t="145" href="gear.html#qr23">狂戦士</a>・<a class="t" data-f="クォーツ" data-t="123" href="gear.html#qr11">再生</a></td><td data-l="出典">有志「伍景剣士」</td></tr>
+<tr><td data-l="職業（ロール）"><b><a class="t" data-t="75" href="jobref.html#ref291">箱の巫女</a></b>（レンジ）</td><td data-l="役割">火力と全員への障壁</td><td data-l="選ぶ技">狐火・大結界・オーバードタイム</td><td data-l="パッシブ・クォーツ"><a class="t" data-f="報酬（パッシブ）" data-t="101" href="reward.html#t219">会心の極意</a>・<a class="t" data-f="報酬（パッシブ）" data-t="149" href="reward.html#t242">集中</a>・<a class="t" data-f="報酬（パッシブ）" data-t="100" href="reward.html#t238">鍛錬</a>・<a class="t" data-f="報酬（パッシブ）" data-t="138" href="reward.html#t236">破砕</a>・<a class="t" data-f="報酬（パッシブ）" data-t="147" href="reward.html#t214">追撃</a>・<a class="t" data-f="報酬（パッシブ）" data-t="70" href="jobs.html#t414">食いしばり</a>／回復役がいるので開幕・<a class="t" data-t="145" href="gear.html#qr23">狂戦士</a>・<a class="t" data-t="121" href="gear.html#qr36">賭博師</a>・<a class="t" data-t="155" href="gear.html#mr30">闘技</a></td><td data-l="出典">有志＋職業指南所</td></tr>
+<tr><td data-l="職業（ロール）"><b><a class="t" data-t="150" href="jobref.html#ref363">血契師</a></b>（スペシャル）</td><td data-l="役割">回復・再生・蘇生</td><td data-l="選ぶ技"><a class="t" data-t="153" href="jobs.html#t408">血潮の奉納</a>・<a class="t" data-t="156" href="jobs.html#t408">血脈の環</a>（全体に再生）・<a class="t" data-t="152" href="jobs.html#t408">血膜</a></td><td data-l="パッシブ・クォーツ"><a class="t" data-f="報酬（パッシブ）" data-t="123" href="reward.html#t243">再生</a>・城塞など／<a class="t" data-t="110" href="gear.html#qr28">闘魂</a></td><td data-l="出典">技一覧から選んだ案</td></tr>
 </tbody></table></div>
 <h4>4人：ロールを全部そろえる</h4>
 <div class="scroll"><table class="stack"><thead><tr><th>職業（ロール）</th><th>役割</th><th>選ぶ技</th><th>パッシブ・クォーツ</th><th>出典</th></tr></thead><tbody>
-<tr><td data-l="職業（ロール）"><b>聖騎士</b>（アタッカー）</td><td data-l="役割">守り役。URの誓約の王冠（8m以内の味方への単体攻撃を引き受ける）があれば付ける</td><td data-l="選ぶ技">癒しの剣・聖域・聖なる一撃</td><td data-l="パッシブ・クォーツ">不屈の信仰・祝福の盾・守護聖印</td><td data-l="出典">技一覧から選んだ案</td></tr>
-<tr><td data-l="職業（ロール）"><b>箱の巫女</b>（レンジ）</td><td data-l="役割">火力と全員への障壁</td><td data-l="選ぶ技">狐火・大結界・オーバードタイム</td><td data-l="パッシブ・クォーツ">開幕・狂戦士・賭博師・闘技</td><td data-l="出典">有志＋職業指南所</td></tr>
-<tr><td data-l="職業（ロール）"><b>輪舞</b>（アサシン）</td><td data-l="役割">範囲火力とブレイク</td><td data-l="選ぶ技">加速の旋律・花冠の円舞・天上の輪舞</td><td data-l="パッシブ・クォーツ">終曲・拍子・響き合い</td><td data-l="出典">技一覧から選んだ案</td></tr>
-<tr><td data-l="職業（ロール）"><b>時計師</b>（スペシャル）</td><td data-l="役割">手番の加速・障壁・CP200で蘇生。4人でそろうとハザードを4〜5回の行動で倒せるという声も</td><td data-l="選ぶ技">ゼンマイ巻き・時の盾・大時計（または巻き戻し）</td><td data-l="パッシブ・クォーツ">加速時CP付与／闘魂か気迫・再生、マスターは方士か明日</td><td data-l="出典">職業指南所</td></tr>
+<tr><td data-l="職業（ロール）"><b><a class="t" data-t="157" href="jobref.html#ref254">聖騎士</a></b>（アタッカー）</td><td data-l="役割">守り役。URの<a class="t" data-t="31" href="gear.html#t113">誓約の王冠</a>（8m以内の味方への単体攻撃を引き受ける）があれば付ける</td><td data-l="選ぶ技"><a class="t" data-t="158" href="jobs.html#t384">癒しの剣</a>・<a class="t" data-f="報酬（技）" data-t="159" href="jobs.html#t384">聖域</a>・<a class="t" data-t="160" href="jobs.html#t384">聖なる一撃</a></td><td data-l="パッシブ・クォーツ"><a class="t" data-t="161" href="jobs.html#t384">不屈の信仰</a>・<a class="t" data-t="162" href="jobs.html#t384">祝福の盾</a>・<a class="t" data-t="163" href="jobs.html#t384">守護聖印</a></td><td data-l="出典">技一覧から選んだ案</td></tr>
+<tr><td data-l="職業（ロール）"><b><a class="t" data-t="75" href="jobref.html#ref291">箱の巫女</a></b>（レンジ）</td><td data-l="役割">火力と全員への障壁</td><td data-l="選ぶ技">狐火・大結界・オーバードタイム</td><td data-l="パッシブ・クォーツ"><a class="t" data-t="99" href="gear.html#qr27">開幕</a>・<a class="t" data-t="145" href="gear.html#qr23">狂戦士</a>・<a class="t" data-t="121" href="gear.html#qr36">賭博師</a>・<a class="t" data-t="155" href="gear.html#mr30">闘技</a></td><td data-l="出典">有志＋職業指南所</td></tr>
+<tr><td data-l="職業（ロール）"><b><a class="t" data-t="134" href="jobref.html#ref344">輪舞</a></b>（アサシン）</td><td data-l="役割">範囲火力とブレイク</td><td data-l="選ぶ技"><a class="t" data-t="164" href="jobs.html#t412">加速の旋律</a>・<a class="t" data-t="136" href="jobs.html#t412">花冠の円舞</a>・<a class="t" data-t="165" href="jobs.html#t412">天上の輪舞</a></td><td data-l="パッシブ・クォーツ"><a class="t" data-t="166" href="jobs.html#t412">終曲</a>・<a class="t" data-t="167" href="jobs.html#t412">拍子</a>・<a class="t" data-t="168" href="jobs.html#t412">響き合い</a></td><td data-l="出典">技一覧から選んだ案</td></tr>
+<tr><td data-l="職業（ロール）"><b><a class="t" data-t="169" href="jobref.html#ref283">時計師</a></b>（スペシャル）</td><td data-l="役割">手番の加速・障壁・CP200で蘇生。4人でそろうとハザードを4〜5回の行動で倒せるという声も</td><td data-l="選ぶ技"><a class="t" data-t="170" href="gear.html#t152">ゼンマイ巻き</a>・時の盾・大時計（または<a class="t" data-t="171" href="gear.html#t153">巻き戻し</a>）</td><td data-l="パッシブ・クォーツ">加速時CP付与／<a class="t" data-t="110" href="gear.html#qr28">闘魂</a>か<a class="t" data-f="クォーツ" data-t="119" href="gear.html#qr7">気迫</a>・<a class="t" data-f="クォーツ" data-t="123" href="gear.html#qr11">再生</a>、マスターは<a class="t" data-t="148" href="jobref.html#ref300">方士</a>か<a class="t" data-t="133" href="gear.html#mr29">明日</a></td><td data-l="出典">職業指南所</td></tr>
 </tbody></table></div>
 <ul class="tips">
-<li>入れ替え候補：火力役は刻影・居合士・飛刃士、回復役は清泉師・海月の精・赦免官・方士、CPを配るなら闘技指南役（この人がいると仲間はCP系クォーツを外して火力に回せます）。</li>
+<li>入れ替え候補：火力役は<a class="t" data-t="73" href="jobref.html#ref279">刻影</a>・<a class="t" data-t="172" href="jobref.html#ref293">居合士</a>・<a class="t" data-t="173" href="jobref.html#ref288">飛刃士</a>、回復役は<a class="t" data-t="95" href="jobref.html#ref332">清泉師</a>・<a class="t" data-t="96" href="jobref.html#ref331">海月の精</a>・<a class="t" data-t="174" href="jobref.html#ref349">赦免官</a>・方士、CPを配るなら<a class="t" data-t="93" href="jobref.html#ref267">闘技指南役</a>（この人がいると仲間はCP系クォーツを外して火力に回せます）。</li>
 </ul>
 </div></section><section class="band"><span class="anchor" id="xinfo"></span><div class="wrap">
 <h2>X（旧Twitter）の情報</h2>
 <p>Xに投稿された Frontier Archive の情報をまとめました。制作者の告知は<b>公式</b>、プレイヤーの投稿は<b>未検証</b>として扱います。ゲーム内の説明とちがうときは、ゲーム内の説明を優先してください。日付は日本時間です。</p>
 <span class="anchor" id="dcupdate"></span><h3 style="margin-top:16px">公式Discordの更新記録（12月）</h3>
 <p class="note">Xに出ていない12月の更新を、公式Discordの「世界の果て更新記録」から追加しました（新しい順）。11月以前の更新は下のXの一覧を見てください。</p>
-<ul class="tips"><li><b>12/15 ランに「深度」（浅層・深層）、はじめての人向けの見直し</b><span class="tag">公式</span><br/>浅層（何も選ばないとき）は原典の仕掛けがやさしく、文明の決まりは利点だけ。倒れてもクォーツが割れず、魔石が多めでハザードが出にくくなります。深層は本来の仕掛けと文明の欠点があり、倒れるとクォーツが割れます（失うのはナイトメアから）が、通貨・素材・熟練度が多めです。<b>噂・週刊依頼・無限回廊は深層だけ</b>。試練の台は開拓者協会へ移動。ナイトメア前（30Rまで）は原典の仕掛けのミスや全滅技が軽くなり、1戦闘1回HP1で耐えます。「先達の手引き」（慣れた人と組むと初心者の与ダメ増・被ダメ減、パーティの報酬も増える）、熟練度の低い職業は速く伸びる、敵の情報に「記録のヒント」が出る、など。<br/><small class="note">出典：公式Discord「世界の果て更新記録」</small></li><li><b>12/08 武器の銘の作り直し、景品交換所や表示の調整</b><span class="tag">公式</span><br/>銘は工房の数字がそのまま効くように。加工に失敗しても★だけ下がります。これより前から遊んでいる人に限定の火種「遡火」。新しい版が出ると古い版のインスタンスでは記録や報酬が止まるので、更新のたびに新しいインスタンスへ。<br/><small class="note">出典：公式Discord「世界の果て更新記録」</small></li><li><b>12/07 ジョーカーの不具合修正、くすねの見直し</b><span class="tag">公式</span><br/>くすねは同じ敵から何度でも（成功しにくくなっていく）、待ち時間なし、もらえる通貨が増えディレイが軽くなりました。<br/><small class="note">出典：公式Discord「世界の果て更新記録」</small></li><li><b>12/06 「移動」と「防御」が1つに</b><span class="tag">公式</span><br/>防御は動いた先で構えます。手番の最初から動かずに防御すると「構え」、動いた場合は軽減が半分。空いた枠にロール別のアクション（踏み込み・間合い取り・くすね・応急手当）。クォーツ台にプリセット・一括強化・ロック。障壁が一度に吸収できる量が増え、かわりに敵の攻撃が障壁を一部貫くように。<br/><small class="note">出典：公式Discord「世界の果て更新記録」</small></li><li><b>12/05 機工・精霊・天界・深淵・星界の原典20体を作り直し</b><span class="tag">公式</span><br/>原典ごとに専用の仕掛けがあり、仕掛けを落とすと（同じ人が続けて落とすとさらに）重いダメージ。原典を封技（物理の原典）か封魔（魔法の原典）にしている間は、階層や激昂による上乗せダメージがなくなります。ATボーナスの★の表示ずれも修正。戦闘中にランから抜けたり切断したまま戻らないと、倒れたのと同じくクォーツが割れます。<br/><small class="note">出典：公式Discord「世界の果て更新記録」</small></li></ul>
+<ul class="tips"><li><b>12/15 ランに「深度」（浅層・深層）、はじめての人向けの見直し</b><span class="tag">公式</span><br/>浅層（何も選ばないとき）は原典の仕掛けがやさしく、文明の決まりは利点だけ。倒れてもクォーツが割れず、魔石が多めでハザードが出にくくなります。深層は本来の仕掛けと文明の欠点があり、倒れるとクォーツが割れます（失うのはナイトメアから）が、通貨・素材・熟練度が多めです。<b>噂・週刊依頼・無限回廊は深層だけ</b>。試練の台は開拓者協会へ移動。ナイトメア前（30Rまで）は原典の仕掛けのミスや全滅技が軽くなり、1戦闘1回HP1で耐えます。「先達の手引き」（慣れた人と組むと初心者の与ダメ増・被ダメ減、パーティの報酬も増える）、熟練度の低い職業は速く伸びる、敵の情報に「記録のヒント」が出る、など。<br/><small class="note">出典：公式Discord「世界の果て更新記録」</small></li><li><b>12/08 武器の銘の作り直し、景品交換所や表示の調整</b><span class="tag">公式</span><br/>銘は工房の数字がそのまま効くように。加工に失敗しても★だけ下がります。これより前から遊んでいる人に限定の火種「遡火」。新しい版が出ると古い版のインスタンスでは記録や報酬が止まるので、更新のたびに新しいインスタンスへ。<br/><small class="note">出典：公式Discord「世界の果て更新記録」</small></li><li><b>12/07 <a class="t" data-t="175" href="jobref.html#ref383">ジョーカー</a>の不具合修正、くすねの見直し</b><span class="tag">公式</span><br/>くすねは同じ敵から何度でも（成功しにくくなっていく）、待ち時間なし、もらえる通貨が増えディレイが軽くなりました。<br/><small class="note">出典：公式Discord「世界の果て更新記録」</small></li><li><b>12/06 「移動」と「防御」が1つに</b><span class="tag">公式</span><br/>防御は動いた先で構えます。手番の最初から動かずに防御すると「構え」、動いた場合は軽減が半分。空いた枠にロール別のアクション（踏み込み・間合い取り・くすね・応急手当）。クォーツ台にプリセット・一括強化・ロック。障壁が一度に吸収できる量が増え、かわりに敵の攻撃が障壁を一部貫くように。<br/><small class="note">出典：公式Discord「世界の果て更新記録」</small></li><li><b>12/05 機工・精霊・天界・深淵・星界の原典20体を作り直し</b><span class="tag">公式</span><br/>原典ごとに専用の仕掛けがあり、仕掛けを落とすと（同じ人が続けて落とすとさらに）重いダメージ。原典を封技（物理の原典）か封魔（魔法の原典）にしている間は、階層や激昂による上乗せダメージがなくなります。ATボーナスの★の表示ずれも修正。戦闘中にランから抜けたり切断したまま戻らないと、倒れたのと同じくクォーツが割れます。<br/><small class="note">出典：公式Discord「世界の果て更新記録」</small></li></ul>
 <h3 style="margin-top:16px">公式アップデート（制作者 りわ さん）</h3>
 <p class="note">新しい順です。Wikiやこのページの情報が、どのアップデートより前のものかを見分ける目安にしてください。</p>
 <ul class="tips">
@@ -320,7 +340,7 @@ h4{font-size:16px;margin:18px 0 6px;font-weight:bold}
 </ul>
 <h3 style="margin-top:16px">職業の感想・そのほか</h3>
 <ul class="tips">
-<li><b>箱の巫女は初日に解放できる</b><span class="tag">未検証</span><br/><small class="note">出典：<a href="https://x.com/Tai0209VRC/status/2126160896544428311">@Tai0209VRC 11/27</a></small></li>
+<li><b><a class="t" data-t="75" href="jobref.html#ref291">箱の巫女</a>は初日に解放できる</b><span class="tag">未検証</span><br/><small class="note">出典：<a href="https://x.com/Tai0209VRC/status/2126160896544428311">@Tai0209VRC 11/27</a></small></li>
 <li><b>職業の使用感</b><span class="tag">未検証</span><br/>重力と銃を特化スキルにした感想、タイダル・ランサーの感想があります。<br/><small class="note">出典：<a href="https://x.com/KrakkaCafe/status/2127546534619226118">@KrakkaCafe 12/01</a>、<a href="https://x.com/KrakkaCafe/status/2123919481055707236">@KrakkaCafe 11/21</a></small></li>
 <li><b>職業はアップデートで増えている</b><span class="tag">未検証</span><br/>10/20ごろは「ロール128種類」、11/01には「160種＋今日のアプデで追加された3種」とされています（公式の11/06告知では「全135職業」）。数え方がちがう可能性があります。<a href="jobs.html#jobs">職業一覧</a>はWikiをもとにしているので、新しい職業が抜けていることがあります。<br/><small class="note">出典：<a href="https://x.com/rengokmaru/status/2112381796709240850">@rengokmaru 10/20</a>、<a href="https://x.com/DiscoNinjaJP/status/2116888907514343761">@DiscoNinjaJP 11/01</a></small></li>
 <li><b>「軌跡」シリーズの影響を受けた戦闘</b><span class="tag">未検証</span><br/>行動順に★の特典が付く<a href="basics.html#atb">ATボーナス</a>もよく似た仕組みです。ソロでも遊べるけどパーティ推奨、という声もあります。<br/><small class="note">出典：<a href="https://x.com/DiscoNinjaJP/status/2116888907514343761">@DiscoNinjaJP 11/01</a>、<a href="https://x.com/rengokmaru/status/2112381796709240850">@rengokmaru 10/20</a></small></li>
@@ -328,4 +348,4 @@ h4{font-size:16px;margin:18px 0 6px;font-weight:bold}
 <li><b>有志Wikiの更新</b><br/>11/27に開設が告知され、11/29にはクォーツのページが完成、URクォーツ・ロストアーツのページもでき、装備も一部書き足されたそうです。<br/><small class="note">出典：<a href="https://x.com/roburosu1022/status/2126243595447673332">@roburosu1022 11/27</a>、<a href="https://x.com/roburosu1022/status/2127009895673381368">11/29</a></small></li>
 </ul>
 <details><summary>調べた範囲（2026年12月13日確認）</summary><p class="note">#frarc と #FrontierArchive のここ1か月半ほどの投稿（約100件）から、攻略に関係するものだけを選びました。数値や手順を詳しく書いた攻略ポストはほとんどなく、詳しい情報は有志WikiとDiscordに集まっているようです。</p></details>
-</div></section><p class="pager"><a href="gear.html">← 装備・クォーツ</a><a class="nx" href="faq.html">TIPS・FAQ →</a></p><footer>情報は有志Wiki「Frontier Archive - Codex」とゲーム内の「遊び方」画面（2026年12月8日確認）をもとにまとめたものです。X（旧Twitter）の投稿は2026年12月13日に確認し、未検証のものはそう書いています。数値はアップデートで変わることがあります。</footer></body></html>
+</div></section><p class="pager"><a href="gear.html">← 装備・クォーツ</a><a class="nx" href="faq.html">TIPS・FAQ →</a></p><footer>情報は有志Wiki「Frontier Archive - Codex」とゲーム内の「遊び方」画面（2026年12月8日確認）をもとにまとめたものです。X（旧Twitter）の投稿は2026年12月13日に確認し、未検証のものはそう書いています。数値はアップデートで変わることがあります。</footer><script src="terms.js?v=050347bd"></script><script src="popup.js?v=32d4a6ed"></script></body></html>

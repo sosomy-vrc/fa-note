@@ -58,6 +58,7 @@
   /* 折りたたみの中へ飛ぶときは、先に開く */
   function reveal() {
     var id = decodeURIComponent(location.hash.slice(1)), t = id && document.getElementById(id), n = t, shut = false;
+    if (t && t.nextElementSibling && t.nextElementSibling.nodeName === 'DETAILS' && !t.firstChild) n = t.nextElementSibling;   /* 折りたたみの直前に置いた目印 */
     while (n) { if (n.nodeName === 'DETAILS' && !n.hasAttribute('open')) { n.setAttribute('open', ''); shut = true; } n = n.parentNode; }
     if (shut) t.scrollIntoView();
   }

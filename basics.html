@@ -221,8 +221,102 @@ a.b{color:#4b3aa6}
  .pcards td+td:before{color:#a9a6bf}
 }}
 @media print{body{padding-left:0}nav,.toc{display:none!important}}
-</style><meta content="noindex,nofollow,noarchive" name="robots"/><meta content="no-referrer" name="referrer"/><meta content="FA攻略" name="apple-mobile-web-app-title"/><meta content="#241b4f" name="theme-color"/><link href="apple-touch-icon.png" rel="apple-touch-icon"/><link href="apple-touch-icon.png" rel="icon" type="image/png"/></head><body><nav aria-label="ページ"><a href="index.html">トップ</a><a class="on" href="basics.html">遊び方</a><a href="boss.html">文明・ボス</a><a href="bosses.html">ボス別攻略</a><a href="jobs.html">職業</a><a href="jobref.html">職業早見表</a><a href="reward.html">報酬</a><a href="gear.html">装備・クォーツ</a><a href="build.html">ビルド・更新</a><a href="faq.html">TIPS・FAQ</a></nav><nav aria-label="このページの目次" class="pnav"><a href="#start">はじめに</a><a href="#flow">ゲームの流れ</a><a href="#battle">戦闘</a><a href="#party">8人プレイ</a><a href="#lobby">ロビー</a><a href="#trial">試練の台</a></nav><nav aria-label="このページの見出し" class="toc"><a class="l2" href="#h1">はじめての1ラン</a><a class="l3" href="#h2">操作早見表</a><a class="l3" href="#h3">序盤のコツ</a><a class="l3" href="#h4">報酬のカードとレアリティ</a><a class="l2" href="#h5">ゲームの流れ</a><a class="l3" href="#h6">ナイトメア（31ラウンドから）</a><a class="l2" href="#h7">戦闘の基本</a><a class="l3" href="#h8">予告と妨害</a><a class="l3" href="#atb">ATボーナス</a><a class="l2" href="#h9">8人で遊ぶ（前衛と控え）</a><a class="l2" href="#h10">ロビー「記録の間」の施設</a><a class="l3" href="#h11">依頼・実績・称号・図鑑</a><a class="l2" href="#h12">試練の台（呪い・祝福）</a><a class="l3" href="#h13">呪い（刻印）と試練のラン</a><a class="l3" href="#h14">祝福と記録なしのラン</a></nav><section class="band"><span class="anchor" id="start"></span><div class="wrap">
-<span class="anchor" id="h1"></span><h2>はじめての1ラン</h2>
+
+/* ---- 道具（検索・カンペ・優先順位・計算機・チェック・絞り込み・鮮度マーク） ---- */
+[hidden]{display:none!important}
+.tf{margin:0 0 14px;display:-webkit-box;display:-webkit-flex;display:flex}
+.tf input{-webkit-box-flex:1;-webkit-flex:1;flex:1;min-width:0;height:46px;font-size:16px;padding:0 14px;border:1px solid #b9b2dc;border-radius:10px;background:#fff;color:#17142a;-webkit-appearance:none}
+.tf button,.ckb button,.fr2 button,#cx,.cl{font-size:15px;font-family:inherit;min-height:44px;padding:0 16px;border:1px solid #b9b2dc;border-radius:10px;background:#fff;color:#4b3aa6;-webkit-appearance:none;cursor:pointer}
+.tf button{margin-left:8px;-webkit-flex-shrink:0;flex-shrink:0}
+.tf button,.ckb .pr{background:#5a3fd1;border-color:#5a3fd1;color:#fff}
+#sr{list-style:none;margin:0;padding:0}
+#sr a{display:block;padding:11px 2px;border-bottom:1px solid #e3e1ee;text-decoration:none;color:inherit}
+#sr small{float:right;font-size:12px;color:#4b3aa6;background:#ece7ff;border-radius:10px;padding:1px 9px;margin:2px 0 0 8px}
+#sr span{display:block;font-size:13px;color:#5b5870}
+/* 絞り込み */
+#jf{border:1px solid #cfc7ee;border-radius:12px;padding:12px 14px;margin:0 0 14px;background:#fff}
+#jf p{margin:0 0 6px}.fk{font-size:13px;color:#5b5870}
+.chips button{font-size:14px;font-family:inherit;line-height:1.4;padding:8px 12px;margin:0 6px 7px 0;border:1px solid #cfc7ee;border-radius:18px;background:#fff;color:#17142a;-webkit-appearance:none;cursor:pointer}
+.chips button.on{background:#5a3fd1;border-color:#5a3fd1;color:#fff}
+.fr2 b{margin-right:12px}
+/* カンペ */
+.kb{margin:0 0 14px}
+.kb a{display:inline-block;font-size:16px;padding:10px 14px;margin:0 7px 8px 0;border:1px solid #5a3fd1;border-radius:10px;background:#fff;color:#4b3aa6;text-decoration:none;font-weight:bold}
+.kb a.no{border-color:#d5d2e2;color:#5b5870;font-weight:normal}
+.kback a{display:inline-block;padding:10px 0}
+.kt{font-size:21px;margin:0 0 10px}
+.kc{margin-bottom:26px}
+.acts{list-style:none;margin:0 0 14px;padding:0}
+.acts li{position:relative;padding:12px 10px 12px 92px;min-height:58px;border-bottom:1px solid #e3e1ee;line-height:1.45}
+.kc .acts li{font-size:21px;font-weight:bold}
+.ac{position:absolute;left:0;top:11px;width:80px;text-align:center;border-radius:8px;padding:4px 0;color:#fff;font-size:17px;line-height:1.6}
+.a0,.a6{background:#b3261e}.a1,.a3{background:#1b7a43}.a2{background:#1f5fae}.a4{background:#8a5200}.a5{background:#5a3fd1}.a7{background:#4a4760}
+/* 図 */
+.dg{display:block;width:100%;max-width:340px;height:auto;margin:0 0 6px}
+.dgbox{margin:10px 0 0;max-width:260px}.dgbox p{margin:0}
+.sr{fill:#f3b7b1}.sg{fill:#bfe5cb}.sy{fill:#f0cf5a}.sb{fill:#3b2a86}.sp{fill:#1f5fae;stroke:#fff;stroke-width:1.5}
+.sa{fill:none;stroke:#17142a;stroke-width:2}.sd{fill:none;stroke:#b3261e;stroke-width:2;stroke-dasharray:6 4}
+.dg text{font-size:12px;font-weight:bold;fill:#17142a}.dg .sw{fill:#fff;font-size:11px}
+/* 優先順位 */
+.pick{border:1px solid #e3e1ee;border-radius:12px;padding:14px;margin-bottom:14px;background:#fff}
+.pick>.note{margin:0 0 4px}
+.pg{display:inline-block;font-size:14px;font-weight:bold;border-radius:8px;padding:2px 10px;margin:8px 0 2px;color:#fff}
+.pg.g0{background:#1b7a43}.pg.g1{background:#8a5200}.pg.g2{background:#5b5870}
+.pl{list-style:none;margin:0;padding:0}.pl li{padding:7px 0;border-bottom:1px solid #eeecf6}.pl li:last-child{border:0}
+.pl small{color:#5b5870;margin-left:8px;font-size:12px}.pl span{display:block;font-size:14px;line-height:1.55}
+/* 計算機 */
+.cr{margin:0 0 9px}.cr label{display:block;font-size:13px;color:#5b5870}
+.cr>div{display:-webkit-box;display:-webkit-flex;display:flex}
+.cr select,.cr input{height:44px;font-size:16px;font-family:inherit;border:1px solid #b9b2dc;border-radius:8px;background:#fff;color:#17142a;padding:0 8px;min-width:0;-webkit-box-flex:1;-webkit-flex:1;flex:1}
+.cr .sm{-webkit-box-flex:0;-webkit-flex:0 0 92px;flex:0 0 92px;margin-left:8px}
+#cs .cr>div .sm{margin-left:0;-webkit-flex-basis:120px;flex-basis:120px}
+.cl{margin:0 6px 6px 0}
+#ct{margin-bottom:14px}#ct th{width:38%;font-size:14px}#ct b{font-size:18px}#ct td span{display:block;font-size:12px;color:#5b5870}
+#ct small{font-weight:normal;font-size:13px}#ct i{font-style:normal;font-size:12px;margin-left:8px;color:#5b5870}#ct i.over{color:#fff;background:#b3261e;border-radius:6px;padding:2px 7px}
+.cw{margin:6px 0 12px;padding:10px 12px 10px 30px;border-radius:10px;background:#fdf0d8;color:#4a3000;font-size:14px}
+.cw2{color:#b3261e;margin:0}
+/* チェック */
+.ckn{font-size:15px;margin:6px 0 0}.ckn b{font-size:28px}
+#ckl h3{margin:18px 0 8px}#ckl h3 small{font-size:14px;margin-left:10px;color:#5b5870;font-family:-apple-system,sans-serif}
+.ckb button{margin:0 8px 8px 0}
+.ci{display:block;width:100%;text-align:left;position:relative;min-height:50px;padding:7px 10px 7px 56px;margin:0 0 6px;border:1px solid #e3e1ee;border-radius:10px;background:#fff;color:#17142a;font-family:inherit;font-size:15px;line-height:1.4;-webkit-appearance:none;cursor:pointer}
+.ci b{display:block}.ci small{display:block;font-size:12px;color:#5b5870}
+.ci i{position:absolute;left:10px;top:50%;margin-top:-15px;width:36px;height:30px;line-height:28px;text-align:center;font-style:normal;font-size:14px;font-weight:bold;border:1px solid #b9b2dc;border-radius:8px}
+.ci.half{border-color:#b9a8ff}.ci.half i{background:#ece7ff;color:#4b3aa6}
+.ci.on{border-color:#1b7a43;background:#eef8f1}.ci.on i{background:#1b7a43;border-color:#1b7a43;color:#fff}
+.ckq{border:1px solid #b9a8ff;border-radius:12px;padding:14px;margin:0 0 14px;background:#f8f6ff}
+.ckq input{width:100%;height:44px;font-size:16px;padding:0 10px;border:1px solid #b9b2dc;border-radius:8px;margin-bottom:10px;background:#fff;color:#17142a}
+.qr{margin:0 0 12px}.qr img{display:block;width:260px;max-width:100%;height:auto;background:#fff}
+/* 鮮度マーク */
+.fr{display:inline-block;font-size:12px;font-weight:normal;line-height:1.5;font-family:-apple-system,"Hiragino Sans",Meiryo,sans-serif;border-radius:6px;padding:1px 7px;text-decoration:none;white-space:nowrap;vertical-align:2px}
+.fr.ok{background:#e3f3e8;color:#14582f}.fr.old{background:#fde4c4;color:#6b3a00}
+@supports (display:grid){@media (min-width:1000px){
+ nav[aria-label="ページ"]{height:486px}
+ nav[aria-label="ページ"] a{padding:3px 14px;font-size:14px}
+ .toc{top:486px}
+ .tf{max-width:560px}
+ #sr{max-width:900px}
+ .cg{display:grid;grid-template-columns:minmax(320px,420px) 1fr;grid-gap:32px}
+ .co{position:-webkit-sticky;position:sticky;top:20px;-webkit-align-self:start;align-self:start}
+ .cl2{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));grid-gap:8px}
+ .ci{margin:0;height:100%}
+ .kcwrap,.kc{max-width:760px}
+ .pick{max-width:900px}
+ .kb a:hover,.chips button:hover{border-color:#5a3fd1;background:#f3f0ff}.chips button.on:hover{background:#4b33b5}
+}}
+@media (prefers-color-scheme:dark){
+ .tf input,.cr select,.cr input,.ckq input,.fr2 button,.ckb button,#cx,.cl,.chips button,.kb a,.ci,#jf,.pick{background:#121020;color:#ecebf5;border-color:#4a4275}
+ .tf button,.ckb .pr,.chips button.on{background:#5a3fd1;color:#fff}
+ .kb a,.ckb button,.fr2 button,#cx,.cl{color:#c3b6ff}.kb a.no,#sr span,.fk,.pl small,.cr label,#ct td span,#ct i,#ckl h3 small,.ci small{color:#a9a6bf}
+ .kb a.no{border-color:#2c2845}.acts li,#sr a,.pl li{border-color:#2c2845}
+ #sr small,.ci.half i{background:#2f2566;color:#d9d3f5}
+ .ckq{background:#1b1830;border-color:#4a4275}.ci.on{background:#12291b;border-color:#2f8f56}
+ .cw{background:#3a2a0c;color:#ffe2b0}.cw2{color:#ff9d94}
+ .fr.ok{background:#17351f;color:#a9e0bb}.fr.old{background:#4a2c08;color:#ffd39b}
+}
+@media print{.tf,#jf{display:none}}
+</style><meta content="noindex,nofollow,noarchive" name="robots"/><meta content="no-referrer" name="referrer"/><meta content="FA攻略" name="apple-mobile-web-app-title"/><meta content="#241b4f" name="theme-color"/><link href="apple-touch-icon.png" rel="apple-touch-icon"/><link href="apple-touch-icon.png" rel="icon" type="image/png"/></head><body><nav aria-label="ページ"><a href="index.html">トップ</a><a href="search.html">検索</a><a href="kanpe.html">戦闘中カンペ</a><a class="on" href="basics.html">遊び方</a><a href="boss.html">文明・ボス</a><a href="bosses.html">ボス別攻略</a><a href="jobs.html">職業</a><a href="jobref.html">職業早見表</a><a href="reward.html">報酬</a><a href="picks.html">報酬の優先順位</a><a href="gear.html">装備・クォーツ</a><a href="calc.html">ビルド計算機</a><a href="build.html">ビルド・更新</a><a href="faq.html">TIPS・FAQ</a><a href="check.html">収集チェック</a></nav><nav aria-label="このページの目次" class="pnav"><a href="#start">はじめに</a><a href="#flow">ゲームの流れ</a><a href="#battle">戦闘</a><a href="#party">8人プレイ</a><a href="#lobby">ロビー</a><a href="#trial">試練の台</a></nav><nav aria-label="このページの見出し" class="toc"><a class="l2" href="#s797">はじめての1ラン</a><a class="l3" href="#s798">操作早見表</a><a class="l3" href="#s799">序盤のコツ</a><a class="l3" href="#s800">報酬のカードとレアリティ</a><a class="l2" href="#s801">ゲームの流れ</a><a class="l3" href="#s802">ナイトメア（31ラウンドから）</a><a class="l2" href="#s803">戦闘の基本</a><a class="l3" href="#s804">予告と妨害</a><a class="l3" href="#atb">ATボーナス</a><a class="l2" href="#s806">8人で遊ぶ（前衛と控え）</a><a class="l2" href="#s807">ロビー「記録の間」の施設</a><a class="l3" href="#s808">依頼・実績・称号・図鑑</a><a class="l2" href="#s809">試練の台（呪い・祝福）</a><a class="l3" href="#s810">呪い（刻印）と試練のラン</a><a class="l3" href="#s811">祝福と記録なしのラン</a></nav><section class="band"><span class="anchor" id="start"></span><div class="wrap">
+<span class="anchor" id="s797"></span><h2>はじめての1ラン <a class="fr ok" href="build.html#fresh" title="この日の情報">12/8</a></h2>
 <p>ロビー「記録の間」で準備して、4ステップで出撃できます。</p>
 <ol class="steps">
 <li><h3>職業台で職業を選ぶ</h3>職業は「ロール × パーク」で決まります。最初は<a class="t" data-t="0" href="jobs.html#job136">見習い剣士</a>・<a class="t" data-t="1" href="jobs.html#job137">見習い弓士</a>・<a class="t" data-t="2" href="jobs.html#job138">見習い短剣使い</a>・<a class="t" data-t="3" href="jobs.html#job139">見習い術士</a>から選べ、お試しパークを1つ付けられます。</li>
@@ -232,7 +326,7 @@ a.b{color:#4b3aa6}
 </ol>
 <div class="grid2" style="margin-top:22px">
 <div>
-<span class="anchor" id="h2"></span><h3>操作早見表</h3>
+<span class="anchor" id="s798"></span><h3>操作早見表</h3>
 <div class="scroll"><table class="stack">
 <thead><tr><th>操作</th><th>VR</th><th>PC</th></tr></thead>
 <tbody>
@@ -249,7 +343,7 @@ a.b{color:#4b3aa6}
 <p class="note" style="margin-top:8px">近接の技は、移動範囲の中の敵なら自動で近づきます。ロビーの「遊び方」の下のボタンで、ランの外なら木人を相手に操作を試せます。</p>
 </div>
 <div>
-<span class="anchor" id="h3"></span><h3>序盤のコツ</h3>
+<span class="anchor" id="s799"></span><h3>序盤のコツ</h3>
 <ul class="tips">
 <li>通貨とショップ品はインスタンスごと。抜けてから30分以内に同じインスタンスへ戻れば引き継げますが、それ以外は通貨200からです。使い切ってOKです。</li>
 <li>途中で抜けても、同じインスタンスに戻ればランに復帰できます。</li>
@@ -263,7 +357,7 @@ a.b{color:#4b3aa6}
 </ul>
 </div>
 </div>
-<span class="anchor" id="h4"></span><h3 style="margin-top:22px">報酬のカードとレアリティ</h3>
+<span class="anchor" id="s800"></span><h3 style="margin-top:22px">報酬のカードとレアリティ</h3>
 <p>同じ技でもカードごとにレアリティがあります。高いほど最初の威力もレベルアップでの伸びも大きく、ディレイとCPも軽くなります。</p>
 <div class="scroll"><table class="stack"><thead><tr><th>レアリティ</th><th>印</th></tr></thead><tbody>
 <tr><td data-l="レアリティ">コモン</td><td data-l="印">各+10%（会心・観の目は+5%）</td><td data-l="">各+5%（会心・観の目は+2%）</td></tr>
@@ -273,7 +367,7 @@ a.b{color:#4b3aa6}
 </tbody></table></div>
 <p class="note">魔石3個で今の3枚のレアリティを1段階ずつ上げ、魔石1個で引き直せます。魔石はランの中だけで、ランが終わると消えます。</p>
 </div></section><section class="band"><span class="anchor" id="flow"></span><div class="wrap">
-<span class="anchor" id="h5"></span><h2>ゲームの流れ</h2>
+<span class="anchor" id="s801"></span><h2>ゲームの流れ <a class="fr old" href="build.html#fresh" title="12/15 浅層・深層の追加。試練の台が開拓者協会へ移動">古いかも 12/8</a></h2>
 <p>記録の間に残された「文明の記録」を、仲間と最大8人（戦うのは4人）で再生していくローグライクのコマンドバトルです。ラウンドを1つずつ勝ち進み、どこまで深く潜れるかに挑みます。全滅するとランは終わりますが、パーク・保存されたクォーツ・戦績は次のランへ持ち越せます。10ラウンドごとに文明が切り替わり、次の文明は2つの候補から投票で決めます。</p>
 <div class="grid2">
 <div class="scroll"><table class="stack">
@@ -295,7 +389,7 @@ a.b{color:#4b3aa6}
 </tbody></table>
 <p class="note" style="margin-top:10px">保存の台の「中断の栞」（ホストが持つ）で、パーティのランを丸ごと止めて再開できます。凱旋すると破損したクォーツが直り、マスターの段階もランの始めまで戻ります。</p></div>
 </div>
-<span class="anchor" id="h6"></span><h3 style="margin-top:22px">ナイトメア（31ラウンドから）</h3>
+<span class="anchor" id="s802"></span><h3 style="margin-top:22px">ナイトメア（31ラウンドから）</h3>
 <ul class="tips">
 <li>30ラウンドまでは連携ギミックがなく、番人・原典も少し軽めです。</li>
 <li>ナイトメアでは番人・原典と強敵が、連携の要るギミック（頭割り・散開・塔・強攻撃・死の宣告など）を使い、ハザードも増えます。</li>
@@ -303,7 +397,7 @@ a.b{color:#4b3aa6}
 <li>50ラウンドを越えると「記録の果て」。祝福の「無限回廊」を付けているとガーディアンは現れず、その先へ進めます（<a href="#trial">試練の台</a>）。</li>
 </ul>
 </div></section><section class="band"><span class="anchor" id="battle"></span><div class="wrap">
-<span class="anchor" id="h7"></span><h2>戦闘の基本</h2>
+<span class="anchor" id="s803"></span><h2>戦闘の基本 <a class="fr ok" href="build.html#fresh" title="この日の情報">12/8</a></h2>
 <div class="grid2">
 <ul class="tips">
 <li><b>行動順</b>は左上のATバーに出ます。★の付いた手番ではATボーナスがもらえます（★は8行動ごと）。</li>
@@ -321,7 +415,7 @@ a.b{color:#4b3aa6}
 <li><b>倒れたら</b>：倒れるとはめているクォーツが1つ破損します。戦闘が終わるまでに起き上がれば元に戻ります。</li>
 </ul>
 </div>
-<span class="anchor" id="h8"></span><h3 style="margin-top:22px">予告と妨害</h3>
+<span class="anchor" id="s804"></span><h3 style="margin-top:22px">予告と妨害</h3>
 <div class="scroll"><table class="stack"><thead><tr><th>敵の攻撃</th><th>見え方</th><th>止め方</th></tr></thead><tbody>
 <tr><td data-l="敵の攻撃">ふつうの技</td><td data-l="見え方">床に赤い予告。敵の次の手番に発動</td><td data-l="止め方">その手番のうちに範囲の外へ</td></tr>
 <tr><td data-l="敵の攻撃">詠唱中の技</td><td data-l="見え方">赤い予告</td><td data-l="止め方"><b>妨害</b>で止まる：「詠唱を止める」と書かれた技（詠唱破り・<a class="t" data-t="5" href="gear.html#t160">魔封じの氷</a>・気当て など）を当てるか、状態異常「封魔」を掛ける。<a class="t" data-t="6" href="jobref.html#ref281">封印術師</a>の「見張りの眼」は詠唱開始時に自動で止める</td></tr>
@@ -340,7 +434,7 @@ a.b{color:#4b3aa6}
 </tbody></table></div>
 <p class="note">★がボスの手番に来たときは、遅滞のほかの災いを弾きます（こちらの禍撃がボスに入らないわけではありません）。ボスが即死・消滅を受け取ると、当たった人はHP1になり1手番のあいだ消えます。</p>
 </div></section><section class="band"><span class="anchor" id="party"></span><div class="wrap">
-<span class="anchor" id="h9"></span><h2>8人で遊ぶ（前衛と控え）</h2>
+<span class="anchor" id="s806"></span><h2>8人で遊ぶ（前衛と控え） <a class="fr ok" href="build.html#fresh" title="この日の情報">12/8</a></h2>
 <div class="grid2">
 <ul class="tips">
 <li>ランには8人まで参加できます。戦うのは前衛の4人で、残りは控えとして戦場の上空の床から見守ります。</li>
@@ -356,7 +450,7 @@ a.b{color:#4b3aa6}
 </ul>
 </div>
 </div></section><section class="band"><span class="anchor" id="lobby"></span><div class="wrap">
-<span class="anchor" id="h10"></span><h2>ロビー「記録の間」の施設</h2>
+<span class="anchor" id="s807"></span><h2>ロビー「記録の間」の施設 <a class="fr ok" href="build.html#fresh" title="この日の情報">12/8</a></h2>
 <div class="scroll"><table class="stack"><thead><tr><th>施設</th><th>できること</th></tr></thead><tbody>
 <tr><td data-l="施設">出撃台</td><td data-l="できること">ランに「参加」する</td></tr>
 <tr><td data-l="施設">ショップ</td><td data-l="できること">通貨でクォーツや装備を買う。通貨はインスタンスごと（抜けて30分以内に同じインスタンスへ戻れば引き継ぎ、それ以外は200から）。買った物は保存されない</td></tr>
@@ -369,7 +463,7 @@ a.b{color:#4b3aa6}
 <tr><td data-l="施設">開拓者協会の掲示板</td><td data-l="できること">今日の依頼・常駐の依頼</td></tr>
 <tr><td data-l="施設">案内板</td><td data-l="できること">「ステータス」で称号を選ぶ。「遊び方」で木人を相手に操作を試せる</td></tr>
 </tbody></table></div>
-<span class="anchor" id="h11"></span><h3 style="margin-top:22px">依頼・実績・称号・図鑑</h3>
+<span class="anchor" id="s808"></span><h3 style="margin-top:22px">依頼・実績・称号・図鑑</h3>
 <ul class="tips">
 <li><b>今日の依頼</b>（前の「今日の記録」）：日替わりのお題が3つ（日本時間0時に更新）。開拓者協会の掲示板→「今日の依頼」タブで見られます。達成すると素材と協会の点、3つそろえばマスタークォーツがもらえます。</li>
 <li><b>常駐の依頼</b>：掲示板の2つ目のタブ。少し重いですが、進みは消えません。依頼は試練のランでも進みます。</li>
@@ -378,11 +472,11 @@ a.b{color:#4b3aa6}
 <li><b>敵図鑑</b>：記録の台の「敵図鑑」タブ。文明ごと・種類ごとに、出会った敵・倒した敵と、残された記録の言葉が見られます。ボスの仕掛けのヒントになります。</li>
 </ul>
 </div></section><section class="band"><span class="anchor" id="trial"></span><div class="wrap">
-<span class="anchor" id="h12"></span><h2>試練の台（呪い・祝福）</h2>
+<span class="anchor" id="s809"></span><h2>試練の台（呪い・祝福） <a class="fr old" href="build.html#fresh" title="12/15 浅層・深層の追加。試練の台が開拓者協会へ移動">古いかも 12/8</a></h2>
 <p>板の上のタブで「呪い」と「祝福」を切り替えます。呪い＝刻印で、付けるとランが難しくなります。祝福を付けるとランが楽になり、その分だけ試練の点が減ります。</p>
 <div class="grid2">
 <div>
-<span class="anchor" id="h13"></span><h3>呪い（刻印）と試練のラン</h3>
+<span class="anchor" id="s810"></span><h3>呪い（刻印）と試練のラン</h3>
 <ul class="tips">
 <li>刻印を付けると<b>試練のラン</b>になります。通貨・素材・熟練度は出ません（週刊依頼の達成が報酬）。倒れたらクォーツは割れます。ドロップ・パーク・実績・図鑑などの記録は残ります。</li>
 <li>刻印の点の合計が「試練」の点です（最大25点）。週刊依頼は「この点の範囲で」と条件になります。5点ごとに試練I〜V。</li>
@@ -392,7 +486,7 @@ a.b{color:#4b3aa6}
 </ul>
 </div>
 <div>
-<span class="anchor" id="h14"></span><h3>祝福と記録なしのラン</h3>
+<span class="anchor" id="s811"></span><h3>祝福と記録なしのラン</h3>
 <ul class="tips">
 <li>試練 − 祝福 ＝ 週刊依頼の条件と記録に使う点です。マイナスなら通貨0。</li>
 <li>「極み」の祝福は、会心ダメージなどの上限を上げます。3段目は上限なし（∞）。</li>
@@ -404,4 +498,4 @@ a.b{color:#4b3aa6}
 </div>
 </div>
 <p class="note">ここでの「祝福」はランを楽にする試練の台の設定です。<a class="t" data-t="7" href="jobref.html#ref258">聖弓兵</a>などの職業が使う資源としての「祝福」とは別物です。個々の祝福・刻印の中身は、遊び方の画面には書かれていませんでした。</p>
-</div></section><p class="pager"><a href="index.html">← トップ</a><a class="nx" href="boss.html">文明・ボス →</a></p><footer>情報は有志Wiki「Frontier Archive - Codex」とゲーム内の「遊び方」画面（2026年12月8日確認）をもとにまとめたものです。X（旧Twitter）の投稿は2026年12月13日に確認し、未検証のものはそう書いています。数値はアップデートで変わることがあります。</footer><script src="terms.js?v=6919df81"></script><script src="popup.js?v=65b34692"></script><script src="pc.js?v=a0b7f96e"></script></body></html>
+</div></section><p class="pager"><a href="index.html">← トップ</a><a class="nx" href="boss.html">文明・ボス →</a></p><footer>情報は有志Wiki「Frontier Archive - Codex」とゲーム内の「遊び方」画面（2026年12月8日確認）をもとにまとめたものです。X（旧Twitter）の投稿は2026年12月13日に確認し、未検証のものはそう書いています。数値はアップデートで変わることがあります。</footer><script src="terms.js?v=3d40dcf6"></script><script src="popup.js?v=65b34692"></script><script src="pc.js?v=a0b7f96e"></script></body></html>

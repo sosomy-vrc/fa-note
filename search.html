@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+
+<html lang="ja"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>検索｜FrontierArchive 攻略まとめ</title><style>/* 古いiPhone(iOS 9〜)向け。CSS変数・grid・gap・clamp・light-dark()は使わない */
+*{-webkit-box-sizing:border-box;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:#fff;color:#17142a;font-size:16px;line-height:1.7;font-family:-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","ヒラギノ角ゴ ProN W3","Yu Gothic",Meiryo,sans-serif;overflow-x:hidden;word-wrap:break-word;overflow-wrap:break-word}
+a{color:#5a3fd1}
+h1,h2,h3{font-family:"Hiragino Mincho ProN","ヒラギノ明朝 ProN","Yu Mincho",serif;line-height:1.25;margin:0;font-weight:bold}
+h2{font-size:26px;margin-bottom:12px}
+h3{font-size:19px;margin:0 0 6px}
+p{margin:0 0 10px}
+img{max-width:100%;height:auto}
+.wrap{max-width:1100px;margin:0 auto}
+.band{padding:28px 16px}
+.band:nth-of-type(even){background:#f6f5fb}
+.anchor{display:block;position:relative;top:-60px;height:0;visibility:hidden}
+/* 目次（上に固定、横スクロール） */
+nav{position:-webkit-sticky;position:sticky;top:0;z-index:5;background:#241b4f;white-space:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:6px 8px}
+nav a{display:inline-block;color:#f3f0ff;text-decoration:none;font-size:14px;padding:9px 11px;border-radius:20px}
+nav a:active{background:rgba(255,255,255,.15)}
+/* ヒーロー */
+.hero{background:#241b4f;color:#f3f0ff;padding:24px 16px}
+.hero h1{font-size:32px;margin-bottom:14px;color:#fff}
+.hero p{color:#d9d3f5}
+.facts{margin:16px -5px;overflow:hidden}
+.facts div{float:left;width:46%;margin:5px 2%;border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:9px 11px}
+.facts b{display:block;font-size:19px;color:#fff;font-family:"Hiragino Mincho ProN","Yu Mincho",serif}
+.facts span{font-size:13px;color:#c9c2ee}
+.btn{display:inline-block;background:#fff;color:#241b4f;text-decoration:none;font-weight:bold;padding:11px 18px;border-radius:24px;margin:4px 8px 4px 0}
+.btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)}
+.dial{display:block;width:100%;max-width:300px;height:auto;margin:20px auto 0}
+.dial text{font-size:17px;font-weight:bold;fill:#fff}
+/* 手順 */
+.steps{counter-reset:s;padding:0;margin:0 0 10px;list-style:none}
+.steps li{background:#f6f5fb;border:1px solid #e3e1ee;border-radius:12px;padding:14px 14px 12px 52px;position:relative;margin-bottom:12px}
+.band:nth-of-type(even) .steps li{background:#fff}
+.steps li:before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:13px;width:28px;height:28px;line-height:28px;text-align:center;border-radius:50%;background:#5a3fd1;color:#fff;font-weight:bold}
+.grid2>*{margin-bottom:16px}
+.tips{padding-left:1.2em;margin:0 0 10px}.tips li{margin-bottom:8px}
+/* 表 */
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-bottom:10px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #e3e1ee;vertical-align:top}
+th{font-size:13px;color:#5b5870;font-weight:bold}
+/* カード */
+.civ{border:1px solid #e3e1ee;border-top:6px solid #888;border-radius:12px;padding:14px;background:#fff;margin-bottom:12px}
+.civ .perk{font-size:13px;color:#5b5870;margin-bottom:8px}
+.civ ul{padding-left:1.1em;margin:6px 0 8px;font-size:15px}
+details{margin-top:6px}
+summary{cursor:pointer;color:#5a3fd1;font-size:14px;padding:4px 0}
+.job{border:1px solid #e3e1ee;border-left:5px solid #888;border-radius:10px;padding:9px 12px;background:#fff;margin-bottom:8px}
+.job b{font-size:16px}.job small{display:block;color:#5b5870;font-size:13px}
+.job p{font-size:14px;margin:4px 0 0}
+.tag{display:inline-block;font-size:12px;line-height:1.5;border-radius:6px;padding:1px 7px;margin-left:6px;background:#f6f5fb;border:1px solid #e3e1ee;color:#5b5870;vertical-align:2px}
+.note{font-size:14px;color:#5b5870}
+.glo{margin:0}.glo dt{font-weight:bold}.glo dd{margin:0 0 10px;font-size:15px}
+.faq details{border-bottom:1px solid #e3e1ee;padding:6px 0}
+.faq summary{color:#17142a;font-weight:bold;font-size:16px;padding:6px 0}
+.faq p{font-size:15px;margin:6px 0 8px}
+.links{padding:0;list-style:none;margin:0}
+.links li{margin-bottom:10px}
+.links a{display:block;border:1px solid #e3e1ee;border-radius:10px;padding:12px 14px;text-decoration:none;color:#17142a;background:#fff}
+.links a span{display:block;font-size:13px;color:#5b5870}
+footer{padding:24px 16px;font-size:13px;color:#5b5870;border-top:1px solid #e3e1ee}
+/* 分類見出しとジャンプ */
+.grp{margin-top:22px;padding-bottom:4px;border-bottom:2px solid #e3e1ee}
+.jump{margin:8px 0 4px;line-height:2.4}
+.jump a{display:inline-block;line-height:1.5;border:1px solid #e3e1ee;background:#fff;border-radius:16px;padding:5px 11px;margin:0 6px 2px 0;font-size:14px;text-decoration:none;color:#17142a}
+/* アイコン */
+.bi{display:block;overflow:hidden}
+.bi .ic{float:left;margin-right:10px}
+.bi>span:last-child{display:block;overflow:hidden}
+.ic{display:inline-block;width:48px;height:48px;border-radius:8px;background-color:#0b1024;background-size:48px 48px;background-repeat:no-repeat}
+/* スマホ：表を縦並びに */
+@media (max-width:600px){
+ table{font-size:14px}
+ .stack thead{display:none}
+ .stack,.stack tbody,.stack tr,.stack td{display:block;width:auto}
+ .stack tr{padding:8px 0;border-bottom:1px solid #e3e1ee}
+ .stack td{border:0;padding:2px 0 2px 6.5em;overflow:hidden}
+ .stack td:before{content:attr(data-l);float:left;width:6em;margin-left:-6.5em;color:#5b5870;font-size:13px}
+ .stack td:empty{display:none}
+ .stack td[data-l=""]{padding-left:0}
+}
+/* 広い画面：横に並べる（flexは古いiOS用に-webkit-も） */
+@media (min-width:700px){
+ .band{padding:44px 4%}
+ h2{font-size:32px}
+ .hero{padding:44px 4%}
+ .hero .wrap{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center}
+ .hero .wrap>div{-webkit-flex:1.1;flex:1.1;padding-right:32px}
+ .hero .dial{-webkit-flex:1;flex:1;max-width:400px;margin:0}
+ .hero h1{font-size:46px}
+ .facts div{width:21%;margin:5px 2%}
+ .civs,.jobs,.grid2,.links,.glo{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin-left:-6px;margin-right:-6px}
+ .civ,.job,.grid2>*,.links li,.glo>div{width:48%;margin-left:1%;margin-right:1%}
+ .steps{overflow:hidden}
+ .steps li{float:left;width:48%;margin-right:2%}
+}
+@media (min-width:1000px){
+ .civ,.job,.links li,.glo>div{width:31.3%}
+}
+/* ダークモード（対応している端末だけ） */
+@media (prefers-color-scheme:dark){
+ body{background:#121020;color:#ecebf5}
+ a,summary{color:#a996ff}
+ .band:nth-of-type(even),.steps li,.tag{background:#1b1830}
+ .band:nth-of-type(even) .steps li,.civ,.job,.links a,.jump a{background:#121020}
+ .steps li,.civ,.job,.tag,.links a,.jump a,th,td,.grp,.faq details,footer,.stack tr{border-color:#2c2845}
+ .note,th,.civ .perk,.job small,.tag,.links a span,footer,.stack td:before{color:#a9a6bf}
+ .faq summary,.links a,.jump a{color:#ecebf5}
+ .steps li:before{background:#7a62e6}
+}
+h4{font-size:16px;margin:18px 0 6px;font-weight:bold}
+
+.pnav{position:static;background:#2f2566;white-space:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:4px 8px}
+.pnav a{display:inline-block;color:#e4defc;text-decoration:none;font-size:13px;padding:7px 10px}nav a.on{background:#f3f0ff;color:#241b4f;font-weight:bold}
+.menu{list-style:none;padding:0;margin:0}.menu li{margin:0 0 10px}.menu a{display:block;border:1px solid #d9d3f0;border-radius:10px;padding:12px 14px;text-decoration:none;color:#1d1838;background:#fff}.menu b{font-size:17px}.menu span{display:block;font-size:13px;color:#5d5876}
+.pager{overflow:hidden;padding:16px max(4vw,16px)}.pager a{color:#4b3aa6}.pager .nx{float:right}
+/* 名前をタップすると出る説明（make-site.py が付ける） */
+a.t{color:inherit;text-decoration:none;border-bottom:1px dashed #7a63d8;-webkit-tap-highlight-color:rgba(90,63,209,.2)}
+a.t:active{background:#ece7ff}
+.pop-bg,.pop{display:none;position:fixed;z-index:50}
+.pop-bg{top:0;right:0;bottom:0;left:0;background:rgba(20,14,48,.55)}
+.pop{left:0;right:0;bottom:0;max-width:640px;margin:0 auto;background:#fff;color:#17142a;border-radius:16px 16px 0 0;font-size:16px;line-height:1.6}
+.pop-body{max-height:70vh;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:18px 18px 28px}
+.pop-x{position:absolute;top:8px;right:8px;z-index:1;width:44px;height:44px;border:0;border-radius:22px;background:#f0edfb;color:#241b4f;font-size:26px;line-height:44px;padding:0;-webkit-appearance:none}
+.pop-card{padding:0 0 14px;margin:0 0 14px;border-bottom:1px solid #e3def5}
+.pop-card:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.pop-card:first-child .pop-n{margin-right:44px}
+.pop-k{display:inline-block;font-size:12px;color:#4b3aa6;background:#ece7ff;border-radius:10px;padding:1px 9px}
+.pop-n{display:block;font-size:20px;margin:4px 0 6px}
+.pop dl{margin:0}
+.pop dt{font-size:12px;color:#5d5876}
+.pop dd{margin:0 0 7px}
+.pop-more{display:inline-block;padding:8px 0;color:#4b3aa6}
+@media print{.pop,.pop-bg{display:none!important}}
+.pop-note{font-size:13px;color:#5d5876;margin:0 44px 10px 0}
+
+/* ボス名のリンクと、ボス別攻略・職業からのリンク */
+a.b{color:#4b3aa6}
+.boss{border:1px solid #e3e1ee;border-radius:12px;padding:14px;background:#fff;margin-bottom:12px}
+.boss h3{display:inline}
+.boss dl{margin:8px 0 0}.boss dt{font-size:13px;color:#5b5870}.boss dd{margin:0 0 8px;font-size:15px}
+.cbs{margin-top:8px;font-size:15px}.cbs p{margin:0}
+.rel{margin:7px 0 0}
+.rel a{display:inline-block;font-size:13px;line-height:1.5;padding:4px 10px;margin:0 6px 6px 0;border:1px solid #cfc7ee;border-radius:14px;text-decoration:none;color:#4b3aa6}
+.rel a.main{background:#5a3fd1;border-color:#5a3fd1;color:#fff}
+.pop dd .pop-more{margin-right:16px;padding:4px 0}
+.pop dd .main{font-weight:bold}
+@media (prefers-color-scheme:dark){
+ a.b{color:#a996ff}.boss{background:#121020;border-color:#2c2845}.band:nth-of-type(odd) .boss{background:#1b1830}.boss dt{color:#a9a6bf}
+ .rel a{color:#c3b6ff;border-color:#4a4275}.rel a.main{color:#fff}
+}
+
+/* ---- PCなど広い画面（1000px以上）だけの見た目。スマホには影響しない（make-site.py が付ける） ---- */
+.toc{display:none}
+@supports (display:grid){@media (min-width:1000px){
+ body{padding-left:248px}
+ .anchor{top:-16px}
+ /* 左に固定した目次：上がページ、下がこのページの見出し */
+ nav[aria-label="ページ"]{position:fixed;left:0;top:0;width:248px;height:393px;padding:16px 12px 10px;white-space:normal;overflow:hidden}
+ nav[aria-label="ページ"] a{display:block;padding:6px 14px;font-size:15px;line-height:1.6;border-radius:8px;margin-bottom:2px}
+ nav a:hover{background:rgba(255,255,255,.12)}
+ nav[aria-label="ページ"] a.on:hover{background:#f3f0ff}
+ .pnav{display:none}
+ .toc{display:block;position:fixed;left:0;top:393px;bottom:0;width:248px;padding:12px;white-space:normal;overflow-x:hidden;overflow-y:auto;background:#2f2566;scrollbar-width:thin;scrollbar-color:#6a5cae transparent}
+ .toc a{display:block;padding:4px 10px;font-size:13px;line-height:1.5;border-radius:6px;color:#d9d3f5;border-left:3px solid transparent}
+ .toc a.l2{font-weight:bold;color:#fff;font-size:14px;margin-top:6px}
+ .toc a.l3{padding-left:20px}
+ .toc a.now{background:rgba(255,255,255,.16);border-left-color:#b9a8ff;color:#fff}
+ /* 本文 */
+ .band,.hero{padding:36px 40px}
+ .wrap{max-width:1500px;margin:0}
+ .wrap>p,.wrap>ul.tips,.wrap>div>p.note{max-width:62em}
+ .hero h1 br{display:none}
+ .hero h1{font-size:40px}
+ .hero .wrap>div{max-width:760px}
+ .hero .dial{max-width:320px;margin:0 auto}
+ .menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));grid-gap:12px}
+ .menu li{margin:0}.menu a{height:100%}
+ .menu a:hover,.links a:hover,.jump a:hover{border-color:#7a63d8}
+ .civs,.jobs,.links,.glo{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));grid-gap:12px;margin-left:0;margin-right:0}
+ .civs{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+ .jobs{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));grid-gap:10px}
+ .civ,.job,.links li,.glo>div{width:auto;margin:0}
+ .links a{height:100%}
+ .bosses{-webkit-columns:2 380px;columns:2 380px;-webkit-column-gap:14px;column-gap:14px}
+ .boss{-webkit-column-break-inside:avoid;break-inside:avoid}
+ .rel a:hover{border-color:#5a3fd1}
+ .faq{-webkit-columns:2;columns:2;-webkit-column-gap:40px;column-gap:40px}
+ .faq details{-webkit-column-break-inside:avoid;break-inside:avoid;margin-top:0}
+ .cols{-webkit-columns:3 320px;columns:3 320px;-webkit-column-gap:32px;column-gap:32px}
+ .cols>div{-webkit-column-break-inside:avoid;break-inside:avoid;padding-bottom:6px}
+ .cols .grp{margin-top:10px}
+ .jump{line-height:2.2}
+ /* 表 */
+ tbody tr:hover{background:rgba(122,99,216,.07)}
+ th,td{padding:9px 14px 9px 10px;line-height:1.6}
+ th:last-child,td:last-child{padding-right:10px}
+ /* 名前と効果の表は、カードにして横に並べる */
+ table.pcards,.pcards tbody{display:block}
+ .pcards thead{display:none}
+ .pcards tbody{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));grid-gap:10px;padding:10px 0}
+ .pcards tr{display:block;border:1px solid #e3e1ee;border-radius:10px;padding:10px 14px;background:#fff}
+ .pcards td{display:block;border:0;padding:3px 0;font-size:14px;white-space:normal!important}
+ .pcards td:first-child{font-size:16px;padding-bottom:4px}
+ .pcards td:empty{display:none}
+ .pcards td+td:before{content:attr(data-l) "：";color:#5b5870;font-size:12px}
+ .pcards td[data-l^="効果"]:before{content:none}
+ .pager{padding:16px 40px}
+ footer{padding:24px 40px}
+ /* 説明は画面の中央に出す */
+ .pop{left:50%;right:auto;bottom:auto;top:50%;width:560px;-webkit-transform:translate(-50%,-50%);transform:translate(-50%,-50%);border-radius:16px;box-shadow:0 18px 60px rgba(20,14,48,.4)}
+ .pop-x{cursor:pointer}.pop-x:hover{background:#ddd5fb}
+ a.t:hover{background:#ece7ff;color:#241b4f}
+}
+@media (min-width:1000px) and (prefers-color-scheme:dark){
+ .pcards tr{background:#121020;border-color:#2c2845}
+ .band:nth-of-type(odd) .pcards tr{background:#1b1830}
+ .pcards td+td:before{color:#a9a6bf}
+}}
+@media print{body{padding-left:0}nav,.toc{display:none!important}}
+
+/* ---- 道具（検索・カンペ・優先順位・計算機・チェック・絞り込み・鮮度マーク） ---- */
+[hidden]{display:none!important}
+.tf{margin:0 0 14px;display:-webkit-box;display:-webkit-flex;display:flex}
+.tf input{-webkit-box-flex:1;-webkit-flex:1;flex:1;min-width:0;height:46px;font-size:16px;padding:0 14px;border:1px solid #b9b2dc;border-radius:10px;background:#fff;color:#17142a;-webkit-appearance:none}
+.tf button,.ckb button,.fr2 button,#cx,.cl{font-size:15px;font-family:inherit;min-height:44px;padding:0 16px;border:1px solid #b9b2dc;border-radius:10px;background:#fff;color:#4b3aa6;-webkit-appearance:none;cursor:pointer}
+.tf button{margin-left:8px;-webkit-flex-shrink:0;flex-shrink:0}
+.tf button,.ckb .pr{background:#5a3fd1;border-color:#5a3fd1;color:#fff}
+#sr{list-style:none;margin:0;padding:0}
+#sr a{display:block;padding:11px 2px;border-bottom:1px solid #e3e1ee;text-decoration:none;color:inherit}
+#sr small{float:right;font-size:12px;color:#4b3aa6;background:#ece7ff;border-radius:10px;padding:1px 9px;margin:2px 0 0 8px}
+#sr span{display:block;font-size:13px;color:#5b5870}
+/* 絞り込み */
+#jf{border:1px solid #cfc7ee;border-radius:12px;padding:12px 14px;margin:0 0 14px;background:#fff}
+#jf p{margin:0 0 6px}.fk{font-size:13px;color:#5b5870}
+.chips button{font-size:14px;font-family:inherit;line-height:1.4;padding:8px 12px;margin:0 6px 7px 0;border:1px solid #cfc7ee;border-radius:18px;background:#fff;color:#17142a;-webkit-appearance:none;cursor:pointer}
+.chips button.on{background:#5a3fd1;border-color:#5a3fd1;color:#fff}
+.fr2 b{margin-right:12px}
+/* カンペ */
+.kb{margin:0 0 14px}
+.kb a{display:inline-block;font-size:16px;padding:10px 14px;margin:0 7px 8px 0;border:1px solid #5a3fd1;border-radius:10px;background:#fff;color:#4b3aa6;text-decoration:none;font-weight:bold}
+.kb a.no{border-color:#d5d2e2;color:#5b5870;font-weight:normal}
+.kback a{display:inline-block;padding:10px 0}
+.kt{font-size:21px;margin:0 0 10px}
+.kc{margin-bottom:26px}
+.acts{list-style:none;margin:0 0 14px;padding:0}
+.acts li{position:relative;padding:12px 10px 12px 92px;min-height:58px;border-bottom:1px solid #e3e1ee;line-height:1.45}
+.kc .acts li{font-size:21px;font-weight:bold}
+.ac{position:absolute;left:0;top:11px;width:80px;text-align:center;border-radius:8px;padding:4px 0;color:#fff;font-size:17px;line-height:1.6}
+.a0,.a6{background:#b3261e}.a1,.a3{background:#1b7a43}.a2{background:#1f5fae}.a4{background:#8a5200}.a5{background:#5a3fd1}.a7{background:#4a4760}
+/* 図 */
+.dg{display:block;width:100%;max-width:340px;height:auto;margin:0 0 6px}
+.dgbox{margin:10px 0 0;max-width:260px}.dgbox p{margin:0}
+.sr{fill:#f3b7b1}.sg{fill:#bfe5cb}.sy{fill:#f0cf5a}.sb{fill:#3b2a86}.sp{fill:#1f5fae;stroke:#fff;stroke-width:1.5}
+.sa{fill:none;stroke:#17142a;stroke-width:2}.sd{fill:none;stroke:#b3261e;stroke-width:2;stroke-dasharray:6 4}
+.dg text{font-size:12px;font-weight:bold;fill:#17142a}.dg .sw{fill:#fff;font-size:11px}
+/* 優先順位 */
+.pick{border:1px solid #e3e1ee;border-radius:12px;padding:14px;margin-bottom:14px;background:#fff}
+.pick>.note{margin:0 0 4px}
+.pg{display:inline-block;font-size:14px;font-weight:bold;border-radius:8px;padding:2px 10px;margin:8px 0 2px;color:#fff}
+.pg.g0{background:#1b7a43}.pg.g1{background:#8a5200}.pg.g2{background:#5b5870}
+.pl{list-style:none;margin:0;padding:0}.pl li{padding:7px 0;border-bottom:1px solid #eeecf6}.pl li:last-child{border:0}
+.pl small{color:#5b5870;margin-left:8px;font-size:12px}.pl span{display:block;font-size:14px;line-height:1.55}
+/* 計算機 */
+.cr{margin:0 0 9px}.cr label{display:block;font-size:13px;color:#5b5870}
+.cr>div{display:-webkit-box;display:-webkit-flex;display:flex}
+.cr select,.cr input{height:44px;font-size:16px;font-family:inherit;border:1px solid #b9b2dc;border-radius:8px;background:#fff;color:#17142a;padding:0 8px;min-width:0;-webkit-box-flex:1;-webkit-flex:1;flex:1}
+.cr .sm{-webkit-box-flex:0;-webkit-flex:0 0 92px;flex:0 0 92px;margin-left:8px}
+#cs .cr>div .sm{margin-left:0;-webkit-flex-basis:120px;flex-basis:120px}
+.cl{margin:0 6px 6px 0}
+#ct{margin-bottom:14px}#ct th{width:38%;font-size:14px}#ct b{font-size:18px}#ct td span{display:block;font-size:12px;color:#5b5870}
+#ct small{font-weight:normal;font-size:13px}#ct i{font-style:normal;font-size:12px;margin-left:8px;color:#5b5870}#ct i.over{color:#fff;background:#b3261e;border-radius:6px;padding:2px 7px}
+.cw{margin:6px 0 12px;padding:10px 12px 10px 30px;border-radius:10px;background:#fdf0d8;color:#4a3000;font-size:14px}
+.cw2{color:#b3261e;margin:0}
+/* チェック */
+.ckn{font-size:15px;margin:6px 0 0}.ckn b{font-size:28px}
+#ckl h3{margin:18px 0 8px}#ckl h3 small{font-size:14px;margin-left:10px;color:#5b5870;font-family:-apple-system,sans-serif}
+.ckb button{margin:0 8px 8px 0}
+.ci{display:block;width:100%;text-align:left;position:relative;min-height:50px;padding:7px 10px 7px 56px;margin:0 0 6px;border:1px solid #e3e1ee;border-radius:10px;background:#fff;color:#17142a;font-family:inherit;font-size:15px;line-height:1.4;-webkit-appearance:none;cursor:pointer}
+.ci b{display:block}.ci small{display:block;font-size:12px;color:#5b5870}
+.ci i{position:absolute;left:10px;top:50%;margin-top:-15px;width:36px;height:30px;line-height:28px;text-align:center;font-style:normal;font-size:14px;font-weight:bold;border:1px solid #b9b2dc;border-radius:8px}
+.ci.half{border-color:#b9a8ff}.ci.half i{background:#ece7ff;color:#4b3aa6}
+.ci.on{border-color:#1b7a43;background:#eef8f1}.ci.on i{background:#1b7a43;border-color:#1b7a43;color:#fff}
+.ckq{border:1px solid #b9a8ff;border-radius:12px;padding:14px;margin:0 0 14px;background:#f8f6ff}
+.ckq input{width:100%;height:44px;font-size:16px;padding:0 10px;border:1px solid #b9b2dc;border-radius:8px;margin-bottom:10px;background:#fff;color:#17142a}
+.qr{margin:0 0 12px}.qr img{display:block;width:260px;max-width:100%;height:auto;background:#fff}
+/* 鮮度マーク */
+.fr{display:inline-block;font-size:12px;font-weight:normal;line-height:1.5;font-family:-apple-system,"Hiragino Sans",Meiryo,sans-serif;border-radius:6px;padding:1px 7px;text-decoration:none;white-space:nowrap;vertical-align:2px}
+.fr.ok{background:#e3f3e8;color:#14582f}.fr.old{background:#fde4c4;color:#6b3a00}
+@supports (display:grid){@media (min-width:1000px){
+ nav[aria-label="ページ"]{height:486px}
+ nav[aria-label="ページ"] a{padding:3px 14px;font-size:14px}
+ .toc{top:486px}
+ .tf{max-width:560px}
+ #sr{max-width:900px}
+ .cg{display:grid;grid-template-columns:minmax(320px,420px) 1fr;grid-gap:32px}
+ .co{position:-webkit-sticky;position:sticky;top:20px;-webkit-align-self:start;align-self:start}
+ .cl2{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));grid-gap:8px}
+ .ci{margin:0;height:100%}
+ .kcwrap,.kc{max-width:760px}
+ .pick{max-width:900px}
+ .kb a:hover,.chips button:hover{border-color:#5a3fd1;background:#f3f0ff}.chips button.on:hover{background:#4b33b5}
+}}
+@media (prefers-color-scheme:dark){
+ .tf input,.cr select,.cr input,.ckq input,.fr2 button,.ckb button,#cx,.cl,.chips button,.kb a,.ci,#jf,.pick{background:#121020;color:#ecebf5;border-color:#4a4275}
+ .tf button,.ckb .pr,.chips button.on{background:#5a3fd1;color:#fff}
+ .kb a,.ckb button,.fr2 button,#cx,.cl{color:#c3b6ff}.kb a.no,#sr span,.fk,.pl small,.cr label,#ct td span,#ct i,#ckl h3 small,.ci small{color:#a9a6bf}
+ .kb a.no{border-color:#2c2845}.acts li,#sr a,.pl li{border-color:#2c2845}
+ #sr small,.ci.half i{background:#2f2566;color:#d9d3f5}
+ .ckq{background:#1b1830;border-color:#4a4275}.ci.on{background:#12291b;border-color:#2f8f56}
+ .cw{background:#3a2a0c;color:#ffe2b0}.cw2{color:#ff9d94}
+ .fr.ok{background:#17351f;color:#a9e0bb}.fr.old{background:#4a2c08;color:#ffd39b}
+}
+@media print{.tf,#jf{display:none}}
+</style><meta content="noindex,nofollow,noarchive" name="robots"/><meta content="no-referrer" name="referrer"/><meta content="FA攻略" name="apple-mobile-web-app-title"/><meta content="#241b4f" name="theme-color"/><link href="apple-touch-icon.png" rel="apple-touch-icon"/><link href="apple-touch-icon.png" rel="icon" type="image/png"/></head><body><nav aria-label="ページ"><a href="index.html">トップ</a><a class="on" href="search.html">検索</a><a href="kanpe.html">戦闘中カンペ</a><a href="basics.html">遊び方</a><a href="boss.html">文明・ボス</a><a href="bosses.html">ボス別攻略</a><a href="jobs.html">職業</a><a href="jobref.html">職業早見表</a><a href="reward.html">報酬</a><a href="picks.html">報酬の優先順位</a><a href="gear.html">装備・クォーツ</a><a href="calc.html">ビルド計算機</a><a href="build.html">ビルド・更新</a><a href="faq.html">TIPS・FAQ</a><a href="check.html">収集チェック</a></nav><nav aria-label="このページの見出し" class="toc"><a class="l2" href="#s980">検索</a></nav><section class="band"><div class="wrap"><span class="anchor" id="s980"></span><h2>検索</h2><form action="search.html" class="tf" id="sf" method="get"><input autocomplete="off" id="sq" name="q" placeholder="例：ぜるが、再生、銘" type="search"/><button type="submit">検索</button></form><noscript><p>この道具はJavaScriptを使います。</p></noscript><p class="note" id="sn">ボス・職業・クォーツ・装備・技・用語を、名前か効果で探せます。ひらがなでも、名前の一部でも探せます。</p><ul id="sr"></ul></div></section><footer>情報は有志Wiki「Frontier Archive - Codex」とゲーム内の「遊び方」画面（2026年12月8日確認）をもとにまとめたものです。X（旧Twitter）の投稿は2026年12月13日に確認し、未検証のものはそう書いています。数値はアップデートで変わることがあります。</footer><script src="terms.js?v=3d40dcf6"></script><script src="popup.js?v=65b34692"></script><script src="pc.js?v=a0b7f96e"></script><script src="search.js?v=ce72cdd1"></script></body></html>

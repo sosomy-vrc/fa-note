@@ -221,7 +221,101 @@ a.b{color:#4b3aa6}
  .pcards td+td:before{color:#a9a6bf}
 }}
 @media print{body{padding-left:0}nav,.toc{display:none!important}}
-</style><meta content="noindex,nofollow,noarchive" name="robots"/><meta content="no-referrer" name="referrer"/><meta content="FA攻略" name="apple-mobile-web-app-title"/><meta content="#241b4f" name="theme-color"/><link href="apple-touch-icon.png" rel="apple-touch-icon"/><link href="apple-touch-icon.png" rel="icon" type="image/png"/></head><body><nav aria-label="ページ"><a class="on" href="index.html">トップ</a><a href="basics.html">遊び方</a><a href="boss.html">文明・ボス</a><a href="bosses.html">ボス別攻略</a><a href="jobs.html">職業</a><a href="jobref.html">職業早見表</a><a href="reward.html">報酬</a><a href="gear.html">装備・クォーツ</a><a href="build.html">ビルド・更新</a><a href="faq.html">TIPS・FAQ</a></nav><nav aria-label="このページの見出し" class="toc"><a class="l2" href="#h1">ページ一覧</a><a class="l2" href="#h2">開催中のイベント「余白の夜」</a><a class="l3" href="#h3">やること</a></nav><header class="hero">
+
+/* ---- 道具（検索・カンペ・優先順位・計算機・チェック・絞り込み・鮮度マーク） ---- */
+[hidden]{display:none!important}
+.tf{margin:0 0 14px;display:-webkit-box;display:-webkit-flex;display:flex}
+.tf input{-webkit-box-flex:1;-webkit-flex:1;flex:1;min-width:0;height:46px;font-size:16px;padding:0 14px;border:1px solid #b9b2dc;border-radius:10px;background:#fff;color:#17142a;-webkit-appearance:none}
+.tf button,.ckb button,.fr2 button,#cx,.cl{font-size:15px;font-family:inherit;min-height:44px;padding:0 16px;border:1px solid #b9b2dc;border-radius:10px;background:#fff;color:#4b3aa6;-webkit-appearance:none;cursor:pointer}
+.tf button{margin-left:8px;-webkit-flex-shrink:0;flex-shrink:0}
+.tf button,.ckb .pr{background:#5a3fd1;border-color:#5a3fd1;color:#fff}
+#sr{list-style:none;margin:0;padding:0}
+#sr a{display:block;padding:11px 2px;border-bottom:1px solid #e3e1ee;text-decoration:none;color:inherit}
+#sr small{float:right;font-size:12px;color:#4b3aa6;background:#ece7ff;border-radius:10px;padding:1px 9px;margin:2px 0 0 8px}
+#sr span{display:block;font-size:13px;color:#5b5870}
+/* 絞り込み */
+#jf{border:1px solid #cfc7ee;border-radius:12px;padding:12px 14px;margin:0 0 14px;background:#fff}
+#jf p{margin:0 0 6px}.fk{font-size:13px;color:#5b5870}
+.chips button{font-size:14px;font-family:inherit;line-height:1.4;padding:8px 12px;margin:0 6px 7px 0;border:1px solid #cfc7ee;border-radius:18px;background:#fff;color:#17142a;-webkit-appearance:none;cursor:pointer}
+.chips button.on{background:#5a3fd1;border-color:#5a3fd1;color:#fff}
+.fr2 b{margin-right:12px}
+/* カンペ */
+.kb{margin:0 0 14px}
+.kb a{display:inline-block;font-size:16px;padding:10px 14px;margin:0 7px 8px 0;border:1px solid #5a3fd1;border-radius:10px;background:#fff;color:#4b3aa6;text-decoration:none;font-weight:bold}
+.kb a.no{border-color:#d5d2e2;color:#5b5870;font-weight:normal}
+.kback a{display:inline-block;padding:10px 0}
+.kt{font-size:21px;margin:0 0 10px}
+.kc{margin-bottom:26px}
+.acts{list-style:none;margin:0 0 14px;padding:0}
+.acts li{position:relative;padding:12px 10px 12px 92px;min-height:58px;border-bottom:1px solid #e3e1ee;line-height:1.45}
+.kc .acts li{font-size:21px;font-weight:bold}
+.ac{position:absolute;left:0;top:11px;width:80px;text-align:center;border-radius:8px;padding:4px 0;color:#fff;font-size:17px;line-height:1.6}
+.a0,.a6{background:#b3261e}.a1,.a3{background:#1b7a43}.a2{background:#1f5fae}.a4{background:#8a5200}.a5{background:#5a3fd1}.a7{background:#4a4760}
+/* 図 */
+.dg{display:block;width:100%;max-width:340px;height:auto;margin:0 0 6px}
+.dgbox{margin:10px 0 0;max-width:260px}.dgbox p{margin:0}
+.sr{fill:#f3b7b1}.sg{fill:#bfe5cb}.sy{fill:#f0cf5a}.sb{fill:#3b2a86}.sp{fill:#1f5fae;stroke:#fff;stroke-width:1.5}
+.sa{fill:none;stroke:#17142a;stroke-width:2}.sd{fill:none;stroke:#b3261e;stroke-width:2;stroke-dasharray:6 4}
+.dg text{font-size:12px;font-weight:bold;fill:#17142a}.dg .sw{fill:#fff;font-size:11px}
+/* 優先順位 */
+.pick{border:1px solid #e3e1ee;border-radius:12px;padding:14px;margin-bottom:14px;background:#fff}
+.pick>.note{margin:0 0 4px}
+.pg{display:inline-block;font-size:14px;font-weight:bold;border-radius:8px;padding:2px 10px;margin:8px 0 2px;color:#fff}
+.pg.g0{background:#1b7a43}.pg.g1{background:#8a5200}.pg.g2{background:#5b5870}
+.pl{list-style:none;margin:0;padding:0}.pl li{padding:7px 0;border-bottom:1px solid #eeecf6}.pl li:last-child{border:0}
+.pl small{color:#5b5870;margin-left:8px;font-size:12px}.pl span{display:block;font-size:14px;line-height:1.55}
+/* 計算機 */
+.cr{margin:0 0 9px}.cr label{display:block;font-size:13px;color:#5b5870}
+.cr>div{display:-webkit-box;display:-webkit-flex;display:flex}
+.cr select,.cr input{height:44px;font-size:16px;font-family:inherit;border:1px solid #b9b2dc;border-radius:8px;background:#fff;color:#17142a;padding:0 8px;min-width:0;-webkit-box-flex:1;-webkit-flex:1;flex:1}
+.cr .sm{-webkit-box-flex:0;-webkit-flex:0 0 92px;flex:0 0 92px;margin-left:8px}
+#cs .cr>div .sm{margin-left:0;-webkit-flex-basis:120px;flex-basis:120px}
+.cl{margin:0 6px 6px 0}
+#ct{margin-bottom:14px}#ct th{width:38%;font-size:14px}#ct b{font-size:18px}#ct td span{display:block;font-size:12px;color:#5b5870}
+#ct small{font-weight:normal;font-size:13px}#ct i{font-style:normal;font-size:12px;margin-left:8px;color:#5b5870}#ct i.over{color:#fff;background:#b3261e;border-radius:6px;padding:2px 7px}
+.cw{margin:6px 0 12px;padding:10px 12px 10px 30px;border-radius:10px;background:#fdf0d8;color:#4a3000;font-size:14px}
+.cw2{color:#b3261e;margin:0}
+/* チェック */
+.ckn{font-size:15px;margin:6px 0 0}.ckn b{font-size:28px}
+#ckl h3{margin:18px 0 8px}#ckl h3 small{font-size:14px;margin-left:10px;color:#5b5870;font-family:-apple-system,sans-serif}
+.ckb button{margin:0 8px 8px 0}
+.ci{display:block;width:100%;text-align:left;position:relative;min-height:50px;padding:7px 10px 7px 56px;margin:0 0 6px;border:1px solid #e3e1ee;border-radius:10px;background:#fff;color:#17142a;font-family:inherit;font-size:15px;line-height:1.4;-webkit-appearance:none;cursor:pointer}
+.ci b{display:block}.ci small{display:block;font-size:12px;color:#5b5870}
+.ci i{position:absolute;left:10px;top:50%;margin-top:-15px;width:36px;height:30px;line-height:28px;text-align:center;font-style:normal;font-size:14px;font-weight:bold;border:1px solid #b9b2dc;border-radius:8px}
+.ci.half{border-color:#b9a8ff}.ci.half i{background:#ece7ff;color:#4b3aa6}
+.ci.on{border-color:#1b7a43;background:#eef8f1}.ci.on i{background:#1b7a43;border-color:#1b7a43;color:#fff}
+.ckq{border:1px solid #b9a8ff;border-radius:12px;padding:14px;margin:0 0 14px;background:#f8f6ff}
+.ckq input{width:100%;height:44px;font-size:16px;padding:0 10px;border:1px solid #b9b2dc;border-radius:8px;margin-bottom:10px;background:#fff;color:#17142a}
+.qr{margin:0 0 12px}.qr img{display:block;width:260px;max-width:100%;height:auto;background:#fff}
+/* 鮮度マーク */
+.fr{display:inline-block;font-size:12px;font-weight:normal;line-height:1.5;font-family:-apple-system,"Hiragino Sans",Meiryo,sans-serif;border-radius:6px;padding:1px 7px;text-decoration:none;white-space:nowrap;vertical-align:2px}
+.fr.ok{background:#e3f3e8;color:#14582f}.fr.old{background:#fde4c4;color:#6b3a00}
+@supports (display:grid){@media (min-width:1000px){
+ nav[aria-label="ページ"]{height:486px}
+ nav[aria-label="ページ"] a{padding:3px 14px;font-size:14px}
+ .toc{top:486px}
+ .tf{max-width:560px}
+ #sr{max-width:900px}
+ .cg{display:grid;grid-template-columns:minmax(320px,420px) 1fr;grid-gap:32px}
+ .co{position:-webkit-sticky;position:sticky;top:20px;-webkit-align-self:start;align-self:start}
+ .cl2{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));grid-gap:8px}
+ .ci{margin:0;height:100%}
+ .kcwrap,.kc{max-width:760px}
+ .pick{max-width:900px}
+ .kb a:hover,.chips button:hover{border-color:#5a3fd1;background:#f3f0ff}.chips button.on:hover{background:#4b33b5}
+}}
+@media (prefers-color-scheme:dark){
+ .tf input,.cr select,.cr input,.ckq input,.fr2 button,.ckb button,#cx,.cl,.chips button,.kb a,.ci,#jf,.pick{background:#121020;color:#ecebf5;border-color:#4a4275}
+ .tf button,.ckb .pr,.chips button.on{background:#5a3fd1;color:#fff}
+ .kb a,.ckb button,.fr2 button,#cx,.cl{color:#c3b6ff}.kb a.no,#sr span,.fk,.pl small,.cr label,#ct td span,#ct i,#ckl h3 small,.ci small{color:#a9a6bf}
+ .kb a.no{border-color:#2c2845}.acts li,#sr a,.pl li{border-color:#2c2845}
+ #sr small,.ci.half i{background:#2f2566;color:#d9d3f5}
+ .ckq{background:#1b1830;border-color:#4a4275}.ci.on{background:#12291b;border-color:#2f8f56}
+ .cw{background:#3a2a0c;color:#ffe2b0}.cw2{color:#ff9d94}
+ .fr.ok{background:#17351f;color:#a9e0bb}.fr.old{background:#4a2c08;color:#ffd39b}
+}
+@media print{.tf,#jf{display:none}}
+</style><meta content="noindex,nofollow,noarchive" name="robots"/><meta content="no-referrer" name="referrer"/><meta content="FA攻略" name="apple-mobile-web-app-title"/><meta content="#241b4f" name="theme-color"/><link href="apple-touch-icon.png" rel="apple-touch-icon"/><link href="apple-touch-icon.png" rel="icon" type="image/png"/></head><body><nav aria-label="ページ"><a class="on" href="index.html">トップ</a><a href="search.html">検索</a><a href="kanpe.html">戦闘中カンペ</a><a href="basics.html">遊び方</a><a href="boss.html">文明・ボス</a><a href="bosses.html">ボス別攻略</a><a href="jobs.html">職業</a><a href="jobref.html">職業早見表</a><a href="reward.html">報酬</a><a href="picks.html">報酬の優先順位</a><a href="gear.html">装備・クォーツ</a><a href="calc.html">ビルド計算機</a><a href="build.html">ビルド・更新</a><a href="faq.html">TIPS・FAQ</a><a href="check.html">収集チェック</a></nav><nav aria-label="このページの見出し" class="toc"><a class="l2" href="#h1">ページ一覧</a><a class="l2" href="#s935">開催中のイベント「余白の夜」</a><a class="l3" href="#s936">やること</a></nav><header class="hero">
 <div class="wrap">
 <div>
 <h1>FrontierArchive<br/>攻略まとめ</h1>
@@ -236,15 +330,15 @@ a.b{color:#4b3aa6}
 </div>
 <svg aria-label="8つの文明。タップで各文明の情報へ" class="dial" id="dial" role="img" viewbox="0 0 400 400" xmlns:xlink="http://www.w3.org/1999/xlink"><a aria-label="王国" href="boss.html#civ-0" xlink:href="boss.html#civ-0"><path d="M129.4017776769684 23.60303005769117A190 190 0 0 1 270.5982223230316 23.60303005769117L228.98242811156035 127.58440181315743A78 78 0 0 0 171.01757188843968 127.58440181315743Z" fill="#c8941a"></path><text text-anchor="middle" x="200" y="72">王国</text></a><a aria-label="魔導" href="boss.html#civ-1" xlink:href="boss.html#civ-1"><path d="M274.81101188263506 25.34802462870269A190 190 0 0 1 374.65197537129734 125.18898811736499L271.69923199453257 169.28811091133932A78 78 0 0 0 230.7118890886607 128.30076800546743Z" fill="#c2412d"></path><text text-anchor="middle" x="294.7523086789974" y="111.24769132100263">魔導</text></a><a aria-label="東方" href="boss.html#civ-2" xlink:href="boss.html#civ-2"><path d="M376.39696994230883 129.4017776769684A190 190 0 0 1 376.39696994230883 270.59822232303156L272.41559818684254 228.98242811156035A78 78 0 0 0 272.41559818684254 171.01757188843965Z" fill="#228a7c"></path><text text-anchor="middle" x="334" y="206">東方</text></a><a aria-label="機工" href="boss.html#civ-3" xlink:href="boss.html#civ-3"><path d="M374.65197537129734 274.811011882635A190 190 0 0 1 274.81101188263506 374.65197537129734L230.7118890886607 271.69923199453257A78 78 0 0 0 271.69923199453257 230.71188908866068Z" fill="#6f7680"></path><text text-anchor="middle" x="294.7523086789974" y="300.75230867899734">機工</text></a><a aria-label="精霊" href="boss.html#civ-4" xlink:href="boss.html#civ-4"><path d="M270.5982223230316 376.39696994230883A190 190 0 0 1 129.4017776769684 376.39696994230883L171.01757188843968 272.41559818684254A78 78 0 0 0 228.98242811156035 272.41559818684254Z" fill="#3f9a4a"></path><text text-anchor="middle" x="200" y="340">精霊</text></a><a aria-label="天界" href="boss.html#civ-5" xlink:href="boss.html#civ-5"><path d="M125.18898811736499 374.65197537129734A190 190 0 0 1 25.34802462870269 274.81101188263506L128.30076800546743 230.7118890886607A78 78 0 0 0 169.28811091133932 271.69923199453257Z" fill="#3f86d6"></path><text text-anchor="middle" x="105.24769132100263" y="300.7523086789974">天界</text></a><a aria-label="深淵" href="boss.html#civ-6" xlink:href="boss.html#civ-6"><path d="M23.60303005769117 270.5982223230316A190 190 0 0 1 23.60303005769117 129.40177767696844L127.58440181315743 171.01757188843968A78 78 0 0 0 127.58440181315743 228.98242811156035Z" fill="#8e2ba3"></path><text text-anchor="middle" x="66" y="206.00000000000003">深淵</text></a><a aria-label="星界" href="boss.html#civ-7" xlink:href="boss.html#civ-7"><path d="M25.34802462870269 125.188988117365A190 190 0 0 1 125.18898811736494 25.34802462870269L169.2881109113393 128.30076800546743A78 78 0 0 0 128.30076800546743 169.28811091133932Z" fill="#4a4fc9"></path><text text-anchor="middle" x="105.2476913210026" y="111.24769132100263">星界</text></a><circle cx="200" cy="200" fill="#1a1340" r="70" stroke="#ffffff33"></circle><text fill="#fff" style="font:700 17px serif" text-anchor="middle" x="200" y="194">記録の間</text><text fill="#c9c2ee" style="font:13px sans-serif" text-anchor="middle" x="200" y="218">タップで文明へ</text></svg>
 </div>
-</header><section class="band"><div class="wrap"><span class="anchor" id="h1"></span><h2>ページ一覧</h2><p>点線のついた名前（クォーツ・装備・報酬・職業など）をタップすると、説明がその場で出ます。</p><ul class="menu"><li><a href="basics.html"><b>遊び方</b><span>はじめての1ラン・ゲームの流れ・戦闘・8人プレイ・ロビー・試練の台</span></a></li><li><a href="boss.html"><b>文明・ボス</b><span>8文明・ボス攻略・ハザード</span></a></li><li><a href="bosses.html"><b>ボス別攻略</b><span>ボスの名前ごとの決め技・ヒント・コツ・ドロップ</span></a></li><li><a href="jobs.html"><b>職業</b><span>職業一覧・強い職業・職業の指南</span></a></li><li><a href="jobref.html"><b>職業早見表</b><span>職業ごとのスキルの早見表</span></a></li><li><a href="reward.html"><b>報酬</b><span>ラウンド後に選ぶ報酬カード</span></a></li><li><a href="gear.html"><b>装備・クォーツ</b><span>装備・クォーツ（効果から探す）・アーツ</span></a></li><li><a href="build.html"><b>ビルド・更新</b><span>ビルド相談・更新履歴・X情報</span></a></li><li><a href="faq.html"><b>TIPS・FAQ</b><span>TIPS・FAQ・用語集・リンク</span></a></li></ul></div></section><section class="band"><span class="anchor" id="event"></span><div class="wrap">
-<span class="anchor" id="h2"></span><h2>開催中のイベント「余白の夜」</h2>
+</header><section class="band"><div class="wrap"><span class="anchor" id="s934"></span><form action="search.html" class="tf" method="get"><input autocomplete="off" name="q" placeholder="名前や効果で検索（ひらがな可）" type="search"/><button type="submit">検索</button></form><span class="anchor" id="h1"></span><h2>ページ一覧</h2><p>点線のついた名前（クォーツ・装備・報酬・職業など）をタップすると、説明がその場で出ます。</p><ul class="menu"><li><a href="kanpe.html"><b>戦闘中カンペ</b><span>ボスを選ぶと、することだけを大きく表示</span></a></li><li><a href="basics.html"><b>遊び方</b><span>はじめての1ラン・ゲームの流れ・戦闘・8人プレイ・ロビー・試練の台</span></a></li><li><a href="boss.html"><b>文明・ボス</b><span>8文明・ボス攻略・ハザード</span></a></li><li><a href="bosses.html"><b>ボス別攻略</b><span>ボスの名前ごとの決め技・ヒント・コツ・ドロップ</span></a></li><li><a href="jobs.html"><b>職業</b><span>職業一覧・強い職業・職業の指南</span></a></li><li><a href="jobref.html"><b>職業早見表</b><span>職業ごとのスキルの早見表</span></a></li><li><a href="reward.html"><b>報酬</b><span>ラウンド後に選ぶ報酬カード</span></a></li><li><a href="picks.html"><b>報酬の優先順位</b><span>3択で先に取るもの・途中で止めてよいもの</span></a></li><li><a href="gear.html"><b>装備・クォーツ</b><span>装備・クォーツ（効果から探す）・アーツ</span></a></li><li><a href="calc.html"><b>ビルド計算機</b><span>合計の数値と、重なりや上限こえを表示</span></a></li><li><a href="build.html"><b>ビルド・更新</b><span>ビルド相談・更新履歴・X情報</span></a></li><li><a href="faq.html"><b>TIPS・FAQ</b><span>TIPS・FAQ・用語集・リンク</span></a></li><li><a href="check.html"><b>収集チェック</b><span>パーク・マスター・装備の持っているもの</span></a></li></ul></div></section><section class="band"><span class="anchor" id="event"></span><div class="wrap">
+<span class="anchor" id="s935"></span><h2>開催中のイベント「余白の夜」</h2>
 <p>期間限定のイベントです。何をすればいいか迷ったら、<b>毎日宿でログイン</b>して、<b>星界で星砂を集める</b>の2つをやればOKです。</p>
 <div class="scroll"><table class="stack"><thead><tr><th>期間</th><th>日程</th></tr></thead><tbody>
 <tr><td data-l="期間">全体</td><td data-l="日程">12月18日〜1月7日</td></tr>
 <tr><td data-l="期間">第一弾</td><td data-l="日程">12月18日〜12月31日</td></tr>
 <tr><td data-l="期間">第二弾</td><td data-l="日程">1月1日〜1月7日</td></tr>
 </tbody></table></div>
-<span class="anchor" id="h3"></span><h3 style="margin-top:16px">やること</h3>
+<span class="anchor" id="s936"></span><h3 style="margin-top:16px">やること</h3>
 <ul class="tips">
 <li><b>毎日ログインする（宿に行く）</b><br/>ログイン報酬として、限定装備（「夜待ちの灯」<span class="tag">推定</span>、効果は未確認）と、毎日チップ1万・核50個がもらえます。ログイン回数に応じた報酬もあるので、全部受け取りたいなら毎日ログインしましょう。ログインの判定は<b>宿に行ったとき</b>です。ワールドに入るだけでは数えられないので注意してください。</li>
 <li><b>星界で「名前のない星」を踏んで星砂を集める</b><br/>星界のラウンドに紫色の輪「名前のない星」が出ます。その上で手番を終えると「星砂」が1つもらえます。1ラウンドに3回まで出るので、星界を1周（10ラウンド）すると最大30個集まります。星砂は報酬と交換できます。</li>
@@ -252,4 +346,4 @@ a.b{color:#4b3aa6}
 </ul>
 <p class="note">星砂の交換先の一覧と限定ボスの詳しい攻略は、まだこのページに載せていません。宿や交換所の画面のスクショをもらえれば追加します。情報は12月19日時点で共有されたイベント解説にもとづいています。</p>
 <p class="note">Discord（12/18）では「暦外の<a class="b" href="bosses.html#b36">ルナフォール</a>を倒しても装備や報酬が落ちなかった」という報告が浅層・深層の両方であり、1月1日からの第二弾で追加される分が対象ではないか、と見られています（未検証）。</p>
-</div></section><p class="pager"><a class="nx" href="basics.html">遊び方 →</a></p><footer>情報は有志Wiki「Frontier Archive - Codex」とゲーム内の「遊び方」画面（2026年12月8日確認）をもとにまとめたものです。X（旧Twitter）の投稿は2026年12月13日に確認し、未検証のものはそう書いています。数値はアップデートで変わることがあります。</footer><script src="terms.js?v=6919df81"></script><script src="popup.js?v=65b34692"></script><script src="pc.js?v=a0b7f96e"></script></body></html>
+</div></section><p class="pager"><a class="nx" href="basics.html">遊び方 →</a></p><footer>情報は有志Wiki「Frontier Archive - Codex」とゲーム内の「遊び方」画面（2026年12月8日確認）をもとにまとめたものです。X（旧Twitter）の投稿は2026年12月13日に確認し、未検証のものはそう書いています。数値はアップデートで変わることがあります。</footer><script src="terms.js?v=3d40dcf6"></script><script src="popup.js?v=65b34692"></script><script src="pc.js?v=a0b7f96e"></script></body></html>
